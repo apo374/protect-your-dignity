@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Simulation,seededRandom} from '../src/simulation.js';
-import {SPAWN,canStand,moveWithCollision,doors,obstacles,targets,distanceToToilet,lineOfSight} from '../src/map.js';
+import {MOVEMENT_SPEED} from '../src/controls.js';
+import {SPAWN,STAGES,canStand,moveWithCollision,doors,obstacles,targets,distanceToToilet,lineOfSight,activateStage,stageObstacles,crowd,updateCrowd,inBox} from '../src/map.js';
 
 const quiet={moving:false,run:false,clench:false};
 function advance(sim,seconds,input=quiet){for(let t=0;t<seconds;t+=.05)sim.tick(.05,input);}
@@ -68,7 +69,7 @@ test('full navigation with collisions, waves, opening the door and sitting can w
  for(const [x,z]of points){
    for(let i=0;i<5000&&Math.hypot(x-p.x,z-p.z)>.06;i++){
      const clench=s.wave==='active';
-     if(!clench){const dist=Math.hypot(x-p.x,z-p.z),step=Math.min(dist,2.25*.05);moveWithCollision(p,(x-p.x)/dist*step,(z-p.z)/dist*step,ds);}
+     if(!clench){const dist=Math.hypot(x-p.x,z-p.z),step=Math.min(dist,MOVEMENT_SPEED.walk*.05);moveWithCollision(p,(x-p.x)/dist*step,(z-p.z)/dist*step,ds);}
      s.tick(.05,{...quiet,moving:!clench,clench});assert.equal(s.status,'playing');
    }
    assert.ok(Math.hypot(x-p.x,z-p.z)<.1,`route stuck going to ${x},${z}: ${p.x},${p.z}`);
@@ -87,4 +88,24 @@ test('all static paths remain relative and generated output is self-contained',a
  assert.equal(/<script[^>]+src=/.test(html),false);
  assert.equal(/import\s*\{/.test(html),false);
  assert.equal(/https?:\/\//.test(html.replace(/http:\/\/www\.w3\.org\/2000\/svg/g,'')),false);
+});
+
+test('each difficulty adds the advertised crowds and obstacles without blocking the toilet',()=>{
+ try{
+   for(const stage of STAGES){
+     activateStage(stage.id);assert.equal(crowd.length,stage.crowdCount);assert.equal(stageObstacles.length,stage.props.length);
+     assert.ok(canStand(SPAWN.x,SPAWN.z),'spawn is safe on '+stage.id);
+     const distance=distanceToToilet(SPAWN.x,SPAWN.z);assert.ok(distance!==null&&distance<130,'restroom reachable on '+stage.id);
+     for(const o of stageObstacles)assert.equal(canStand(o.x,o.z),false,'added prop is solid');
+     for(const person of crowd)assert.equal(canStand(person.x,person.z),false,'people are solid');
+     const original=crowd.map(p=>[p.x,p.z]);
+     for(let i=0;i<600;i++)updateCrowd(.05,SPAWN);
+     assert.ok(crowd.length===0||crowd.some((p,i)=>Math.hypot(p.x-original[i][0],p.z-original[i][1])>.2),'people actually move');
+     for(const person of crowd){
+       assert.ok(canStand(person.x,person.z,.24,doors,person),'person does not clip through scenery');
+       assert.ok(Math.hypot(person.x-SPAWN.x,person.z-SPAWN.z)>.70,'no pushing the player');
+     }
+     assert.notEqual(distanceToToilet(SPAWN.x,SPAWN.z),null,'route remains open as crowds move');
+   }
+ }finally{activateStage('easy');}
 });

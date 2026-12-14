@@ -16,6 +16,44 @@
 @media(max-height:720px){.title-copy{margin-top:26px}.tagline{font-size:10px;margin:15px 0}h1{font-size:62px}.english-title{margin-top:12px;font-size:8px}.title-rule{margin:18px 0 10px}.premise{font-size:10px}.title-nav{padding:14px 0}.title-foot{margin-top:12px}.primary{min-height:52px}.title-bottom{padding-top:4px}.masthead{padding-top:calc(env(safe-area-inset-top,0px) + 18px)}#result-icon{font-size:50px;margin-top:15px}#result-title{font-size:42px}#result-stats>div{padding:8px 0}#result-screen{padding-top:22px}#controls{bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}#joystick{width:102px;height:102px}#subtitle{bottom:calc(env(safe-area-inset-bottom,0px) + 206px)}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 @media(max-height:620px){.title-copy{margin-top:18px}h1{font-size:53px;line-height:1.12}.tagline{margin:13px 0}.title-rule,.premise{display:none}.english-title{margin-top:15px}.title-nav{padding:13px 0}.title-foot{margin-top:10px}#result-screen{overflow:auto;justify-content:flex-start;touch-action:pan-y}#result-title{font-size:36px;margin:8px 0}#result-icon{font-size:39px;margin:13px 0 0}#result-message{font-size:12px}#result-distance{margin:7px 0 10px}#result-stats{margin-bottom:12px}#result-stats>div{padding:6px 0}}
+#desktop-controls{display:none}
+#stage-screen{background:linear-gradient(90deg,#08140ff2,#0d1b17e8);padding:calc(env(safe-area-inset-top,0px) + 27px) 23px calc(env(safe-area-inset-bottom,0px) + 16px);overflow:auto;touch-action:pan-y}
+.stage-heading{display:flex;align-items:center;justify-content:space-between}.stage-heading .text-button{font-size:10px;padding-right:0}
+#stage-screen h2{font-family:"Yu Mincho",serif;font-size:29px;font-weight:500;letter-spacing:1.5px;margin:25px 0 9px}.stage-intro{font-size:10px;letter-spacing:1.2px;color:#a9b9a1;margin:0 0 24px}
+.stage-list{display:flex;flex-direction:column;gap:12px}.stage-card{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;padding:18px 15px;border:1px solid #bacfa63a;background:linear-gradient(125deg,#8ca16414,transparent);min-height:155px;position:relative}
+.stage-number{font:11px monospace;color:#9cb18c;margin-top:2px}.stage-card-body{flex:1}.difficulty{display:block;font:9px monospace;letter-spacing:2px;color:var(--lime);margin-bottom:9px}.stage-card strong{display:block;font-size:14px;line-height:1.6;font-weight:500;letter-spacing:.5px}.stage-description{display:block;font-size:10px;line-height:1.9;color:#b1bda8;margin-top:8px}.stage-spec{display:block;font-size:8px;color:#84977c;letter-spacing:.4px;margin-top:12px}.stage-best{display:block;font:8px monospace;color:#b8c9a5;letter-spacing:1px;margin-top:7px}.stage-arrow{font:20px Georgia,serif;color:var(--lime);position:absolute;right:12px;top:13px}.stage-card.normal .difficulty,.stage-card.normal .stage-arrow{color:#e2c88f}.stage-card.hard .difficulty,.stage-card.hard .stage-arrow{color:#eda28b}.stage-card.hard{border-color:#d2a28d40}.stage-card:hover{border-color:var(--lime);background-color:#c8df8d09}.stage-foot{font-size:8px;line-height:1.9;letter-spacing:.8px;color:#7c9175;text-align:center;margin:20px 0 0}.record-tabs{display:flex;gap:8px}.record-tabs button{flex:1;border:1px solid var(--line);padding:9px 6px;font:10px monospace;color:#9eae91}.record-tabs button.selected{border-color:var(--lime);color:var(--lime)}
+@media(max-height:720px){#stage-screen{padding-top:16px}#stage-screen h2{margin-top:15px;font-size:25px}.stage-intro{margin-bottom:16px}.stage-card{min-height:134px;padding:13px 12px}.stage-description{margin-top:5px}.stage-spec{margin-top:8px}.stage-foot{margin-top:13px}}
+@media(max-height:620px){.stage-card{min-height:116px;padding:11px 12px}.stage-card strong{font-size:12px}.stage-description{font-size:9px}.stage-spec{font-size:7px;margin-top:5px}.stage-best{margin-top:4px}.difficulty{margin-bottom:5px}.stage-list{gap:9px}#stage-screen h2{margin-top:11px}.stage-intro{margin-bottom:12px}}
+@media(min-width:900px) and (pointer:fine){
+ .desktop #game{width:100%;border:0;box-shadow:none}
+ .desktop .title-copy{max-width:520px;margin-top:clamp(20px,5vh,55px)}
+ .desktop .title-bottom{width:450px;max-width:100%}
+ .desktop #title-screen{background:linear-gradient(90deg,#07120fe8,transparent 85%),linear-gradient(0deg,#0b1512ba,transparent 60%)}
+ .desktop .hud-top{width:420px;padding:24px 28px 20px}
+ .desktop #wave-warning{top:188px;left:28px;right:auto;width:364px}
+ .desktop #objective{left:28px;top:196px}
+ .desktop .movement-control{display:none}
+ .desktop #controls{left:auto;right:32px;bottom:40px}
+ .desktop #desktop-controls{display:block;position:absolute;bottom:48px;left:28px;padding:15px 18px;border:1px solid #d8e1c82b;background:#0d1c16c2;max-width:calc(100% - 260px)}
+ .desktop #desktop-controls>div{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:10px;color:#c5d2bd}
+ .desktop #desktop-controls kbd{border:1px solid #d8e1c840;background:#a4c18c12;padding:5px 8px;color:#e0ebce;font:10px monospace;white-space:nowrap}
+ .desktop #desktop-controls>div>span{margin-right:8px}
+ .desktop #subtitle{bottom:195px;font-size:18px}
+ .desktop #result-stats{max-width:450px}
+ .desktop #stage-screen{display:flex;flex-direction:column;justify-content:center;padding:32px max(40px,calc((100vw - 1100px)/2))}
+ .desktop .stage-heading{width:100%}
+ .desktop #stage-screen h2{font-size:40px;margin-top:35px}
+ .desktop .stage-intro{font-size:12px;margin-bottom:35px}
+ .desktop .stage-list{flex-direction:row;gap:18px}
+ .desktop .stage-card{flex:1;min-height:245px;padding:24px 18px}
+ .desktop .stage-card strong{font-size:17px;max-width:230px;min-height:55px}
+ .desktop .stage-description{font-size:11px;margin-top:16px;line-height:2}
+ .desktop .stage-spec{margin-top:25px;font-size:9px}
+ .desktop .stage-best{margin-top:12px;font-size:9px}
+ .desktop .stage-foot{margin-top:30px;font-size:10px}
+ .desktop #look-zone{cursor:grab}
+ .desktop #look-zone:active,.desktop #world:active{cursor:grabbing}
+}
 </style>
 </head>
 <body>
@@ -39,8 +77,20 @@
         <div class="stage-label"><span>STAGE 01</span><span>KASUMI MALL <i>·</i> 21:47</span></div>
         <button id="start" class="primary"><span>ゲームスタート</span><span class="button-arrow">↗</span></button>
         <nav class="title-nav" aria-label="メニュー"><button data-panel="how">遊び方 <span>↗</span></button><button data-panel="settings">設定 <span>↗</span></button><button data-panel="records">最高記録 <span>↗</span></button></nav>
-        <div class="title-foot"><span>HEADPHONES RECOMMENDED</span><span>縦画面 / 1人用</span></div>
+        <div class="title-foot"><span>HEADPHONES RECOMMENDED</span><span id="platform-label">縦画面 / 1人用</span></div>
       </div>
+    </section>
+
+    <section id="stage-screen" class="screen hidden" aria-label="ステージ選択">
+      <div class="stage-heading"><span class="eyebrow">CHOOSE YOUR BATTLE</span><button id="stage-back" class="text-button">← タイトル</button></div>
+      <h2>どこで、守り抜く？</h2>
+      <p class="stage-intro">同じ目的地。違う、試練。</p>
+      <div class="stage-list">
+        <button id="stage-easy" class="stage-card easy" aria-label="EASY 閉店間際のモール"><span class="stage-number">01</span><span class="stage-card-body"><span class="difficulty">EASY</span><strong>閉店間際のモール</strong><span class="stage-description">静かな館内。案内板を頼りに、まずは生還を。</span><span class="stage-spec">人混みなし / 基本の探索</span><span id="stage-best-easy" class="stage-best">生還記録なし</span></span><span class="stage-arrow">↗</span></button>
+        <button id="stage-normal" class="stage-card normal" aria-label="NORMAL 週末のショッピングモール"><span class="stage-number">02</span><span class="stage-card-body"><span class="difficulty">NORMAL</span><strong>週末のショッピングモール</strong><span class="stage-description">行き交う買い物客と搬入カート。進路を見極めろ。</span><span class="stage-spec">買い物客 8人 / 追加の障害物 3個</span><span id="stage-best-normal" class="stage-best">生還記録なし</span></span><span class="stage-arrow">↗</span></button>
+        <button id="stage-hard" class="stage-card hard" aria-label="HARD セール最終日のモール"><span class="stage-number">03</span><span class="stage-card-body"><span class="difficulty">HARD</span><strong>セール最終日のモール</strong><span class="stage-description">増える人混み、はみ出す什器。今度こそ、限界。</span><span class="stage-spec">買い物客 18人 / 追加の障害物 9個</span><span id="stage-best-hard" class="stage-best">生還記録なし</span></span><span class="stage-arrow">↗</span></button>
+      </div>
+      <p class="stage-foot">便意の予兆を聞け。人の流れを読め。尊厳を守れ。</p>
     </section>
 
     <section id="hud" class="hidden" aria-label="プレイ画面">
@@ -48,7 +98,7 @@
         <div class="hud-heading"><span><i></i> DIGNITY MONITOR</span><button id="pause" class="icon-button" aria-label="一時停止">Ⅱ</button></div>
         <div class="meter-main"><div class="meter-label"><span>便意 <small>URGENCY</small></span><strong id="urge-value">28<span>%</span></strong></div><div class="meter-track"><div id="urge-bar"></div><span class="limit-tick"></span></div></div>
         <div class="meter-secondary"><span>肛門耐久力</span><div class="stamina-track"><div id="stamina-bar"></div></div><span id="stamina-value">100%</span></div>
-        <div class="location-row"><span>1F <i>/</i> <span id="location">南エントランス</span></span><span id="timer">00:00</span></div>
+        <div class="location-row"><span><span id="stage-indicator">EASY · 1F</span> <i>/</i> <span id="location">南エントランス</span></span><span id="timer">00:00</span></div>
       </div>
       <div id="wave-warning" class="hidden"><span class="warning-icon">!</span><div><strong id="wave-label">便意の波、接近。</strong><span id="wave-detail">立ち止まって「締める」を長押し</span></div><span id="wave-countdown"></span></div>
       <div class="crosshair" aria-hidden="true"></div>
@@ -56,6 +106,7 @@
       <div id="objective"><span>OBJECTIVE</span><p>案内板を頼りに、トイレを探す。</p></div>
       <div id="look-zone" aria-label="スワイプで視点移動"></div>
       <div id="subtitle" role="status"></div>
+      <div id="desktop-controls" aria-label="PC操作ガイド"><span class="eyebrow">KEYBOARD & MOUSE</span><div><kbd>W A S D</kbd><span>移動</span><kbd>ドラッグ / ← ↑ ↓ →</kbd><span>視点</span></div><div><kbd>Shift</kbd><span>走る</span><kbd>Space</kbd><span>締める</span><kbd>E</kbd><span>調べる</span><kbd>Esc</kbd><span>一時停止</span></div></div>
       <div id="controls">
         <div class="movement-control"><div id="joystick" aria-label="移動ジョイスティック"><span class="joystick-cross"></span><span id="joystick-knob"></span></div><span class="control-caption">MOVE</span></div>
         <div class="action-controls">
@@ -75,6 +126,7 @@
       <div id="result-stats"></div>
       <p id="new-record" class="hidden">NEW PERSONAL BEST</p>
       <button id="retry" class="primary"><span>もう一度、守り抜く</span><span>↗</span></button>
+      <button id="result-stages" class="text-button">ステージを選び直す</button>
       <button id="result-home" class="text-button">タイトルに戻る</button>
     </section>
 
@@ -257,6 +309,33 @@ modules['map'] = (()=>{
 // makes new stages possible without changing the simulation.
 const TILE=3;
 const SPAWN={x:0,z:28,yaw:0};
+const normalProps=[
+ {x:-1.7,z:17,w:2.1,d:1.4,type:'display'},
+ {x:17,z:7.5,w:1.3,d:1.3,type:'cart'},
+ {x:27,z:-4.5,w:1.2,d:.8,type:'display'},
+];
+const STAGES=[
+ {id:'easy',level:'EASY',name:'閉店間際のモール',description:'静かな館内。案内板を頼りに、まずは生還を。',crowdCount:0,props:[]},
+ {id:'normal',level:'NORMAL',name:'週末のショッピングモール',description:'行き交う買い物客と搬入カート。進路を見極めろ。',crowdCount:8,props:normalProps},
+ {id:'hard',level:'HARD',name:'セール最終日のモール',description:'増える人混み、売り場にはみ出す什器。一瞬の判断が命取り。',crowdCount:18,props:[...normalProps,
+   {x:4.7,z:24,w:2.2,d:1.4,type:'display'},
+   {x:-4,z:14,w:2.4,d:1.4,type:'display'},
+   {x:5.7,z:10,w:2,d:1.6,type:'cart'},
+   {x:22,z:4.3,w:1.3,d:1.1,type:'cart'},
+   {x:15,z:-6.3,w:2.2,d:1.4,type:'display'},
+   {x:28,z:-8.8,w:1.2,d:.9,type:'cart'},
+ ]},
+];
+const stageObstacles=[];
+const crowd=[];
+// Pedestrian routes stay out of the usable restroom and leave room to pass.
+const crowdRoutes=[
+ [-5.3,29.6,5.3,29.6], [7.7,15,7.7,30], [-6.3,11.8,6.3,11.8], [13,6.2,29,6.2],
+ [-7.7,15,-7.7,30], [-6,-2,6,-2], [28.4,-8,28.4,5.5], [5,-9.9,21,-9.9],
+ [-5.5,26.5,5.5,26.5], [-5.5,21.4,5.5,21.4], [9.5,-2,9.5,10], [-9.5,-2,-9.5,10],
+ [13,5.6,29,5.6], [6,-4.4,21,-4.4], [-21,6.6,-13,6.6], [7.7,15,7.7,30],
+ [-6.3,11.8,6.3,11.8], [5,-9.9,21,-9.9],
+];
 const rects=[[-9,9,12,33],[-12,12,-3,12],[12,30,3,9],[24,30,-12,9],[-12,30,-12,-3],[-24,-12,3,9],[-24,-18,-12,9],[-24,-12,-12,-6],[-30,-24,0,9],[-6,3,-21,-12],[30,39,-12,-3],[9,15,21,30]];
 const floors=new Set();
 for(const [x0,x1,z0,z1] of rects)for(let x=x0;x<x1;x+=TILE)for(let z=z0;z<z1;z+=TILE)floors.add(`${x/TILE},${z/TILE}`);
@@ -305,9 +384,11 @@ const targets=[
  {id:'seat',x:37.5,z:-10.5,r:1.65,label:'便座',action:'座る',text:'ここまで、よく耐えた。',kind:'seat'},
 ];
 function inBox(x,z,b,r=0){return Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r;}
-function canStand(x,z,r=.24,doorState=doors){
+function canStand(x,z,r=.24,doorState=doors,ignorePerson=null){
  for(const [dx,dz] of [[-r,-r],[-r,r],[r,-r],[r,r],[0,0]])if(!isFloor(x+dx,z+dz))return false;
  for(const b of obstacles)if(inBox(x,z,b,r))return false;
+ for(const b of stageObstacles)if(inBox(x,z,b,r))return false;
+ for(const person of crowd)if(person!==ignorePerson&&inBox(x,z,person,r))return false;
  for(const d of doorState){
    if(!d.open&&inBox(x,z,{x:d.x,z:d.z,w:d.w,d:.13},r))return false;
    // The open panel rests against the right wall of the cubicle.
@@ -328,10 +409,38 @@ function lineOfSight(ax,az,bx,bz,doorState=doors){
  for(let i=1;i<steps;i++){
    const t=i/steps,x=ax+(bx-ax)*t,z=az+(bz-az)*t;
    if(!isFloor(x,z))return false;
-   if(obstacles.some(o=>o.type!=='toilet'&&inBox(x,z,o)))return false;
+   if(obstacles.some(o=>o.type!=='toilet'&&inBox(x,z,o))||stageObstacles.some(o=>inBox(x,z,o))||crowd.some(o=>inBox(x,z,o)))return false;
    if(doorState.some(d=>!d.open&&inBox(x,z,{x:d.x,z:d.z,w:d.w,d:.10})))return false;
  }
  return true;
+}
+function activateStage(id='easy'){
+ const stage=STAGES.find(s=>s.id===id)||STAGES[0];
+ stageObstacles.splice(0,stageObstacles.length,...stage.props.map(p=>({...p})));
+ crowd.length=0;
+ for(let i=0;i<stage.crowdCount;i++){
+   const [ax,az,bx,bz]=crowdRoutes[i],length=Math.hypot(bx-ax,bz-az);
+   const person={id:i,x:ax,z:az,w:.56,d:.56,ax,az,bx,bz,t:(i*.337+.2)%1,direction:i%2?-1:1,speed:.65+(i%4)*.12,length,yaw:0};
+   for(let attempt=0;attempt<24;attempt++){
+     person.x=ax+(bx-ax)*person.t;person.z=az+(bz-az)*person.t;
+     if(canStand(person.x,person.z,.29,doors))break;
+     person.t=(person.t+.073)%1;
+   }
+   if(canStand(person.x,person.z,.29,doors))crowd.push(person);
+ }
+ return stage;
+}
+function updateCrowd(dt,player){
+ for(const person of crowd){
+   let t=person.t+person.direction*person.speed*dt/person.length;
+   if(t<0||t>1){person.direction*=-1;t=Math.max(0,Math.min(1,t));}
+   const x=person.ax+(person.bx-person.ax)*t,z=person.az+(person.bz-person.az)*t;
+   // Never push the player through a wall or clip through someone standing still.
+   if(Math.hypot(player.x-x,player.z-z)>.78&&canStand(x,z,.29,doors,person)){
+     person.x=x;person.z=z;person.t=t;
+   }else if(Math.hypot(player.x-x,player.z-z)>.78){person.direction*=-1;}
+   person.yaw=Math.atan2((person.bx-person.ax)*person.direction,-(person.bz-person.az)*person.direction);
+ }
 }
 function locationName(x,z){
  if(x>30)return '東側トイレ';if(z< -12)return '北側トイレ';if(x< -24)return '西側トイレ';
@@ -353,11 +462,11 @@ function distanceToToilet(x,z){
  return null;
 }
 
-return {TILE,SPAWN,floors,isFloor,obstacles,doors,targets,inBox,canStand,moveWithCollision,lineOfSight,locationName,distanceToToilet};
+return {TILE,SPAWN,STAGES,stageObstacles,crowd,floors,isFloor,obstacles,doors,targets,inBox,canStand,moveWithCollision,lineOfSight,activateStage,updateCrowd,locationName,distanceToToilet};
 })();
 modules['world'] = (()=>{
 const {Geometry,SignAtlas,modelMatrix} = modules['engine'];
-const {floors,TILE,obstacles,doors} = modules['map'];
+const {floors,TILE,obstacles,doors,STAGES,crowd,activateStage,updateCrowd} = modules['map'];
 
 function buildWorld(renderer){
  const g=new Geometry(),atlas=new SignAtlas(),signs=new Geometry();
@@ -510,11 +619,50 @@ function buildWorld(renderer){
    const mesh=renderer.upload(dg);doorMeshes.push({door:d,mesh,angle:0});
  }
  renderer.setAtlas(atlas);
- return{
-   meshes:[staticMesh,signMesh,...doorMeshes.map(d=>d.mesh)],
-   update(dt){for(const d of doorMeshes){const goal=d.door.open?-Math.PI/2:0;d.angle+=(goal-d.angle)*Math.min(1,dt*7);d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,d.angle);}},
-   reset(){for(const d of doorMeshes){d.door.open=false;d.angle=0;d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,0);}},
+ const stageMeshes=new Map();
+ for(const stage of STAGES){
+   const props=new Geometry();
+   for(const p of stage.props){
+     props.box(p.x,.06,p.z,p.w+.12,.12,p.d+.12,0x25392f);
+     props.box(p.x,.62,p.z,p.w,1.12,p.d,p.type==='cart'?0x52685c:0x756b4b);
+     props.box(p.x,1.24,p.z,p.w+.06,.12,p.d+.06,0xaaa082);
+     for(const offset of [-.26,.26])props.box(p.x+offset,1.45,p.z,.32,.30,.38,0x9a9b80);
+     if(p.type==='cart')props.box(p.x+p.w/2,1.08,p.z,.06,.75,p.d+.14,0x879b88);
+   }
+   stageMeshes.set(stage.id,renderer.upload(props));
+ }
+ const personTemplates=[0x6d7862,0x6b6152,0x48675d,0x7c6c68].map(shirt=>{
+   const human=new Geometry();
+   human.cylinder(0,1.09,0,.23,.64,shirt,8,.25);
+   human.cylinder(0,1.61,0,.17,.32,0xb59f80,8,.16);
+   human.cylinder(0,1.79,0,.175,.09,0x29332a,8);
+   for(const side of [-1,1]){
+     human.box(side*.13,.46,0,.19,.76,.23,0x2e4036);
+     human.box(side*.13,.09,-.065,.22,.16,.36,0x24332b);
+     human.box(side*.30,1.05,0,.14,.59,.17,shirt);
+     human.box(side*.30,.71,0,.12,.13,.15,0xa99173);
+   }
+   // A shopping bag gives the silhouettes an ordinary mall character.
+   human.box(.37,.51,.06,.22,.39,.22,0x9a8c68);
+   return renderer.upload(human);
+ });
+ let people=[];
+ const baseMeshes=[staticMesh,signMesh,...doorMeshes.map(d=>d.mesh)];
+ const api={
+   meshes:baseMeshes,
+   update(dt,player=null,active=false){
+     for(const d of doorMeshes){const goal=d.door.open?-Math.PI/2:0;d.angle+=(goal-d.angle)*Math.min(1,dt*7);d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,d.angle);}
+     if(active&&player)updateCrowd(dt,player);
+     for(const {person,mesh} of people)mesh.model=modelMatrix(person.x,active?Math.sin(person.t*person.length*6)*.014:0,person.z,person.yaw);
+   },
+   reset(stageId='easy'){
+     for(const d of doorMeshes){d.door.open=false;d.angle=0;d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,0);}
+     const stage=activateStage(stageId);
+     people=crowd.map(person=>({person,mesh:{...personTemplates[person.id%personTemplates.length],model:modelMatrix(person.x,0,person.z,0)}}));
+     api.meshes=[...baseMeshes,stageMeshes.get(stage.id),...people.map(p=>p.mesh)];
+   },
  };
+ return api;
 }
 
 return {buildWorld};
@@ -652,16 +800,21 @@ class Sound {
 return {Sound};
 })();
 modules['controls'] = (()=>{
+// Keep the speed ratios between walking, running and bracing consistent.
+const MOVEMENT_SPEED={walk:3.375,run:5.325,clench:1.98};
+
 class Controls {
  constructor(root,settings){
    this.root=root;this.settings=settings;this.x=0;this.y=0;this.yaw=0;this.pitch=0;this.run=false;this.clench=false;this.enabled=false;this.keys=new Set();this.pointers=new Map();this.lookId=null;this.joyId=null;
-   const joy=root.querySelector('#joystick'),knob=root.querySelector('#joystick-knob'),zone=root.querySelector('#look-zone');
+   const joy=root.querySelector('#joystick'),knob=root.querySelector('#joystick-knob');
+   const lookSurfaces=[root.querySelector('#look-zone'),root.querySelector('#world')];
    const capture=(e)=>{e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}};
    joy.addEventListener('pointerdown',e=>{if(!this.enabled||this.joyId!==null)return;capture(e);this.joyId=e.pointerId;this.joyBounds=joy.getBoundingClientRect();this.updateJoy(e,knob);});
    joy.addEventListener('pointermove',e=>{if(e.pointerId===this.joyId)this.updateJoy(e,knob);});
    const endJoy=e=>{if(e.pointerId!==this.joyId)return;this.joyId=null;this.x=0;this.y=0;knob.style.transform='translate(-50%,-50%)';};
    for(const type of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(type,endJoy);
-   zone.addEventListener('pointerdown',e=>{if(!this.enabled||this.lookId!==null)return;capture(e);this.lookId=e.pointerId;this.lookX=e.clientX;this.lookY=e.clientY;});
+   for(const zone of lookSurfaces){
+   zone.addEventListener('pointerdown',e=>{if(!this.enabled||this.lookId!==null||(e.button!==undefined&&e.button!==0&&e.button!==2))return;capture(e);this.lookId=e.pointerId;this.lookX=e.clientX;this.lookY=e.clientY;});
    zone.addEventListener('pointermove',e=>{
      if(e.pointerId!==this.lookId)return;
      const scale=.0042*this.settings.sensitivity;
@@ -669,6 +822,7 @@ class Controls {
      this.lookX=e.clientX;this.lookY=e.clientY;
    });
    for(const type of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(type,e=>{if(e.pointerId===this.lookId)this.lookId=null;});
+   }
    for(const name of ['run','clench']){
      const button=root.querySelector('#'+name),ids=new Set();this.pointers.set(name,ids);
      button.addEventListener('pointerdown',e=>{if(!this.enabled)return;capture(e);ids.add(e.pointerId);this[name]=true;button.classList.add('held');});
@@ -697,7 +851,10 @@ class Controls {
    if(this.keys.has('ArrowUp'))this.pitch+=dt*.85;if(this.keys.has('ArrowDown'))this.pitch-=dt*.85;
    if(this.keys.has('ArrowLeft'))this.yaw-=dt*1.7;if(this.keys.has('ArrowRight'))this.yaw+=dt*1.7;
    const length=Math.hypot(x,y);if(length>1){x/=length;y/=length;}
-   return{x,y,yaw:this.yaw,pitch:this.pitch,run:this.run||this.keys.has('ShiftLeft')||this.keys.has('ShiftRight'),clench:this.clench||this.keys.has('Space')};
+   const run=this.run||this.keys.has('ShiftLeft')||this.keys.has('ShiftRight'),clench=this.clench||this.keys.has('Space');
+   this.root.querySelector('#run').classList.toggle('held',run);
+   this.root.querySelector('#clench').classList.toggle('held',clench);
+   return{x,y,yaw:this.yaw,pitch:this.pitch,run,clench};
  }
  clear(){
    this.x=0;this.y=0;this.run=false;this.clench=false;this.keys.clear();this.lookId=null;this.joyId=null;
@@ -707,9 +864,10 @@ class Controls {
  }
 }
 
-return {Controls};
+return {MOVEMENT_SPEED,Controls};
 })();
 modules['ui'] = (()=>{
+const {STAGES} = modules['map'];
 const $=id=>document.getElementById(id);
 const defaults={volume:.55,muted:false,sensitivity:1,motion:true,vibration:true,quality:'auto'};
 function loadSettings(){
@@ -723,14 +881,15 @@ function loadSettings(){
 }
 function saveSettings(settings){try{localStorage.setItem('dignity.settings.v1',JSON.stringify(settings));}catch{}}
 const formatTime=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-function loadRecord(){
- try{const r=JSON.parse(localStorage.getItem('dignity.record.v1')||'null');if(r&&Number.isFinite(r.time)&&Number.isFinite(r.score)&&r.time>=0&&r.score>=0&&r.score<=100)return r;}catch{}
+const recordKey=id=>id==='easy'?'dignity.record.v1':`dignity.record.${id}.v1`;
+function loadRecord(id='easy'){
+ try{const r=JSON.parse(localStorage.getItem(recordKey(id))||'null');if(r&&Number.isFinite(r.time)&&Number.isFinite(r.score)&&r.time>=0&&r.score>=0&&r.score<=100)return r;}catch{}
  return null;
 }
 
 class UI {
  constructor(settings,onSetting){
-   this.settings=settings;this.onSetting=onSetting;this.panelOpen=false;this.subtitleUntil=0;this.lastLines=new Map();this.record=loadRecord();
+   this.settings=settings;this.onSetting=onSetting;this.panelOpen=false;this.subtitleUntil=0;this.lastLines=new Map();this.stage=STAGES[0];this.record=loadRecord();this.recordStage=this.stage;
    this.els={};for(const id of ['urge-value','urge-bar','stamina-bar','stamina-value','location','timer','wave-warning','wave-label','wave-detail','wave-countdown','target-label','interact','interact-text','subtitle','objective','clench'])this.els[id]=$(id);
    document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>this.openPanel(b.dataset.panel)));
    $('close-panel').addEventListener('click',()=>this.closePanel());
@@ -747,7 +906,13 @@ class UI {
    });
  }
  screen(name){
-   for(const [id,key]of [['title-screen','title'],['hud','play'],['result-screen','result']])$(id).classList.toggle('hidden',name!==key);
+   for(const [id,key]of [['title-screen','title'],['stage-screen','stages'],['hud','play'],['result-screen','result']])$(id).classList.toggle('hidden',name!==key);
+ }
+ showStages(){
+   for(const stage of STAGES){const record=loadRecord(stage.id);$(`stage-best-${stage.id}`).textContent=record?`BEST ${record.score}% / ${formatTime(record.time)}`:'生還記録なし';}
+   this.screen('stages');$('stage-easy').focus();
+ }
+ setStage(stage){this.stage=stage;this.recordStage=stage;this.record=loadRecord(stage.id);$('stage-indicator').textContent=`${stage.level} · 1F`;
  }
  say(text,time,force=false,duration=4){
    if(!force&&time-(this.lastLines.get(text)??-100)<24)return false;
@@ -774,7 +939,7 @@ class UI {
    const title=$('panel-title'),body=$('panel-body');
    if(type==='how'){
      $('panel-kicker').textContent='FIELD MANUAL';title.textContent='生き抜くために。';
-     body.innerHTML=`<div class="manual-row"><b>移動</b><span>左のスティックで移動。画面右側をスワイプして見回す。</span></div><div class="manual-row"><b>走る</b><span>長押しでダッシュ。ただし、便意も急上昇する。</span></div><div class="manual-row"><b>締める</b><span>長押しで耐える。耐久力が尽きたら指を離し、回復を待つ。</span></div><div class="manual-row"><b>調べる</b><span>照準を案内板や扉に向け、近くでタップ。個室に入り、便座で「座る」と生還。</span></div><p><strong>腹が鳴ったら、波が来る。</strong><br>予兆は約3秒。立ち止まって締めると、少ない便意で切り抜けられる。</p><p class="panel-note">イヤホン推奨。排泄物の直接的な描写はありません。<br>PC：WASD 移動 / 矢印 視点 / Shift 走る / Space 締める / E 調べる / Esc 一時停止</p>`;
+     body.innerHTML=`<div class="manual-row"><b>移動</b><span>スマホは左のスティックで移動。PCはWASDキー。スワイプ、マウスのドラッグ、または矢印キーで見回す。</span></div><div class="manual-row"><b>走る</b><span>「走る」またはShiftを長押し。ただし、便意も急上昇する。</span></div><div class="manual-row"><b>締める</b><span>「締める」またはSpaceを長押し。耐久力が尽きたら指を離し、回復を待つ。</span></div><div class="manual-row"><b>調べる</b><span>照準を案内板や扉に向け、近くで「調べる」またはE。個室に入り、便座で「座る」と生還。</span></div><p><strong>腹が鳴ったら、波が来る。</strong><br>予兆は約3秒。立ち止まって締めると、少ない便意で切り抜けられる。</p><p class="panel-note">イヤホン推奨。排泄物の直接的な描写はありません。<br>PC：WASD 移動 / ドラッグ・矢印 視点 / Shift 走る / Space 締める / E 調べる / Esc 一時停止</p>`;
    }else if(type==='settings'){
      $('panel-kicker').textContent='PERSONAL CONFIGURATION';title.textContent='備えを、整える。';const s=this.settings;
      body.innerHTML=`<div class="setting"><label for="volume">音量 <output id="volume-out">${Math.round(s.volume*100)}%</output></label><input id="volume" type="range" min="0" max="100" step="1" value="${Math.round(s.volume*100)}"></div><div class="setting"><label>ミュート<input id="muted" type="checkbox" ${s.muted?'checked':''}></label></div><div class="setting"><label for="sensitivity">視点の感度 <output id="sensitivity-out">${s.sensitivity.toFixed(1)}</output></label><input id="sensitivity" type="range" min="0.4" max="2" step="0.1" value="${s.sensitivity}"></div><div class="setting"><label>画面の揺れ・歪み<input id="motion" type="checkbox" ${s.motion?'checked':''}></label></div><div class="setting"><label>振動（対応端末）<input id="vibration" type="checkbox" ${s.vibration?'checked':''}></label></div><div class="setting"><label>描画品質<select id="quality"><option value="auto">自動</option><option value="low">軽量</option><option value="high">高精細</option></select></label></div><p class="panel-note">音はスタート操作で有効になります。振動の利用可否は端末とブラウザにより異なります。</p>`;
@@ -787,8 +952,9 @@ class UI {
      });
    }else if(type==='records'){
      $('panel-kicker').textContent='SURVIVOR ARCHIVE';title.textContent='守り抜いた証。';
-     const r=this.record;
-     body.innerHTML=r?`<div class="manual-row"><b>保護率</b><strong>${r.score}%</strong></div><div class="manual-row"><b>所要時間</b><strong>${formatTime(r.time)}</strong></div><div class="manual-row"><b>便意</b><strong>${Math.round(r.urge)}%</strong></div><div class="manual-row"><b>耐久力</b><strong>${Math.round(r.stamina)}%</strong></div><p class="panel-note">尊厳保護率が最も高い生還記録。同率なら所要時間が短い記録を保存します。</p>`:`<p>生還記録は、まだありません。</p><p class="panel-note">その一歩が、人間としての歴史になる。<br>初めての生還をお待ちしています。</p>`;
+     const r=loadRecord(this.recordStage.id);
+     body.innerHTML=`<div class="record-tabs">${STAGES.map(s=>`<button id="record-stage-${s.id}" class="${s.id===this.recordStage.id?'selected':''}">${s.level}</button>`).join('')}</div><p>${this.recordStage.name}</p>`+(r?`<div class="manual-row"><b>保護率</b><strong>${r.score}%</strong></div><div class="manual-row"><b>所要時間</b><strong>${formatTime(r.time)}</strong></div><div class="manual-row"><b>便意</b><strong>${Math.round(r.urge)}%</strong></div><div class="manual-row"><b>耐久力</b><strong>${Math.round(r.stamina)}%</strong></div><p class="panel-note">ステージごとの最高記録。同率なら所要時間が短い記録を保存します。</p>`:`<p>生還記録は、まだありません。</p><p class="panel-note">その一歩が、人間としての歴史になる。<br>初めての生還をお待ちしています。</p>`);
+     for(const stage of STAGES)$(`record-stage-${stage.id}`).onclick=()=>{this.recordStage=stage;this.openPanel('records');};
    }else{
      $('panel-kicker').textContent='BREATHING ROOM';title.textContent='いったん、深呼吸。';
      body.innerHTML='<p>時間と便意は止まっています。<br>準備ができたら、戦いに戻りましょう。</p><button class="primary" id="resume-game"><span>ゲームに戻る</span><span>↗</span></button><button class="text-button" id="pause-settings">設定</button><button class="text-button" id="quit-game">タイトルに戻る</button>';
@@ -799,13 +965,13 @@ class UI {
  closePanel(resume=true){if(!this.panelOpen)return;this.panelOpen=false;$('panel-overlay').classList.add('hidden');this.previousFocus?.focus?.();if(resume)this.onClosePanel?.();}
  showResult(result,distance){
    this.screen('result');const won=result.success;
-   $('result-screen').classList.toggle('failed',!won);$('result-eyebrow').textContent=won?'DIGNITY PRESERVED':'DIGNITY LOST';$('result-icon').textContent=won?'✧':'†';$('result-title').textContent=won?'生還。':'終焉。';
+   $('result-screen').classList.toggle('failed',!won);$('result-eyebrow').textContent=`${this.stage.level} / ${won?'DIGNITY PRESERVED':'DIGNITY LOST'}`;$('result-icon').textContent=won?'✧':'†';$('result-title').textContent=won?'生還。':'終焉。';
    $('result-message').textContent=won?'あなたは、人間としての尊厳を守り抜いた。':'あなたは尊厳を失いました。';
    $('result-distance').textContent=won?'世界は、こんなにも美しかった。':distance===null?'希望は、まだこのモールのどこかにあった。':distance<=1?'あと、一歩だった。':`あと、${distance}メートルだった。`;
    $('result-stats').innerHTML=[['クリアタイム',formatTime(result.time)],['到達時の便意',`${Math.round(result.urge)}%`],['残存肛門耐久力',`${Math.round(result.stamina)}%`],['耐え抜いた便意の波',`${result.waves} 回`],['尊厳保護率',`${result.score}%`]].map(([k,v],i)=>`<div><span>${!won&&i===0?'生存時間':!won&&i===1?'限界時の便意':k}</span><strong>${v}</strong></div>`).join('');
    let best=false;
    if(won&&(!this.record||result.score>this.record.score||(result.score===this.record.score&&result.time<this.record.time))){
-     this.record=result;best=true;try{localStorage.setItem('dignity.record.v1',JSON.stringify(result));}catch{}
+     this.record={...result,stage:this.stage.id};best=true;try{localStorage.setItem(recordKey(this.stage.id),JSON.stringify(this.record));}catch{}
    }
    $('new-record').classList.toggle('hidden',!best);$('retry').focus();
  }
@@ -816,9 +982,9 @@ return {loadSettings,saveSettings,formatTime,UI};
 modules['main'] = (()=>{
 const {Renderer} = modules['engine'];
 const {buildWorld} = modules['world'];
-const {SPAWN,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox} = modules['map'];
+const {SPAWN,STAGES,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox} = modules['map'];
 const {Simulation,clamp,seededRandom} = modules['simulation'];
-const {Controls} = modules['controls'];
+const {Controls,MOVEMENT_SPEED} = modules['controls'];
 const {Sound} = modules['audio'];
 const {UI,loadSettings} = modules['ui'];
 
@@ -828,13 +994,23 @@ function boot(){
  const ui=new UI(settings,s=>{sound.set(s.volume,s.muted);renderer.quality=s.quality;});
  const controls=new Controls($('game'),settings),sim=new Simulation(seededRandom()),player={...SPAWN,pitch:0};
  sound.set(settings.volume,settings.muted);renderer.quality=settings.quality;
- let state='title',currentTarget=null,previous=performance.now(),bob=0,impact=0,fade=0,finishDelay=0,monologueAt=8,lastInteract=-10,lastVibration=0,frames=0,frameTime=0;
+ let state='title',currentStage=STAGES[0],currentTarget=null,previous=performance.now(),bob=0,impact=0,fade=0,finishDelay=0,monologueAt=8,lastInteract=-10,lastVibration=0,frames=0,frameTime=0;
  const desktop=matchMedia('(pointer:fine)').matches;
- if(desktop)$('control-hint').textContent='WASD 移動 / 矢印 視点 / E 調べる';
+ document.body.classList.toggle('desktop',desktop);
+ if(desktop){
+   $('control-hint').textContent='WASD 移動 / ドラッグ・矢印 視点 / E 調べる';
+   $('look-zone').setAttribute('aria-label','マウスをドラッグして視点移動');
+   $('platform-label').textContent='スマホ / PC 対応';
+ }
  const vibrate=pattern=>{if(settings.vibration&&navigator.vibrate)navigator.vibrate(pattern);};
- function start(){
+ function selectStage(){
+   state='select';controls.enabled=false;controls.clear();sound.running=false;sound.stopMusic();ui.reset();ui.showStages();
+   canvas.style.transform='';$('flash').style.opacity='0';
+ }
+ function start(stageId=currentStage.id){
+   currentStage=STAGES.find(s=>s.id===stageId)||STAGES[0];ui.setStage(currentStage);
    // AudioContext creation happens synchronously inside the user's gesture.
-   sound.unlock();sound.reset();world.reset();sim.reset();Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
+   sound.unlock();sound.reset();world.reset(currentStage.id);sim.reset();Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
    state='playing';ui.reset();ui.screen('play');fade=0;impact=0;finishDelay=0;monologueAt=9;lastInteract=-10;previous=performance.now();
    canvas.style.filter='';$('flash').style.background='#9b3323';$('flash').style.opacity='0';
    ui.say('……まずい。トイレ、どこだ。',0,true,4.5);currentTarget=null;
@@ -852,7 +1028,9 @@ function boot(){
    state='playing';controls.clear();controls.enabled=true;sound.resume();previous=performance.now();
  }
  ui.onClosePanel=resume;ui.onQuit=home;controls.onPause=pause;controls.onBlur=pause;
- $('start').onclick=start;$('retry').onclick=start;$('result-home').onclick=home;$('pause').onclick=pause;
+ $('start').onclick=selectStage;$('retry').onclick=()=>start();$('result-home').onclick=home;$('pause').onclick=pause;
+ $('stage-back').onclick=home;$('result-stages').onclick=selectStage;
+ for(const stage of STAGES)$(`stage-${stage.id}`).onclick=()=>start(stage.id);
  const needsRotation=()=>matchMedia('(orientation:landscape) and (max-height:600px) and (pointer:coarse)').matches;
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
  window.addEventListener('resize',()=>{if(needsRotation())pause();});
@@ -916,7 +1094,7 @@ function boot(){
    if(state==='playing'){
      const input=controls.read(dt);player.yaw=input.yaw+SPAWN.yaw;player.pitch=clamp(input.pitch,-.92,.92);controls.pitch=player.pitch;
      const moving=Math.hypot(input.x,input.y)>.08&&!sim.seating;
-     const speed=sim.seating?0:input.clench?1.32:input.run?3.55:2.25;
+     const speed=sim.seating?0:input.clench?MOVEMENT_SPEED.clench:input.run?MOVEMENT_SPEED.run:MOVEMENT_SPEED.walk;
      const sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
      const dx=(input.x*cy-input.y*sy)*speed*dt,dz=(input.x*sy+input.y*cy)*speed*dt;
      const oldx=player.x,oldz=player.z;
@@ -937,7 +1115,7 @@ function boot(){
      bob+=dt*(sim.running?12:8);cameraY+=settings.motion&&actualMove?Math.sin(bob)*(.018+tension*.032):0;
      if(sim.seating){const t=clamp(sim.seating/2.1,0,1);cameraY=1.64-t*.65;player.pitch=-.15-t*.4;}
      if(settings.motion){shake=tension*tension*.009+impact*.025;if(sim.wave==='active')shake+=.005;}
-   }else if(state==='title'){
+   }else if(state==='title'||state==='select'){
      renderer.camera(2.8,1.72,27,Math.sin(now*.00007)*.08-.07,-.015);
    }else if(state==='ending'){
      finishDelay+=dt;const won=sim.status==='won';
@@ -946,11 +1124,11 @@ function boot(){
        state='result';sound.finish(won);ui.showResult(sim.result(),won?null:distanceToToilet(player.x,player.z));$('flash').style.opacity='0';
      }
    }
-   if(state!=='title'){
+   if(state!=='title'&&state!=='select'){
      const jitter=settings.motion?shake:0;
      renderer.camera(player.x,cameraY,player.z,player.yaw+Math.sin(now*.043)*jitter,player.pitch+Math.cos(now*.037)*jitter*.7);
    }
-   impact=Math.max(0,impact-dt*1.5);world.update(dt);
+   impact=Math.max(0,impact-dt*1.5);world.update(dt,player,state==='playing');
    $('vignette').style.background=`radial-gradient(ellipse at 50% 43%,transparent ${Math.max(0,25-tension*22)}%,rgba(2,9,7,${.60+tension*.30}) 100%)`;
    if(state==='playing'){
      const distortion=settings.motion&&sim.urge>=90?Math.sin(now*.005)*.002:0;

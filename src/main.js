@@ -1,8 +1,8 @@
 import {Renderer} from './engine.js';
 import {buildWorld} from './world.js';
-import {SPAWN,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox} from './map.js';
+import {SPAWN,STAGES,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox} from './map.js';
 import {Simulation,clamp,seededRandom} from './simulation.js';
-import {Controls} from './controls.js';
+import {Controls,MOVEMENT_SPEED} from './controls.js';
 import {Sound} from './audio.js';
 import {UI,loadSettings} from './ui.js';
 
@@ -12,13 +12,23 @@ function boot(){
  const ui=new UI(settings,s=>{sound.set(s.volume,s.muted);renderer.quality=s.quality;});
  const controls=new Controls($('game'),settings),sim=new Simulation(seededRandom()),player={...SPAWN,pitch:0};
  sound.set(settings.volume,settings.muted);renderer.quality=settings.quality;
- let state='title',currentTarget=null,previous=performance.now(),bob=0,impact=0,fade=0,finishDelay=0,monologueAt=8,lastInteract=-10,lastVibration=0,frames=0,frameTime=0;
+ let state='title',currentStage=STAGES[0],currentTarget=null,previous=performance.now(),bob=0,impact=0,fade=0,finishDelay=0,monologueAt=8,lastInteract=-10,lastVibration=0,frames=0,frameTime=0;
  const desktop=matchMedia('(pointer:fine)').matches;
- if(desktop)$('control-hint').textContent='WASD 移動 / 矢印 視点 / E 調べる';
+ document.body.classList.toggle('desktop',desktop);
+ if(desktop){
+   $('control-hint').textContent='WASD 移動 / ドラッグ・矢印 視点 / E 調べる';
+   $('look-zone').setAttribute('aria-label','マウスをドラッグして視点移動');
+   $('platform-label').textContent='スマホ / PC 対応';
+ }
  const vibrate=pattern=>{if(settings.vibration&&navigator.vibrate)navigator.vibrate(pattern);};
- function start(){
+ function selectStage(){
+   state='select';controls.enabled=false;controls.clear();sound.running=false;sound.stopMusic();ui.reset();ui.showStages();
+   canvas.style.transform='';$('flash').style.opacity='0';
+ }
+ function start(stageId=currentStage.id){
+   currentStage=STAGES.find(s=>s.id===stageId)||STAGES[0];ui.setStage(currentStage);
    // AudioContext creation happens synchronously inside the user's gesture.
-   sound.unlock();sound.reset();world.reset();sim.reset();Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
+   sound.unlock();sound.reset();world.reset(currentStage.id);sim.reset();Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
    state='playing';ui.reset();ui.screen('play');fade=0;impact=0;finishDelay=0;monologueAt=9;lastInteract=-10;previous=performance.now();
    canvas.style.filter='';$('flash').style.background='#9b3323';$('flash').style.opacity='0';
    ui.say('……まずい。トイレ、どこだ。',0,true,4.5);currentTarget=null;
@@ -36,7 +46,9 @@ function boot(){
    state='playing';controls.clear();controls.enabled=true;sound.resume();previous=performance.now();
  }
  ui.onClosePanel=resume;ui.onQuit=home;controls.onPause=pause;controls.onBlur=pause;
- $('start').onclick=start;$('retry').onclick=start;$('result-home').onclick=home;$('pause').onclick=pause;
+ $('start').onclick=selectStage;$('retry').onclick=()=>start();$('result-home').onclick=home;$('pause').onclick=pause;
+ $('stage-back').onclick=home;$('result-stages').onclick=selectStage;
+ for(const stage of STAGES)$(`stage-${stage.id}`).onclick=()=>start(stage.id);
  const needsRotation=()=>matchMedia('(orientation:landscape) and (max-height:600px) and (pointer:coarse)').matches;
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
  window.addEventListener('resize',()=>{if(needsRotation())pause();});
@@ -100,7 +112,7 @@ function boot(){
    if(state==='playing'){
      const input=controls.read(dt);player.yaw=input.yaw+SPAWN.yaw;player.pitch=clamp(input.pitch,-.92,.92);controls.pitch=player.pitch;
      const moving=Math.hypot(input.x,input.y)>.08&&!sim.seating;
-     const speed=sim.seating?0:input.clench?1.32:input.run?3.55:2.25;
+     const speed=sim.seating?0:input.clench?MOVEMENT_SPEED.clench:input.run?MOVEMENT_SPEED.run:MOVEMENT_SPEED.walk;
      const sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
      const dx=(input.x*cy-input.y*sy)*speed*dt,dz=(input.x*sy+input.y*cy)*speed*dt;
      const oldx=player.x,oldz=player.z;
@@ -121,7 +133,7 @@ function boot(){
      bob+=dt*(sim.running?12:8);cameraY+=settings.motion&&actualMove?Math.sin(bob)*(.018+tension*.032):0;
      if(sim.seating){const t=clamp(sim.seating/2.1,0,1);cameraY=1.64-t*.65;player.pitch=-.15-t*.4;}
      if(settings.motion){shake=tension*tension*.009+impact*.025;if(sim.wave==='active')shake+=.005;}
-   }else if(state==='title'){
+   }else if(state==='title'||state==='select'){
      renderer.camera(2.8,1.72,27,Math.sin(now*.00007)*.08-.07,-.015);
    }else if(state==='ending'){
      finishDelay+=dt;const won=sim.status==='won';
@@ -130,11 +142,11 @@ function boot(){
        state='result';sound.finish(won);ui.showResult(sim.result(),won?null:distanceToToilet(player.x,player.z));$('flash').style.opacity='0';
      }
    }
-   if(state!=='title'){
+   if(state!=='title'&&state!=='select'){
      const jitter=settings.motion?shake:0;
      renderer.camera(player.x,cameraY,player.z,player.yaw+Math.sin(now*.043)*jitter,player.pitch+Math.cos(now*.037)*jitter*.7);
    }
-   impact=Math.max(0,impact-dt*1.5);world.update(dt);
+   impact=Math.max(0,impact-dt*1.5);world.update(dt,player,state==='playing');
    $('vignette').style.background=`radial-gradient(ellipse at 50% 43%,transparent ${Math.max(0,25-tension*22)}%,rgba(2,9,7,${.60+tension*.30}) 100%)`;
    if(state==='playing'){
      const distortion=settings.motion&&sim.urge>=90?Math.sin(now*.005)*.002:0;
