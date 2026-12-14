@@ -1,0 +1,49 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+
+// An isolated DOM/WebGL adapter exercises the real packed startup, event wiring,
+// and frame loop. It deliberately does not claim to validate GPU rendering.
+test('packed app boots, accepts simultaneous touch input, pauses, and retries',async()=>{
+ const html=await readFile(new URL('../play.html',import.meta.url),'utf8');
+ const elements=new Map(),errors=[],windowEvents=new Map(),docEvents=new Map();let frame=null,now=0,draws=0;
+ function element(id){
+   if(elements.has(id))return elements.get(id);
+   const classes=new Set(['hud','result-screen','panel-overlay','boot-error','wave-warning'].includes(id)?['hidden']:[]),listeners=new Map();
+   const e={id,style:{},textContent:'',innerHTML:'',value:'',disabled:false,checked:false,clientWidth:390,clientHeight:844,
+     classList:{add:c=>classes.add(c),remove:c=>classes.delete(c),contains:c=>classes.has(c),toggle(c,b){if(b===undefined)b=!classes.has(c);b?classes.add(c):classes.delete(c);return b;}},
+     addEventListener(type,fn){if(!listeners.has(type))listeners.set(type,[]);listeners.get(type).push(fn);},
+     fire(type,event={}){for(const fn of listeners.get(type)||[])fn({currentTarget:e,target:e,preventDefault(){},...event});},
+     querySelector:q=>element(q.slice(1)),querySelectorAll:q=>q==='.held'?[...elements.values()].filter(e=>e.classList.contains('held')):[],
+     getBoundingClientRect:()=>({left:0,top:0,width:116,height:116}),setPointerCapture(){},focus(){document.activeElement=e;},matches:()=>false,
+   };elements.set(id,e);return e;
+ }
+ const gl=new Proxy({getShaderParameter:()=>true,getProgramParameter:()=>true,getAttribLocation:()=>0,getUniformLocation:()=>({}),createShader:()=>({}),createProgram:()=>({}),createTexture:()=>({}),createBuffer:()=>({}),drawArrays:()=>draws++},{get:(t,k)=>k in t?t[k]:/^[A-Z_0-9]+$/.test(k)?1:()=>{}});
+ const ctx2d={fillRect(){},fillText(){}};
+ element('world').getContext=()=>gl;
+ const document={getElementById:element,createElement:()=>({getContext:()=>ctx2d}),body:element('body'),activeElement:element('start'),hidden:false,
+   querySelectorAll:()=>[],addEventListener:(type,fn)=>docEvents.set(type,fn)};
+ const sandbox={document,window:{addEventListener:(type,fn)=>windowEvents.set(type,fn)},navigator:{vibrate:()=>false},
+   localStorage:{getItem:()=>null,setItem(){}},matchMedia:()=>({matches:false}),devicePixelRatio:2,
+   requestAnimationFrame:fn=>{frame=fn;},performance:{now:()=>now},setTimeout,clearTimeout,
+   console:{error:e=>errors.push(e),log(){}},Float32Array,Math,Map,Set,Promise};
+ vm.runInNewContext(html.match(/<script>([\s\S]*)<\/script>/)[1],sandbox,{timeout:2000});
+ assert.equal(errors.length,0);assert.ok(frame,'animation starts');
+ function step(n=1){for(let i=0;i<n;i++){now+=50;frame(now);}}
+ step();assert.ok(draws>0,'world draw submitted');
+ element('start').onclick();step();assert.equal(element('hud').classList.contains('hidden'),false);
+ element('joystick').fire('pointerdown',{pointerId:1,clientX:58,clientY:15});
+ element('look-zone').fire('pointerdown',{pointerId:2,clientX:300,clientY:300});
+ element('look-zone').fire('pointermove',{pointerId:2,clientX:330,clientY:310});
+ element('clench').fire('pointerdown',{pointerId:3});step(20);
+ assert.ok(parseInt(element('stamina-value').textContent)<100,'clench consumes stamina while moving and looking');
+ element('joystick').fire('pointercancel',{pointerId:1});element('look-zone').fire('pointercancel',{pointerId:2});element('clench').fire('pointercancel',{pointerId:3});step(60);
+ assert.equal(element('clench').classList.contains('held'),false);assert.equal(element('stamina-value').textContent,'100%');
+ element('pause').onclick();const timer=element('timer').textContent;step(100);assert.equal(element('timer').textContent,timer);assert.equal(element('panel-overlay').classList.contains('hidden'),false);
+ element('close-panel').fire('click');step(25);assert.notEqual(element('timer').textContent,timer);
+ // Allow an unprotected run to fail, then verify a clean reset via the actual UI.
+ step(6000);assert.equal(element('result-screen').classList.contains('hidden'),false);assert.equal(element('result-title').textContent,'終焉。');
+ element('retry').onclick();step();assert.equal(element('result-screen').classList.contains('hidden'),true);assert.equal(element('stamina-value').textContent,'100%');assert.ok(element('urge-value').innerHTML.startsWith('28'));
+ assert.equal(errors.length,0);
+});
