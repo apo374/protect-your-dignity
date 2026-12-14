@@ -136,9 +136,6 @@ export function buildWorld(renderer){
  g.box(34.5,.9,-3.45,3.6,.16,.65,0xc6c6ad);
  for(const x of [33.5,35.5]){g.cylinder(x,1,-3.6,.34,.15,0xd2d8c9,12);g.box(x,1.15,-3.3,.04,.28,.04,0x97a79a);}
  g.box(38.83,1.35,-5,.26,.65,.6,0xb9c8b4);
- sign(31.5,2.9,-11.86,2.5,.55,0,'01  故障中','OUT OF ORDER','red');
- sign(34.5,2.9,-11.86,2.5,.55,0,'02  使用中','OCCUPIED','red');
- sign(37.5,2.9,-11.86,2.5,.55,0,'03  空室','VACANT','green');
  // A distant closed entrance, mall branding and clock.
  sign(0,3.25,32.82,6,.9,Math.PI,'KASUMI MALL','HAVE A QUIET EVENING','gold');
  for(const x of [-4.5,0,4.5])g.box(x,1.8,32.9,4.35,3.55,.10,0x203e35);
@@ -150,6 +147,14 @@ export function buildWorld(renderer){
    dg.box(-d.w+.18,1.1,.09,.07,.24,.09,0xb0b49a);
    dg.box(-d.w+.16,1.55,.078,.12,.12,.03,d.locked?0xc68b73:0xc4e5a6,0,.7);
    const mesh=renderer.upload(dg);doorMeshes.push({door:d,mesh,angle:0});
+ }
+ // Nine tiny sign templates reuse one atlas; retries allocate no GPU resources.
+ const cubicleSigns=new Map();
+ for(const [id,title,sub,style] of [['broken','故障中','OUT OF ORDER','red'],['occupied','使用中','OCCUPIED','red'],['available','空室','VACANT','green']]){
+   for(let slot=1;slot<=3;slot++){
+     const sg=new Geometry();sg.sign(0,2.9,-11.86,2.5,.55,0,atlas.add(`${String(slot).padStart(2,'0')}  ${title}`,sub,style));
+     cubicleSigns.set(`${id}:${slot}`,renderer.upload(sg));
+   }
  }
  renderer.setAtlas(atlas);
  const stageMeshes=new Map();
@@ -188,11 +193,12 @@ export function buildWorld(renderer){
      if(active&&player)updateCrowd(dt,player);
      for(const {person,mesh} of people)mesh.model=modelMatrix(person.x,active?Math.sin(person.t*person.length*6)*.014:0,person.z,person.yaw);
    },
-   reset(stageId='easy'){
+   reset(stageId='easy',random=Math.random){
+     const stage=activateStage(stageId,random);
      for(const d of doorMeshes){d.door.open=false;d.angle=0;d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,0);}
-     const stage=activateStage(stageId);
      people=crowd.map(person=>({person,mesh:{...personTemplates[person.id%personTemplates.length],model:modelMatrix(person.x,0,person.z,0)}}));
-     api.meshes=[...baseMeshes,stageMeshes.get(stage.id),...people.map(p=>p.mesh)];
+     const statusSigns=doors.map(d=>({...cubicleSigns.get(`${d.id}:${d.cubicle}`),model:modelMatrix(d.x-.3,0,0)}));
+     api.meshes=[...baseMeshes,...statusSigns,stageMeshes.get(stage.id),...people.map(p=>p.mesh)];
    },
  };
  return api;
