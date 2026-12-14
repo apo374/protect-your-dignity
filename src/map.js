@@ -110,8 +110,26 @@ export function lineOfSight(ax,az,bx,bz,doorState=doors){
  }
  return true;
 }
-export function activateStage(id='easy'){
+// Status IDs stay stable; only their physical cubicle changes on an EASY retry.
+export function resetCubicles(randomize=false,random=Math.random){
+ const slots=[0,1,2];
+ if(randomize)for(let i=slots.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]];}
+ for(let i=0;i<doors.length;i++){
+   const d=doors[i],slot=slots[i],target=targets.find(t=>t.id===d.id);
+   d.cubicle=slot+1;d.x=31.8+slot*3;d.open=false;
+   target.x=d.x;target.cubicle=d.cubicle;
+   target.label=`個室 ${String(d.cubicle).padStart(2,'0')} / ${d.id==='broken'?'故障中':d.id==='occupied'?'使用中':'空室'}`;
+ }
+ targets.find(t=>t.id==='seat').x=usableDoor().x-.3;
+}
+export function usableDoor(){return doors.find(d=>!d.locked);}
+export function insideUsableCubicle(player){
+ const d=usableDoor();
+ return d.open&&Math.abs(player.x-(d.x-.3))<1.26&&player.z< -8.7&&player.z> -12;
+}
+export function activateStage(id='easy',random=Math.random){
  const stage=STAGES.find(s=>s.id===id)||STAGES[0];
+ resetCubicles(stage.id==='easy',random);
  stageObstacles.splice(0,stageObstacles.length,...stage.props.map(p=>({...p})));
  crowd.length=0;
  for(let i=0;i<stage.crowdCount;i++){
@@ -145,7 +163,7 @@ export function locationName(x,z){
 }
 // Navigation distance to the usable cubicle (not a misleading through-wall line).
 export function distanceToToilet(x,z){
- const step=.75,start=[Math.floor(x/step),Math.floor(z/step)],goal=[50,-13];
+ const step=.75,start=[Math.floor(x/step),Math.floor(z/step)],goal=[Math.floor((usableDoor().x-.3)/step),-13];
  const key=(a,b)=>`${a},${b}`;const queue=[[...start,0]],seen=new Set([key(...start)]);
  const openDoors=doors.map(d=>({...d,open:!d.locked}));
  for(let head=0;head<queue.length;head++){

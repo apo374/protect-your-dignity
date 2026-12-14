@@ -417,8 +417,26 @@ function lineOfSight(ax,az,bx,bz,doorState=doors){
  }
  return true;
 }
-function activateStage(id='easy'){
+// Status IDs stay stable; only their physical cubicle changes on an EASY retry.
+function resetCubicles(randomize=false,random=Math.random){
+ const slots=[0,1,2];
+ if(randomize)for(let i=slots.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]];}
+ for(let i=0;i<doors.length;i++){
+   const d=doors[i],slot=slots[i],target=targets.find(t=>t.id===d.id);
+   d.cubicle=slot+1;d.x=31.8+slot*3;d.open=false;
+   target.x=d.x;target.cubicle=d.cubicle;
+   target.label=`個室 ${String(d.cubicle).padStart(2,'0')} / ${d.id==='broken'?'故障中':d.id==='occupied'?'使用中':'空室'}`;
+ }
+ targets.find(t=>t.id==='seat').x=usableDoor().x-.3;
+}
+function usableDoor(){return doors.find(d=>!d.locked);}
+function insideUsableCubicle(player){
+ const d=usableDoor();
+ return d.open&&Math.abs(player.x-(d.x-.3))<1.26&&player.z< -8.7&&player.z> -12;
+}
+function activateStage(id='easy',random=Math.random){
  const stage=STAGES.find(s=>s.id===id)||STAGES[0];
+ resetCubicles(stage.id==='easy',random);
  stageObstacles.splice(0,stageObstacles.length,...stage.props.map(p=>({...p})));
  crowd.length=0;
  for(let i=0;i<stage.crowdCount;i++){
@@ -452,7 +470,7 @@ function locationName(x,z){
 }
 // Navigation distance to the usable cubicle (not a misleading through-wall line).
 function distanceToToilet(x,z){
- const step=.75,start=[Math.floor(x/step),Math.floor(z/step)],goal=[50,-13];
+ const step=.75,start=[Math.floor(x/step),Math.floor(z/step)],goal=[Math.floor((usableDoor().x-.3)/step),-13];
  const key=(a,b)=>`${a},${b}`;const queue=[[...start,0]],seen=new Set([key(...start)]);
  const openDoors=doors.map(d=>({...d,open:!d.locked}));
  for(let head=0;head<queue.length;head++){
@@ -465,7 +483,7 @@ function distanceToToilet(x,z){
  return null;
 }
 
-return {TILE,SPAWN,STAGES,stageObstacles,crowd,floors,isFloor,obstacles,doors,targets,inBox,canStand,moveWithCollision,lineOfSight,activateStage,updateCrowd,locationName,distanceToToilet};
+return {TILE,SPAWN,STAGES,stageObstacles,crowd,floors,isFloor,obstacles,doors,targets,inBox,canStand,moveWithCollision,lineOfSight,resetCubicles,usableDoor,insideUsableCubicle,activateStage,updateCrowd,locationName,distanceToToilet};
 })();
 modules['world'] = (()=>{
 const {Geometry,SignAtlas,modelMatrix} = modules['engine'];
@@ -606,9 +624,6 @@ function buildWorld(renderer){
  g.box(34.5,.9,-3.45,3.6,.16,.65,0xc6c6ad);
  for(const x of [33.5,35.5]){g.cylinder(x,1,-3.6,.34,.15,0xd2d8c9,12);g.box(x,1.15,-3.3,.04,.28,.04,0x97a79a);}
  g.box(38.83,1.35,-5,.26,.65,.6,0xb9c8b4);
- sign(31.5,2.9,-11.86,2.5,.55,0,'01  故障中','OUT OF ORDER','red');
- sign(34.5,2.9,-11.86,2.5,.55,0,'02  使用中','OCCUPIED','red');
- sign(37.5,2.9,-11.86,2.5,.55,0,'03  空室','VACANT','green');
  // A distant closed entrance, mall branding and clock.
  sign(0,3.25,32.82,6,.9,Math.PI,'KASUMI MALL','HAVE A QUIET EVENING','gold');
  for(const x of [-4.5,0,4.5])g.box(x,1.8,32.9,4.35,3.55,.10,0x203e35);
@@ -620,6 +635,14 @@ function buildWorld(renderer){
    dg.box(-d.w+.18,1.1,.09,.07,.24,.09,0xb0b49a);
    dg.box(-d.w+.16,1.55,.078,.12,.12,.03,d.locked?0xc68b73:0xc4e5a6,0,.7);
    const mesh=renderer.upload(dg);doorMeshes.push({door:d,mesh,angle:0});
+ }
+ // Nine tiny sign templates reuse one atlas; retries allocate no GPU resources.
+ const cubicleSigns=new Map();
+ for(const [id,title,sub,style] of [['broken','故障中','OUT OF ORDER','red'],['occupied','使用中','OCCUPIED','red'],['available','空室','VACANT','green']]){
+   for(let slot=1;slot<=3;slot++){
+     const sg=new Geometry();sg.sign(0,2.9,-11.86,2.5,.55,0,atlas.add(`${String(slot).padStart(2,'0')}  ${title}`,sub,style));
+     cubicleSigns.set(`${id}:${slot}`,renderer.upload(sg));
+   }
  }
  renderer.setAtlas(atlas);
  const stageMeshes=new Map();
@@ -658,11 +681,12 @@ function buildWorld(renderer){
      if(active&&player)updateCrowd(dt,player);
      for(const {person,mesh} of people)mesh.model=modelMatrix(person.x,active?Math.sin(person.t*person.length*6)*.014:0,person.z,person.yaw);
    },
-   reset(stageId='easy'){
+   reset(stageId='easy',random=Math.random){
+     const stage=activateStage(stageId,random);
      for(const d of doorMeshes){d.door.open=false;d.angle=0;d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,0);}
-     const stage=activateStage(stageId);
      people=crowd.map(person=>({person,mesh:{...personTemplates[person.id%personTemplates.length],model:modelMatrix(person.x,0,person.z,0)}}));
-     api.meshes=[...baseMeshes,stageMeshes.get(stage.id),...people.map(p=>p.mesh)];
+     const statusSigns=doors.map(d=>({...cubicleSigns.get(`${d.id}:${d.cubicle}`),model:modelMatrix(d.x-.3,0,0)}));
+     api.meshes=[...baseMeshes,...statusSigns,stageMeshes.get(stage.id),...people.map(p=>p.mesh)];
    },
  };
  return api;
@@ -992,7 +1016,7 @@ return {loadSettings,saveSettings,formatTime,UI};
 modules['main'] = (()=>{
 const {Renderer} = modules['engine'];
 const {buildWorld} = modules['world'];
-const {SPAWN,STAGES,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox} = modules['map'];
+const {SPAWN,STAGES,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox,usableDoor,insideUsableCubicle} = modules['map'];
 const {Simulation,clamp,seededRandom} = modules['simulation'];
 const {Controls,MOVEMENT_SPEED} = modules['controls'];
 const {Sound} = modules['audio'];
@@ -1049,13 +1073,13 @@ function boot(){
    let best=null,bestScore=-100;
    const fx=Math.sin(player.yaw),fz=-Math.cos(player.yaw);
    for(const t of targets){
-     if(t.kind==='seat'&&(!doors[2].open||player.x<36.2||player.z> -8.7))continue;
+     if(t.kind==='seat'&&!insideUsableCubicle(player))continue;
      const dx=t.x-player.x,dz=t.z-player.z,d=Math.hypot(dx,dz);if(d>t.r)continue;
      const dot=d<.45?1:(fx*dx+fz*dz)/d;
      if(dot<.40||Math.abs(player.pitch)>.95)continue;
      if(!lineOfSight(player.x,player.z,t.x,t.z,doors))continue;
      const score=dot*3-d*.25+(t.kind==='seat'?3:0);
-     if(score>bestScore){bestScore=score;best={...t};if(t.id==='available'&&doors[2].open){best.action='扉を閉める';best.label='個室 03 / 開放中';}}
+     if(score>bestScore){bestScore=score;best={...t};if(t.id==='available'&&usableDoor().open){best.action='扉を閉める';best.label=`個室 ${String(t.cubicle||3).padStart(2,'0')} / 開放中`;}}
    }
    return best;
  }
@@ -1063,10 +1087,10 @@ function boot(){
    if(state!=='playing'||!currentTarget||sim.time-lastInteract<.65||sim.seating)return;lastInteract=sim.time;
    const target=currentTarget;
    if(target.kind==='seat'){
-     if(player.z> -8.7||!doors[2].open)return;
+     if(!insideUsableCubicle(player))return;
      sim.sit();controls.clear();ui.say('間に合った……のか。',sim.time,true,3);sound.door();
    }else if(target.id==='available'){
-     const d=doors[2];
+     const d=usableDoor();
      if(d.open&&inBox(player.x,player.z,{x:d.x,z:d.z,w:d.w,d:.15},.32)){ui.say('扉から、少し離れよう。',sim.time,true);return;}
      d.open=!d.open;sound.door();ui.say(d.open?target.text:'誰にも、邪魔はさせない。',sim.time,true);
    }else{

@@ -1,6 +1,6 @@
 import {Renderer} from './engine.js';
 import {buildWorld} from './world.js';
-import {SPAWN,STAGES,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox} from './map.js';
+import {SPAWN,STAGES,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox,usableDoor,insideUsableCubicle} from './map.js';
 import {Simulation,clamp,seededRandom} from './simulation.js';
 import {Controls,MOVEMENT_SPEED} from './controls.js';
 import {Sound} from './audio.js';
@@ -57,13 +57,13 @@ function boot(){
    let best=null,bestScore=-100;
    const fx=Math.sin(player.yaw),fz=-Math.cos(player.yaw);
    for(const t of targets){
-     if(t.kind==='seat'&&(!doors[2].open||player.x<36.2||player.z> -8.7))continue;
+     if(t.kind==='seat'&&!insideUsableCubicle(player))continue;
      const dx=t.x-player.x,dz=t.z-player.z,d=Math.hypot(dx,dz);if(d>t.r)continue;
      const dot=d<.45?1:(fx*dx+fz*dz)/d;
      if(dot<.40||Math.abs(player.pitch)>.95)continue;
      if(!lineOfSight(player.x,player.z,t.x,t.z,doors))continue;
      const score=dot*3-d*.25+(t.kind==='seat'?3:0);
-     if(score>bestScore){bestScore=score;best={...t};if(t.id==='available'&&doors[2].open){best.action='扉を閉める';best.label='個室 03 / 開放中';}}
+     if(score>bestScore){bestScore=score;best={...t};if(t.id==='available'&&usableDoor().open){best.action='扉を閉める';best.label=`個室 ${String(t.cubicle||3).padStart(2,'0')} / 開放中`;}}
    }
    return best;
  }
@@ -71,10 +71,10 @@ function boot(){
    if(state!=='playing'||!currentTarget||sim.time-lastInteract<.65||sim.seating)return;lastInteract=sim.time;
    const target=currentTarget;
    if(target.kind==='seat'){
-     if(player.z> -8.7||!doors[2].open)return;
+     if(!insideUsableCubicle(player))return;
      sim.sit();controls.clear();ui.say('間に合った……のか。',sim.time,true,3);sound.door();
    }else if(target.id==='available'){
-     const d=doors[2];
+     const d=usableDoor();
      if(d.open&&inBox(player.x,player.z,{x:d.x,z:d.z,w:d.w,d:.15},.32)){ui.say('扉から、少し離れよう。',sim.time,true);return;}
      d.open=!d.open;sound.door();ui.say(d.open?target.text:'誰にも、邪魔はさせない。',sim.time,true);
    }else{

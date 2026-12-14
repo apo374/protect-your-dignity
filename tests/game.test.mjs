@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Simulation,seededRandom} from '../src/simulation.js';
 import {MOVEMENT_SPEED} from '../src/controls.js';
-import {SPAWN,STAGES,canStand,moveWithCollision,doors,obstacles,targets,distanceToToilet,lineOfSight,activateStage,stageObstacles,crowd,updateCrowd,inBox} from '../src/map.js';
+import {SPAWN,STAGES,canStand,moveWithCollision,doors,obstacles,targets,distanceToToilet,lineOfSight,activateStage,stageObstacles,crowd,updateCrowd,inBox,usableDoor,insideUsableCubicle} from '../src/map.js';
 
 const quiet={moving:false,run:false,clench:false};
 function advance(sim,seconds,input=quiet){for(let t=0;t<seconds;t+=.05)sim.tick(.05,input);}
@@ -134,4 +134,54 @@ test('HARD remains beatable across 240 seeds with timed bracing and a 95m moveme
    assert.ok(s.urge>85,'hard clears stay tense with good timing');assert.ok(s.wavesSurvived>=3);
  }
  const s=new Simulation(()=>.5);s.reset('hard');assert.equal(s.urge,60);s.reset('normal');assert.equal(s.urge,28);s.reset('easy');assert.equal(s.urge,28);
+});
+
+
+test('all six EASY cubicle layouts have matching labels, locked doors and a reachable winning seat',()=>{
+ const layouts=new Set(),availableSlots=new Set();
+ try{
+   for(let first=0;first<3;first++)for(let second=0;second<2;second++){
+     // Enumerate every outcome of the two Fisher–Yates draws without flaky statistics.
+     const draws=[(first+.1)/3,(second+.1)/2];
+     doors.forEach(d=>d.open=true);
+     activateStage('easy',()=>draws.shift());
+     layouts.add(doors.map(d=>d.cubicle).join(','));
+     const free=usableDoor(),seat=targets.find(t=>t.id==='seat');availableSlots.add(free.cubicle);
+     assert.equal(doors.filter(d=>!d.locked).length,1);assert.ok(doors.every(d=>!d.open),'retry closes every door');
+     for(const d of doors){
+       const t=targets.find(t=>t.id===d.id);
+       assert.equal(t.x,d.x);assert.ok(t.label.includes(String(d.cubicle).padStart(2,'0')));
+       assert.ok(lineOfSight(d.x,-7,t.x,t.z),'door status can be investigated');
+       assert.equal(canStand(d.x,d.z),false);
+     }
+     assert.ok(Math.abs(seat.x-(free.x-.3))<.001);
+     const distance=distanceToToilet(SPAWN.x,SPAWN.z);assert.ok(distance>40&&distance<110);
+     assert.equal(insideUsableCubicle({x:seat.x,z:-9.5}),false,'closed door cannot qualify');
+     free.open=true;
+     assert.ok(canStand(free.x,free.z),'only the usable door opens');
+     for(const d of doors.filter(d=>d.locked)){
+       assert.equal(canStand(d.x,d.z),false);assert.equal(insideUsableCubicle({x:d.x,z:-9.5}),false);
+     }
+     assert.equal(insideUsableCubicle({x:free.x,z:-7}),false,'hallway is not a win');
+     const player={...SPAWN},sim=new Simulation(seededRandom(12));
+     const points=[[4,27],[4,13],[5.7,10],[9.3,6],[21,6],[27,4],[28,-7],[32,-6.8],[free.x,-6.8],[free.x,-9.4]];
+     for(const [x,z] of points){
+       for(let i=0;i<5000&&Math.hypot(x-player.x,z-player.z)>.06;i++){
+         const clench=sim.wave==='active';
+         if(!clench){const dist=Math.hypot(x-player.x,z-player.z),step=Math.min(dist,MOVEMENT_SPEED.walk*.05);moveWithCollision(player,(x-player.x)/dist*step,(z-player.z)/dist*step);}
+         sim.tick(.05,{...quiet,moving:!clench,clench});assert.equal(sim.status,'playing');
+       }
+       assert.ok(Math.hypot(x-player.x,z-player.z)<.1,'route reaches randomized cubicle');
+     }
+     assert.ok(insideUsableCubicle(player));assert.ok(lineOfSight(player.x,player.z,seat.x,seat.z));
+     assert.ok(Math.hypot(player.x-seat.x,player.z-seat.z)<seat.r);
+     sim.sit();advance(sim,2.3);assert.equal(sim.status,'won');
+     assert.ok(distanceToToilet(free.x,-7)<distanceToToilet(free.x+(free.cubicle===3?-3:3),-7),'failure distance follows actual usable cubicle');
+   }
+   assert.equal(layouts.size,6);assert.equal(availableSlots.size,3);
+   for(const id of ['normal','hard']){
+     activateStage(id,()=>{throw new Error('other stages must stay fixed');});
+     assert.deepEqual(doors.map(d=>d.cubicle),[1,2,3]);assert.ok(Math.abs(usableDoor().x-37.8)<.001);
+   }
+ }finally{activateStage('normal');crowd.length=0;stageObstacles.length=0;}
 });
