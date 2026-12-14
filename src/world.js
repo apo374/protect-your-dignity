@@ -1,5 +1,5 @@
 import {Geometry,SignAtlas,modelMatrix} from './engine.js';
-import {floors,TILE,obstacles,doors,STAGES,crowd,activateStage,updateCrowd} from './map.js';
+import {floors,TILE,obstacles,doors,STAGES,crowd,activateStage,updateCrowd,RESTROOMS,restroomObstacles} from './map.js';
 
 export function buildWorld(renderer){
  const g=new Geometry(),atlas=new SignAtlas(),signs=new Geometry();
@@ -49,7 +49,7 @@ export function buildWorld(renderer){
  for(let z=-9;z<13;z+=6)for(const x of [-7.5,7.5])light(x,z);
  for(let x=-21;x<=36;x+=6){light(x,-7.5);if(x< -12||x>12)light(x,6,1.6);}
  for(const z of [-3,3])light(27,z,1.6);
- light(-1.5,-15,1.8);light(34.5,-5.5,2.5);
+ for(const room of RESTROOMS){light(room.left+4.5,room.back+6.5,2.5);for(const offset of [1.5,4.5,7.5])light(room.left+offset,room.back+1.8,1.3);}
  // Slatted storefronts, with illuminated fascia and shallow window displays.
  function shop(x,z,yaw,name,sub,w=6){
    const local=(px,py,pz)=>[x+px*Math.cos(yaw)+pz*Math.sin(yaw),py,z-px*Math.sin(yaw)+pz*Math.cos(yaw)];
@@ -125,10 +125,7 @@ export function buildWorld(renderer){
  sign(7.39,1.55,4.9,1.7,.9,Math.PI/2,'東側トイレ →','左折、その先を右へ','cream');
  g.box(7.3,1.0,4.9,.15,2,1.8,0x273e30);
  sign(-23.82,2.8,5.5,3.5,.7,Math.PI/2,'お手洗い','RESTROOMS / WEST');
- g.box(-25.1,.75,5.1,.45,1.5,3.8,0x687553);
- sign(-24.83,1.25,5.1,2.9,.9,Math.PI/2,'清 掃 中','CLEANING / USE NORTH WC','gold');
  sign(-1.5,3.25,-12.1,4,.7,0,'お手洗い','RESTROOMS / NORTH');
- sign(-1.5,2.9,-20.85,4,.7,0,'東側トイレをご利用ください →','ALL CUBICLES OCCUPIED','gold');
  sign(30.12,3.1,-7.5,4.8,.78,-Math.PI/2,'お手洗い','RESTROOMS / EAST');
  sign(13,3.2,29.86,3.6,.7,Math.PI,'▣ コインロッカー','COIN LOCKERS','cream');
  // Restroom mirrors, washbasins, and a hand dryer.
@@ -148,14 +145,25 @@ export function buildWorld(renderer){
    dg.box(-d.w+.16,1.55,.078,.12,.12,.03,d.locked?0xc68b73:0xc4e5a6,0,.7);
    const mesh=renderer.upload(dg);doorMeshes.push({door:d,mesh,angle:0});
  }
- // Nine tiny sign templates reuse one atlas; retries allocate no GPU resources.
+ // Shared templates keep all room/status combinations allocation-free on retries.
  const cubicleSigns=new Map();
- for(const [id,title,sub,style] of [['broken','故障中','OUT OF ORDER','red'],['occupied','使用中','OCCUPIED','red'],['available','空室','VACANT','green']]){
+ for(const [id,title,sub,style] of [['broken','故障中','OUT OF ORDER','red'],['occupied','使用中','OCCUPIED','red'],['available','空室','VACANT','green'],['cleaning','清掃中','CLEANING','gold']]){
    for(let slot=1;slot<=3;slot++){
-     const sg=new Geometry();sg.sign(0,2.9,-11.86,2.5,.55,0,atlas.add(`${String(slot).padStart(2,'0')}  ${title}`,sub,style));
+     const sg=new Geometry();sg.sign(0,2.98,0,2.5,.48,0,atlas.add(`${String(slot).padStart(2,'0')}  ${title}`,sub,style));
      cubicleSigns.set(`${id}:${slot}`,renderer.upload(sg));
    }
  }
+ const roomSigns=new Map();
+ for(const room of RESTROOMS)for(const [state,title,sub,style] of [
+   ['available','利用可能','CHECK CUBICLE SIGNS','green'],['cleaning','清 掃 中','CLEANING / TRY ANOTHER WC','gold'],['occupied','全室使用中','OCCUPIED / TRY ANOTHER WC','red'],
+ ]){
+   const sg=new Geometry(),{x,z,yaw}=room.entry;
+   sg.sign(x,2.3,z,2.7,.65,yaw,atlas.add(title,sub,style));
+   roomSigns.set(`${room.id}:${state}`,renderer.upload(sg));
+ }
+ const barrier=new Geometry();barrier.box(-25.1,.75,5.1,.45,1.5,3.8,0x687553);
+ barrier.sign(-24.83,1.25,5.1,2.9,.9,Math.PI/2,atlas.add('清 掃 中','CLEANING / TRY ANOTHER WC','gold'));
+ const barrierMesh=renderer.upload(barrier);
  renderer.setAtlas(atlas);
  const stageMeshes=new Map();
  for(const stage of STAGES){
@@ -197,8 +205,15 @@ export function buildWorld(renderer){
      const stage=activateStage(stageId,random);
      for(const d of doorMeshes){d.door.open=false;d.angle=0;d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,0);}
      people=crowd.map(person=>({person,mesh:{...personTemplates[person.id%personTemplates.length],model:modelMatrix(person.x,0,person.z,0)}}));
-     const statusSigns=doors.map(d=>({...cubicleSigns.get(`${d.id}:${d.cubicle}`),model:modelMatrix(d.x-.3,0,0)}));
-     api.meshes=[...baseMeshes,...statusSigns,stageMeshes.get(stage.id),...people.map(p=>p.mesh)];
+     const plaque=(id,slot,x,z)=>({...cubicleSigns.get(`${id}:${slot}`),model:modelMatrix(x-.3,0,z+.10)});
+     const statusSigns=doors.map(d=>plaque(d.id,d.cubicle,d.x,d.z));
+     const closedDoors=restroomObstacles.filter(o=>o.type==='blocked-door').map(d=>{
+       const room=RESTROOMS.find(r=>r.id===d.roomId);
+       statusSigns.push(plaque(room.state,d.slot,d.x,d.z));
+       return {...doorMeshes[0].mesh,model:modelMatrix(d.x+d.w/2,0,d.z)};
+     });
+     api.meshes=[...baseMeshes,...closedDoors,...statusSigns,...RESTROOMS.map(r=>roomSigns.get(`${r.id}:${r.state}`)),
+       ...(RESTROOMS[1].state==='cleaning'?[barrierMesh]:[]),stageMeshes.get(stage.id),...people.map(p=>p.mesh)];
    },
  };
  return api;
