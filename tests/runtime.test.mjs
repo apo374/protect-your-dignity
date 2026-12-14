@@ -56,6 +56,7 @@ test('packed app handles stage selection, PC movement, mouse look, touch, pause 
  for(const id of ['normal','hard']){
    element('pause').onclick();element('quit-game').onclick();element('start').onclick();element('stage-'+id).onclick();step(10);
    assert.equal(element('stage-indicator').textContent,id.toUpperCase()+' · 1F');assert.equal(element('stage-screen').classList.contains('hidden'),true);
+   assert.ok(element('urge-value').innerHTML.startsWith(id==='hard'?'60':'28'),'selected stage uses correct pressure rules');
  }
  assert.equal(errors.length,0);
 });

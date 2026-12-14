@@ -109,3 +109,29 @@ test('each difficulty adds the advertised crowds and obstacles without blocking 
    }
  }finally{activateStage('easy');}
 });
+
+test('HARD requires wave management: ignoring waves or rushing fails before crossing the maze',()=>{
+ for(let seed=1;seed<=80;seed++)for(const run of [false,true]){
+   const s=new Simulation(seededRandom(seed));s.reset('hard');let distance=0;
+   while(s.status==='playing'&&s.time<30){s.tick(.05,{moving:true,run,clench:false});distance+=(run?MOVEMENT_SPEED.run:MOVEMENT_SPEED.walk)*.05;}
+   assert.equal(s.status,'lost');assert.ok(distance<89,'cannot outrun the first strong surge');assert.ok(s.time<14);
+ }
+});
+
+test('HARD remains beatable across 240 seeds with timed bracing and a 95m movement budget',()=>{
+ // Isolated pressure budget. Collision/navigation tests separately check the
+ // physical maze and pedestrians; this is not a browser playthrough.
+ for(let seed=1;seed<=240;seed++){
+   const s=new Simulation(seededRandom(seed));s.reset('hard');let distance=0;
+   while(s.status==='playing'&&s.time<100){
+     const clench=s.wave==='active'||s.wave==='calm'&&s.eventWarning&&s.eventAt-s.time<.5;
+     const moving=s.wave==='calm'&&!s.seating;
+     if(moving)distance+=(clench?MOVEMENT_SPEED.clench:MOVEMENT_SPEED.walk)*.05;
+     if(distance>=95&&!s.seating)s.sit();
+     s.tick(.05,{moving:moving&&!s.seating,run:false,clench});
+   }
+   assert.equal(s.status,'won',`seed ${seed}: ${s.time}s / ${s.urge}%`);
+   assert.ok(s.urge>85,'hard clears stay tense with good timing');assert.ok(s.wavesSurvived>=3);
+ }
+ const s=new Simulation(()=>.5);s.reset('hard');assert.equal(s.urge,60);s.reset('normal');assert.equal(s.urge,28);s.reset('easy');assert.equal(s.urge,28);
+});
