@@ -12,7 +12,7 @@ export function loadSettings(){
 }
 export function saveSettings(settings){try{localStorage.setItem('dignity.settings.v1',JSON.stringify(settings));}catch{}}
 export const formatTime=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-const recordKey=id=>id==='easy'?'dignity.record.v1':`dignity.record.${id}.v1`;
+const recordKey=id=>id==='easy'?'dignity.record.v1':id==='hard'?'dignity.record.hard.v2':`dignity.record.${id}.v1`;
 function loadRecord(id='easy'){
  try{const r=JSON.parse(localStorage.getItem(recordKey(id))||'null');if(r&&Number.isFinite(r.time)&&Number.isFinite(r.score)&&r.time>=0&&r.score>=0&&r.score<=100)return r;}catch{}
  return null;
@@ -58,7 +58,7 @@ export class UI {
    e['stamina-bar'].style.background=sim.exhausted?'#e3aa8e':'#b6d4c4';e.clench.classList.toggle('exhausted',sim.exhausted);
    e.location.textContent=location;e.timer.textContent=formatTime(sim.time);
    const wave=sim.wave!=='calm';e['wave-warning'].classList.toggle('hidden',!wave);document.body.classList.toggle('wave-active',sim.wave==='active');
-   if(wave){e['wave-label'].textContent=sim.wave==='warning'?'便意の波、接近。':'耐えろ。今が、正念場。';e['wave-countdown'].textContent=Math.max(0,sim.waveRemaining).toFixed(1);e['wave-detail'].textContent=sim.clenching?'締めている / 耐久力に注意':'立ち止まって「締める」を長押し';}
+   if(wave){e['wave-label'].textContent=sim.wave==='warning'?'便意の波、接近。':'耐えろ。今が、正念場。';e['wave-countdown'].textContent=Math.max(0,sim.waveRemaining).toFixed(1);e['wave-detail'].textContent=sim.clenching?'穴をしめている / 耐久力に注意':sim.difficulty==='hard'&&sim.wave==='warning'?'予兆中は力を抜く。波が来たら静止して穴をしめる':'立ち止まって「穴をしめる」を長押し';}
    e.objective.style.opacity=wave||sim.time>10?'0':'1';
    e.interact.disabled=!target||sim.seating>0;e.interact.classList.toggle('available',!!target);
    e['interact-text'].textContent=target?.action||'調べる';e['target-label'].textContent=sim.seating?'着席中……':target?.label||'';
@@ -70,7 +70,7 @@ export class UI {
    const title=$('panel-title'),body=$('panel-body');
    if(type==='how'){
      $('panel-kicker').textContent='FIELD MANUAL';title.textContent='生き抜くために。';
-     body.innerHTML=`<div class="manual-row"><b>移動</b><span>スマホは左のスティックで移動。PCはWASDキー。スワイプ、マウスのドラッグ、または矢印キーで見回す。</span></div><div class="manual-row"><b>走る</b><span>「走る」またはShiftを長押し。ただし、便意も急上昇する。</span></div><div class="manual-row"><b>締める</b><span>「締める」またはSpaceを長押し。耐久力が尽きたら指を離し、回復を待つ。</span></div><div class="manual-row"><b>調べる</b><span>照準を案内板や扉に向け、近くで「調べる」またはE。個室に入り、便座で「座る」と生還。</span></div><p><strong>腹が鳴ったら、波が来る。</strong><br>予兆は約3秒。立ち止まって締めると、少ない便意で切り抜けられる。</p><p class="panel-note">イヤホン推奨。排泄物の直接的な描写はありません。<br>PC：WASD 移動 / ドラッグ・矢印 視点 / Shift 走る / Space 締める / E 調べる / Esc 一時停止</p>`;
+     body.innerHTML=`<div class="manual-row"><b>移動</b><span>スマホは左のスティックで移動。PCはWASDキー。スワイプ、マウスのドラッグ、または矢印キーで見回す。</span></div><div class="manual-row"><b>走る</b><span>「走る」またはShiftを長押し。ただし、便意も急上昇する。</span></div><div class="manual-row"><b>穴をしめる</b><span>「穴をしめる」またはSpaceを長押し。耐久力が尽きたら指を離し、回復を待つ。</span></div><div class="manual-row"><b>調べる</b><span>照準を案内板や扉に向け、近くで「調べる」またはE。個室に入り、便座で「座る」と生還。</span></div><p><strong>腹が鳴ったら、波が来る。</strong><br>予兆は約2〜3秒。波が来たら立ち止まって穴をしめる。HARDは予兆中に耐久力を回復し、波が始まってから耐えるのが基本。</p><p class="panel-note">イヤホン推奨。排泄物の直接的な描写はありません。<br>PC：WASD 移動 / ドラッグ・矢印 視点 / Shift 走る / Space 穴をしめる / E 調べる / Esc 一時停止</p>`;
    }else if(type==='settings'){
      $('panel-kicker').textContent='PERSONAL CONFIGURATION';title.textContent='備えを、整える。';const s=this.settings;
      body.innerHTML=`<div class="setting"><label for="volume">音量 <output id="volume-out">${Math.round(s.volume*100)}%</output></label><input id="volume" type="range" min="0" max="100" step="1" value="${Math.round(s.volume*100)}"></div><div class="setting"><label>ミュート<input id="muted" type="checkbox" ${s.muted?'checked':''}></label></div><div class="setting"><label for="sensitivity">視点の感度 <output id="sensitivity-out">${s.sensitivity.toFixed(1)}</output></label><input id="sensitivity" type="range" min="0.4" max="2" step="0.1" value="${s.sensitivity}"></div><div class="setting"><label>画面の揺れ・歪み<input id="motion" type="checkbox" ${s.motion?'checked':''}></label></div><div class="setting"><label>振動（対応端末）<input id="vibration" type="checkbox" ${s.vibration?'checked':''}></label></div><div class="setting"><label>描画品質<select id="quality"><option value="auto">自動</option><option value="low">軽量</option><option value="high">高精細</option></select></label></div><p class="panel-note">音はスタート操作で有効になります。振動の利用可否は端末とブラウザにより異なります。</p>`;

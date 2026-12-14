@@ -10,13 +10,16 @@ const normalProps=[
 export const STAGES=[
  {id:'easy',level:'EASY',name:'閉店間際のモール',description:'静かな館内。案内板を頼りに、まずは生還を。',crowdCount:0,props:[]},
  {id:'normal',level:'NORMAL',name:'週末のショッピングモール',description:'行き交う買い物客と搬入カート。進路を見極めろ。',crowdCount:8,props:normalProps},
- {id:'hard',level:'HARD',name:'セール最終日のモール',description:'増える人混み、売り場にはみ出す什器。一瞬の判断が命取り。',crowdCount:18,props:[...normalProps,
+ {id:'hard',level:'HARD',name:'セール最終日のモール',description:'便意60%からの戦い。強い波と蛇行する通路を突破しろ。',crowdCount:24,props:[...normalProps,
    {x:4.7,z:24,w:2.2,d:1.4,type:'display'},
    {x:-4,z:14,w:2.4,d:1.4,type:'display'},
    {x:5.7,z:10,w:2,d:1.6,type:'cart'},
    {x:22,z:4.3,w:1.3,d:1.1,type:'cart'},
    {x:15,z:-6.3,w:2.2,d:1.4,type:'display'},
    {x:28,z:-8.8,w:1.2,d:.9,type:'cart'},
+   {x:-3,z:25.5,w:11.3,d:.85,type:'display'},
+   {x:3,z:20.8,w:11.3,d:.85,type:'display'},
+   {x:-3,z:16.1,w:11.3,d:.85,type:'display'},
  ]},
 ];
 export const stageObstacles=[];
@@ -112,8 +115,8 @@ export function activateStage(id='easy'){
  stageObstacles.splice(0,stageObstacles.length,...stage.props.map(p=>({...p})));
  crowd.length=0;
  for(let i=0;i<stage.crowdCount;i++){
-   const [ax,az,bx,bz]=crowdRoutes[i],length=Math.hypot(bx-ax,bz-az);
-   const person={id:i,x:ax,z:az,w:.56,d:.56,ax,az,bx,bz,t:(i*.337+.2)%1,direction:i%2?-1:1,speed:.65+(i%4)*.12,length,yaw:0};
+   const [ax,az,bx,bz]=crowdRoutes[i%crowdRoutes.length],length=Math.hypot(bx-ax,bz-az);
+   const person={id:i,x:ax,z:az,w:.56,d:.56,ax,az,bx,bz,t:(i*.337+.2)%1,direction:i%2?-1:1,speed:(.65+(i%4)*.12)*(stage.id==='hard'?1.35:1),length,yaw:0};
    for(let attempt=0;attempt<24;attempt++){
      person.x=ax+(bx-ax)*person.t;person.z=az+(bz-az)*person.t;
      if(canStand(person.x,person.z,.29,doors))break;

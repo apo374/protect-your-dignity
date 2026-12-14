@@ -88,7 +88,7 @@
       <div class="stage-list">
         <button id="stage-easy" class="stage-card easy" aria-label="EASY 閉店間際のモール"><span class="stage-number">01</span><span class="stage-card-body"><span class="difficulty">EASY</span><strong>閉店間際のモール</strong><span class="stage-description">静かな館内。案内板を頼りに、まずは生還を。</span><span class="stage-spec">人混みなし / 基本の探索</span><span id="stage-best-easy" class="stage-best">生還記録なし</span></span><span class="stage-arrow">↗</span></button>
         <button id="stage-normal" class="stage-card normal" aria-label="NORMAL 週末のショッピングモール"><span class="stage-number">02</span><span class="stage-card-body"><span class="difficulty">NORMAL</span><strong>週末のショッピングモール</strong><span class="stage-description">行き交う買い物客と搬入カート。進路を見極めろ。</span><span class="stage-spec">買い物客 8人 / 追加の障害物 3個</span><span id="stage-best-normal" class="stage-best">生還記録なし</span></span><span class="stage-arrow">↗</span></button>
-        <button id="stage-hard" class="stage-card hard" aria-label="HARD セール最終日のモール"><span class="stage-number">03</span><span class="stage-card-body"><span class="difficulty">HARD</span><strong>セール最終日のモール</strong><span class="stage-description">増える人混み、はみ出す什器。今度こそ、限界。</span><span class="stage-spec">買い物客 18人 / 追加の障害物 9個</span><span id="stage-best-hard" class="stage-best">生還記録なし</span></span><span class="stage-arrow">↗</span></button>
+        <button id="stage-hard" class="stage-card hard" aria-label="HARD セール最終日のモール"><span class="stage-number">03</span><span class="stage-card-body"><span class="difficulty">HARD</span><strong>セール最終日のモール</strong><span class="stage-description">便意60%からの戦い。強い波と蛇行する通路を突破しろ。</span><span class="stage-spec">買い物客 24人 / 追加障害物 12個 / 強烈な波</span><span id="stage-best-hard" class="stage-best">生還記録なし</span></span><span class="stage-arrow">↗</span></button>
       </div>
       <p class="stage-foot">便意の予兆を聞け。人の流れを読め。尊厳を守れ。</p>
     </section>
@@ -100,18 +100,18 @@
         <div class="meter-secondary"><span>肛門耐久力</span><div class="stamina-track"><div id="stamina-bar"></div></div><span id="stamina-value">100%</span></div>
         <div class="location-row"><span><span id="stage-indicator">EASY · 1F</span> <i>/</i> <span id="location">南エントランス</span></span><span id="timer">00:00</span></div>
       </div>
-      <div id="wave-warning" class="hidden"><span class="warning-icon">!</span><div><strong id="wave-label">便意の波、接近。</strong><span id="wave-detail">立ち止まって「締める」を長押し</span></div><span id="wave-countdown"></span></div>
+      <div id="wave-warning" class="hidden"><span class="warning-icon">!</span><div><strong id="wave-label">便意の波、接近。</strong><span id="wave-detail">立ち止まって「穴をしめる」を長押し</span></div><span id="wave-countdown"></span></div>
       <div class="crosshair" aria-hidden="true"></div>
       <div id="target-label"></div>
       <div id="objective"><span>OBJECTIVE</span><p>案内板を頼りに、トイレを探す。</p></div>
       <div id="look-zone" aria-label="スワイプで視点移動"></div>
       <div id="subtitle" role="status"></div>
-      <div id="desktop-controls" aria-label="PC操作ガイド"><span class="eyebrow">KEYBOARD & MOUSE</span><div><kbd>W A S D</kbd><span>移動</span><kbd>ドラッグ / ← ↑ ↓ →</kbd><span>視点</span></div><div><kbd>Shift</kbd><span>走る</span><kbd>Space</kbd><span>締める</span><kbd>E</kbd><span>調べる</span><kbd>Esc</kbd><span>一時停止</span></div></div>
+      <div id="desktop-controls" aria-label="PC操作ガイド"><span class="eyebrow">KEYBOARD & MOUSE</span><div><kbd>W A S D</kbd><span>移動</span><kbd>ドラッグ / ← ↑ ↓ →</kbd><span>視点</span></div><div><kbd>Shift</kbd><span>走る</span><kbd>Space</kbd><span>穴をしめる</span><kbd>E</kbd><span>調べる</span><kbd>Esc</kbd><span>一時停止</span></div></div>
       <div id="controls">
         <div class="movement-control"><div id="joystick" aria-label="移動ジョイスティック"><span class="joystick-cross"></span><span id="joystick-knob"></span></div><span class="control-caption">MOVE</span></div>
         <div class="action-controls">
           <button id="interact" class="action interact" disabled><span class="action-symbol">⌾</span><span id="interact-text">調べる</span></button>
-          <div class="hold-actions"><button id="run" class="action run"><span class="action-symbol">↟</span><span>走る</span></button><button id="clench" class="action clench"><span class="action-symbol">◈</span><span>締める</span><small>HOLD</small></button></div>
+          <div class="hold-actions"><button id="run" class="action run"><span class="action-symbol">↟</span><span>走る</span></button><button id="clench" class="action clench"><span class="action-symbol">◈</span><span>穴をしめる</span><small>HOLD</small></button></div>
         </div>
       </div>
       <div class="hud-bottom"><span id="control-hint">右側スワイプで視点移動</span><span>生存を、あきらめない。</span></div>
@@ -317,13 +317,16 @@ const normalProps=[
 const STAGES=[
  {id:'easy',level:'EASY',name:'閉店間際のモール',description:'静かな館内。案内板を頼りに、まずは生還を。',crowdCount:0,props:[]},
  {id:'normal',level:'NORMAL',name:'週末のショッピングモール',description:'行き交う買い物客と搬入カート。進路を見極めろ。',crowdCount:8,props:normalProps},
- {id:'hard',level:'HARD',name:'セール最終日のモール',description:'増える人混み、売り場にはみ出す什器。一瞬の判断が命取り。',crowdCount:18,props:[...normalProps,
+ {id:'hard',level:'HARD',name:'セール最終日のモール',description:'便意60%からの戦い。強い波と蛇行する通路を突破しろ。',crowdCount:24,props:[...normalProps,
    {x:4.7,z:24,w:2.2,d:1.4,type:'display'},
    {x:-4,z:14,w:2.4,d:1.4,type:'display'},
    {x:5.7,z:10,w:2,d:1.6,type:'cart'},
    {x:22,z:4.3,w:1.3,d:1.1,type:'cart'},
    {x:15,z:-6.3,w:2.2,d:1.4,type:'display'},
    {x:28,z:-8.8,w:1.2,d:.9,type:'cart'},
+   {x:-3,z:25.5,w:11.3,d:.85,type:'display'},
+   {x:3,z:20.8,w:11.3,d:.85,type:'display'},
+   {x:-3,z:16.1,w:11.3,d:.85,type:'display'},
  ]},
 ];
 const stageObstacles=[];
@@ -419,8 +422,8 @@ function activateStage(id='easy'){
  stageObstacles.splice(0,stageObstacles.length,...stage.props.map(p=>({...p})));
  crowd.length=0;
  for(let i=0;i<stage.crowdCount;i++){
-   const [ax,az,bx,bz]=crowdRoutes[i],length=Math.hypot(bx-ax,bz-az);
-   const person={id:i,x:ax,z:az,w:.56,d:.56,ax,az,bx,bz,t:(i*.337+.2)%1,direction:i%2?-1:1,speed:.65+(i%4)*.12,length,yaw:0};
+   const [ax,az,bx,bz]=crowdRoutes[i%crowdRoutes.length],length=Math.hypot(bx-ax,bz-az);
+   const person={id:i,x:ax,z:az,w:.56,d:.56,ax,az,bx,bz,t:(i*.337+.2)%1,direction:i%2?-1:1,speed:(.65+(i%4)*.12)*(stage.id==='hard'?1.35:1),length,yaw:0};
    for(let attempt=0;attempt<24;attempt++){
      person.x=ax+(bx-ax)*person.t;person.z=az+(bz-az)*person.t;
      if(canStand(person.x,person.z,.29,doors))break;
@@ -672,20 +675,27 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function seededRandom(seed=Date.now()){
  let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};
 }
+const STANDARD_BALANCE={initialUrge:28,baseRate:.25,moveRate:.09,runRate:1.14,firstWave:14,firstWaveRange:4,warning:3.2,waveDuration:4.6,waveDurationRange:1.2,waveInterval:18,waveIntervalRange:9,waveRate:2.75,bracedWaveRate:.14,movingBracedWaveRate:1.25,guardedRelief:4,relief:2,recoverMoving:9,recoverStill:12,bump: .65,bumpCooldown:2.2,eventRelief:5};
+const DIFFICULTY={
+ easy:STANDARD_BALANCE,
+ normal:STANDARD_BALANCE,
+ hard:{...STANDARD_BALANCE,initialUrge:60,baseRate:.65,moveRate:.25,runRate:2.6,firstWave:5,firstWaveRange:1.5,warning:2.4,waveDuration:4,waveDurationRange:.5,waveInterval:5.5,waveIntervalRange:2.5,waveRate:7,bracedWaveRate:.26,movingBracedWaveRate:2.6,guardedRelief:1.2,relief:.5,recoverMoving:8,recoverStill:14,bump:3.5,bumpCooldown:1.25,eventRelief:2},
+};
 class Simulation {
  constructor(random=Math.random){this.random=random;this.reset();}
- reset(){
-   this.time=0;this.urge=28;this.stamina=100;this.exhausted=false;this.clenching=false;this.running=false;
-   this.wave='calm';this.waveRemaining=0;this.nextWave=14+this.random()*4;this.wavesSurvived=0;
+ reset(difficulty=this.difficulty||'easy'){
+   this.difficulty=Object.hasOwn(DIFFICULTY,difficulty)?difficulty:'easy';this.balance=DIFFICULTY[this.difficulty];const b=this.balance;
+   this.time=0;this.urge=b.initialUrge;this.stamina=100;this.exhausted=false;this.clenching=false;this.running=false;
+   this.wave='calm';this.waveRemaining=0;this.nextWave=b.firstWave+this.random()*b.firstWaveRange;this.wavesSurvived=0;
    this.nextEvent=30+this.random()*9;this.eventWarning=null;this.eventAt=0;this.reliefUntil=0;
    this.collisionCooldown=0;this.status='playing';this.messages=[];this.events=[];this.seating=0;
  }
  emit(type,data={}){this.events.push({type,...data});}
  drain(){const events=this.events;this.events=[];return events;}
- bump(){if(this.collisionCooldown<=0){this.urge=Math.min(100,this.urge+.65);this.collisionCooldown=2.2;this.emit('bump');}}
+ bump(){if(this.collisionCooldown<=0){this.urge=Math.min(100,this.urge+this.balance.bump);this.collisionCooldown=this.balance.bumpCooldown;this.emit('bump');}}
  tick(dt,input){
    if(this.status!=='playing')return;
-   dt=Math.min(Math.max(dt,0),.1);this.time+=dt;this.collisionCooldown-=dt;
+   dt=Math.min(Math.max(dt,0),.1);this.time+=dt;this.collisionCooldown-=dt;const b=this.balance;
    const moving=!!input.moving;
    this.running=!!input.run&&moving&&!input.clench&&!this.seating;
    if(this.exhausted&&!input.clench&&this.stamina>=24){this.exhausted=false;this.emit('recovered');}
@@ -693,19 +703,19 @@ class Simulation {
    if(this.clenching){
      this.stamina=Math.max(0,this.stamina-dt*(this.wave==='active'?19:16));
      if(this.stamina<=0){this.exhausted=true;this.clenching=false;this.emit('exhausted');}
-   }else this.stamina=Math.min(100,this.stamina+dt*(moving?9:12));
-   if(this.wave==='calm'&&this.time>=this.nextWave){this.wave='warning';this.waveRemaining=3.2;this.emit('wave-warning');}
+   }else this.stamina=Math.min(100,this.stamina+dt*(moving?b.recoverMoving:b.recoverStill));
+   if(this.wave==='calm'&&this.time>=this.nextWave){this.wave='warning';this.waveRemaining=b.warning;this.emit('wave-warning');}
    if(this.wave!=='calm'){
      this.waveRemaining-=dt;
      if(this.waveRemaining<=0){
-       if(this.wave==='warning'){this.wave='active';this.waveRemaining=4.6+this.random()*1.2;this.emit('wave-start');}
-       else {this.wave='calm';this.wavesSurvived++;const relief=this.clenching&&!moving?4:2;this.urge=Math.max(0,this.urge-relief);this.nextWave=this.time+18+this.random()*9;this.emit('wave-end');}
+       if(this.wave==='warning'){this.wave='active';this.waveRemaining=b.waveDuration+this.random()*b.waveDurationRange;this.emit('wave-start');}
+       else {this.wave='calm';this.wavesSurvived++;const relief=this.clenching&&!moving?b.guardedRelief:b.relief;this.urge=Math.max(0,this.urge-relief);this.nextWave=this.time+b.waveInterval+this.random()*b.waveIntervalRange;this.emit('wave-end');}
      }
    }
-   let rate=.25+(moving?.09:0)+(this.running?1.14:0);
+   let rate=b.baseRate+(moving?b.moveRate:0)+(this.running?b.runRate:0);
    if(this.time<this.reliefUntil)rate*=.15;
    if(this.clenching)rate*=.20;
-   if(this.wave==='active')rate+=this.clenching?(moving?1.25:.14):2.75;
+   if(this.wave==='active')rate+=this.clenching?(moving?b.movingBracedWaveRate:b.bracedWaveRate):b.waveRate;
    this.urge=clamp(this.urge+rate*dt,0,100);
    // Random shocks always have a warning; they never overlap a wave.
    if(this.time>=this.nextEvent&&this.wave==='calm'&&!this.eventWarning){
@@ -714,7 +724,7 @@ class Simulation {
    }
    if(this.eventWarning&&this.time>=this.eventAt&&this.wave==='calm'){
      const event=this.eventWarning;this.eventWarning=null;
-     if(event==='relief'){this.urge=Math.max(0,this.urge-5);this.reliefUntil=this.time+4;}
+     if(event==='relief'){this.urge=Math.max(0,this.urge-b.eventRelief);this.reliefUntil=this.time+4;}
      else this.urge=Math.min(100,this.urge+(this.clenching?event==='sneeze'?1.2:.7:event==='sneeze'?5:3));
      this.emit('event',{event});
    }
@@ -731,7 +741,7 @@ class Simulation {
  }
 }
 
-return {clamp,seededRandom,Simulation};
+return {clamp,seededRandom,DIFFICULTY,Simulation};
 })();
 modules['audio'] = (()=>{
 // Original sounds synthesized with Web Audio: no recordings or external assets.
@@ -881,7 +891,7 @@ function loadSettings(){
 }
 function saveSettings(settings){try{localStorage.setItem('dignity.settings.v1',JSON.stringify(settings));}catch{}}
 const formatTime=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
-const recordKey=id=>id==='easy'?'dignity.record.v1':`dignity.record.${id}.v1`;
+const recordKey=id=>id==='easy'?'dignity.record.v1':id==='hard'?'dignity.record.hard.v2':`dignity.record.${id}.v1`;
 function loadRecord(id='easy'){
  try{const r=JSON.parse(localStorage.getItem(recordKey(id))||'null');if(r&&Number.isFinite(r.time)&&Number.isFinite(r.score)&&r.time>=0&&r.score>=0&&r.score<=100)return r;}catch{}
  return null;
@@ -927,7 +937,7 @@ class UI {
    e['stamina-bar'].style.background=sim.exhausted?'#e3aa8e':'#b6d4c4';e.clench.classList.toggle('exhausted',sim.exhausted);
    e.location.textContent=location;e.timer.textContent=formatTime(sim.time);
    const wave=sim.wave!=='calm';e['wave-warning'].classList.toggle('hidden',!wave);document.body.classList.toggle('wave-active',sim.wave==='active');
-   if(wave){e['wave-label'].textContent=sim.wave==='warning'?'便意の波、接近。':'耐えろ。今が、正念場。';e['wave-countdown'].textContent=Math.max(0,sim.waveRemaining).toFixed(1);e['wave-detail'].textContent=sim.clenching?'締めている / 耐久力に注意':'立ち止まって「締める」を長押し';}
+   if(wave){e['wave-label'].textContent=sim.wave==='warning'?'便意の波、接近。':'耐えろ。今が、正念場。';e['wave-countdown'].textContent=Math.max(0,sim.waveRemaining).toFixed(1);e['wave-detail'].textContent=sim.clenching?'穴をしめている / 耐久力に注意':sim.difficulty==='hard'&&sim.wave==='warning'?'予兆中は力を抜く。波が来たら静止して穴をしめる':'立ち止まって「穴をしめる」を長押し';}
    e.objective.style.opacity=wave||sim.time>10?'0':'1';
    e.interact.disabled=!target||sim.seating>0;e.interact.classList.toggle('available',!!target);
    e['interact-text'].textContent=target?.action||'調べる';e['target-label'].textContent=sim.seating?'着席中……':target?.label||'';
@@ -939,7 +949,7 @@ class UI {
    const title=$('panel-title'),body=$('panel-body');
    if(type==='how'){
      $('panel-kicker').textContent='FIELD MANUAL';title.textContent='生き抜くために。';
-     body.innerHTML=`<div class="manual-row"><b>移動</b><span>スマホは左のスティックで移動。PCはWASDキー。スワイプ、マウスのドラッグ、または矢印キーで見回す。</span></div><div class="manual-row"><b>走る</b><span>「走る」またはShiftを長押し。ただし、便意も急上昇する。</span></div><div class="manual-row"><b>締める</b><span>「締める」またはSpaceを長押し。耐久力が尽きたら指を離し、回復を待つ。</span></div><div class="manual-row"><b>調べる</b><span>照準を案内板や扉に向け、近くで「調べる」またはE。個室に入り、便座で「座る」と生還。</span></div><p><strong>腹が鳴ったら、波が来る。</strong><br>予兆は約3秒。立ち止まって締めると、少ない便意で切り抜けられる。</p><p class="panel-note">イヤホン推奨。排泄物の直接的な描写はありません。<br>PC：WASD 移動 / ドラッグ・矢印 視点 / Shift 走る / Space 締める / E 調べる / Esc 一時停止</p>`;
+     body.innerHTML=`<div class="manual-row"><b>移動</b><span>スマホは左のスティックで移動。PCはWASDキー。スワイプ、マウスのドラッグ、または矢印キーで見回す。</span></div><div class="manual-row"><b>走る</b><span>「走る」またはShiftを長押し。ただし、便意も急上昇する。</span></div><div class="manual-row"><b>穴をしめる</b><span>「穴をしめる」またはSpaceを長押し。耐久力が尽きたら指を離し、回復を待つ。</span></div><div class="manual-row"><b>調べる</b><span>照準を案内板や扉に向け、近くで「調べる」またはE。個室に入り、便座で「座る」と生還。</span></div><p><strong>腹が鳴ったら、波が来る。</strong><br>予兆は約2〜3秒。波が来たら立ち止まって穴をしめる。HARDは予兆中に耐久力を回復し、波が始まってから耐えるのが基本。</p><p class="panel-note">イヤホン推奨。排泄物の直接的な描写はありません。<br>PC：WASD 移動 / ドラッグ・矢印 視点 / Shift 走る / Space 穴をしめる / E 調べる / Esc 一時停止</p>`;
    }else if(type==='settings'){
      $('panel-kicker').textContent='PERSONAL CONFIGURATION';title.textContent='備えを、整える。';const s=this.settings;
      body.innerHTML=`<div class="setting"><label for="volume">音量 <output id="volume-out">${Math.round(s.volume*100)}%</output></label><input id="volume" type="range" min="0" max="100" step="1" value="${Math.round(s.volume*100)}"></div><div class="setting"><label>ミュート<input id="muted" type="checkbox" ${s.muted?'checked':''}></label></div><div class="setting"><label for="sensitivity">視点の感度 <output id="sensitivity-out">${s.sensitivity.toFixed(1)}</output></label><input id="sensitivity" type="range" min="0.4" max="2" step="0.1" value="${s.sensitivity}"></div><div class="setting"><label>画面の揺れ・歪み<input id="motion" type="checkbox" ${s.motion?'checked':''}></label></div><div class="setting"><label>振動（対応端末）<input id="vibration" type="checkbox" ${s.vibration?'checked':''}></label></div><div class="setting"><label>描画品質<select id="quality"><option value="auto">自動</option><option value="low">軽量</option><option value="high">高精細</option></select></label></div><p class="panel-note">音はスタート操作で有効になります。振動の利用可否は端末とブラウザにより異なります。</p>`;
@@ -1010,10 +1020,10 @@ function boot(){
  function start(stageId=currentStage.id){
    currentStage=STAGES.find(s=>s.id===stageId)||STAGES[0];ui.setStage(currentStage);
    // AudioContext creation happens synchronously inside the user's gesture.
-   sound.unlock();sound.reset();world.reset(currentStage.id);sim.reset();Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
+   sound.unlock();sound.reset();world.reset(currentStage.id);sim.reset(currentStage.id);Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
    state='playing';ui.reset();ui.screen('play');fade=0;impact=0;finishDelay=0;monologueAt=9;lastInteract=-10;previous=performance.now();
    canvas.style.filter='';$('flash').style.background='#9b3323';$('flash').style.opacity='0';
-   ui.say('……まずい。トイレ、どこだ。',0,true,4.5);currentTarget=null;
+   ui.say(currentStage.id==='hard'?'最初から、もう限界が近い。波だけは、止まって耐えろ。':'……まずい。トイレ、どこだ。',0,true,4.5);currentTarget=null;
  }
  function home(){
    state='title';controls.enabled=false;controls.clear();sound.running=false;sound.stopMusic();ui.screen('title');ui.reset();fade=0;canvas.style.transform='';canvas.style.filter='';$('flash').style.opacity='0';$('start').focus();

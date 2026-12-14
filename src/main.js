@@ -28,10 +28,10 @@ function boot(){
  function start(stageId=currentStage.id){
    currentStage=STAGES.find(s=>s.id===stageId)||STAGES[0];ui.setStage(currentStage);
    // AudioContext creation happens synchronously inside the user's gesture.
-   sound.unlock();sound.reset();world.reset(currentStage.id);sim.reset();Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
+   sound.unlock();sound.reset();world.reset(currentStage.id);sim.reset(currentStage.id);Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
    state='playing';ui.reset();ui.screen('play');fade=0;impact=0;finishDelay=0;monologueAt=9;lastInteract=-10;previous=performance.now();
    canvas.style.filter='';$('flash').style.background='#9b3323';$('flash').style.opacity='0';
-   ui.say('……まずい。トイレ、どこだ。',0,true,4.5);currentTarget=null;
+   ui.say(currentStage.id==='hard'?'最初から、もう限界が近い。波だけは、止まって耐えろ。':'……まずい。トイレ、どこだ。',0,true,4.5);currentTarget=null;
  }
  function home(){
    state='title';controls.enabled=false;controls.clear();sound.running=false;sound.stopMusic();ui.screen('title');ui.reset();fade=0;canvas.style.transform='';canvas.style.filter='';$('flash').style.opacity='0';$('start').focus();
