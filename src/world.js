@@ -1,5 +1,5 @@
 import {Geometry,SignAtlas,modelMatrix} from './engine.js';
-import {floors,TILE,obstacles,doors} from './map.js';
+import {floors,TILE,obstacles,doors,STAGES,crowd,activateStage,updateCrowd} from './map.js';
 
 export function buildWorld(renderer){
  const g=new Geometry(),atlas=new SignAtlas(),signs=new Geometry();
@@ -152,9 +152,48 @@ export function buildWorld(renderer){
    const mesh=renderer.upload(dg);doorMeshes.push({door:d,mesh,angle:0});
  }
  renderer.setAtlas(atlas);
- return{
-   meshes:[staticMesh,signMesh,...doorMeshes.map(d=>d.mesh)],
-   update(dt){for(const d of doorMeshes){const goal=d.door.open?-Math.PI/2:0;d.angle+=(goal-d.angle)*Math.min(1,dt*7);d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,d.angle);}},
-   reset(){for(const d of doorMeshes){d.door.open=false;d.angle=0;d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,0);}},
+ const stageMeshes=new Map();
+ for(const stage of STAGES){
+   const props=new Geometry();
+   for(const p of stage.props){
+     props.box(p.x,.06,p.z,p.w+.12,.12,p.d+.12,0x25392f);
+     props.box(p.x,.62,p.z,p.w,1.12,p.d,p.type==='cart'?0x52685c:0x756b4b);
+     props.box(p.x,1.24,p.z,p.w+.06,.12,p.d+.06,0xaaa082);
+     for(const offset of [-.26,.26])props.box(p.x+offset,1.45,p.z,.32,.30,.38,0x9a9b80);
+     if(p.type==='cart')props.box(p.x+p.w/2,1.08,p.z,.06,.75,p.d+.14,0x879b88);
+   }
+   stageMeshes.set(stage.id,renderer.upload(props));
+ }
+ const personTemplates=[0x6d7862,0x6b6152,0x48675d,0x7c6c68].map(shirt=>{
+   const human=new Geometry();
+   human.cylinder(0,1.09,0,.23,.64,shirt,8,.25);
+   human.cylinder(0,1.61,0,.17,.32,0xb59f80,8,.16);
+   human.cylinder(0,1.79,0,.175,.09,0x29332a,8);
+   for(const side of [-1,1]){
+     human.box(side*.13,.46,0,.19,.76,.23,0x2e4036);
+     human.box(side*.13,.09,-.065,.22,.16,.36,0x24332b);
+     human.box(side*.30,1.05,0,.14,.59,.17,shirt);
+     human.box(side*.30,.71,0,.12,.13,.15,0xa99173);
+   }
+   // A shopping bag gives the silhouettes an ordinary mall character.
+   human.box(.37,.51,.06,.22,.39,.22,0x9a8c68);
+   return renderer.upload(human);
+ });
+ let people=[];
+ const baseMeshes=[staticMesh,signMesh,...doorMeshes.map(d=>d.mesh)];
+ const api={
+   meshes:baseMeshes,
+   update(dt,player=null,active=false){
+     for(const d of doorMeshes){const goal=d.door.open?-Math.PI/2:0;d.angle+=(goal-d.angle)*Math.min(1,dt*7);d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,d.angle);}
+     if(active&&player)updateCrowd(dt,player);
+     for(const {person,mesh} of people)mesh.model=modelMatrix(person.x,active?Math.sin(person.t*person.length*6)*.014:0,person.z,person.yaw);
+   },
+   reset(stageId='easy'){
+     for(const d of doorMeshes){d.door.open=false;d.angle=0;d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,0);}
+     const stage=activateStage(stageId);
+     people=crowd.map(person=>({person,mesh:{...personTemplates[person.id%personTemplates.length],model:modelMatrix(person.x,0,person.z,0)}}));
+     api.meshes=[...baseMeshes,stageMeshes.get(stage.id),...people.map(p=>p.mesh)];
+   },
  };
+ return api;
 }

@@ -1,13 +1,18 @@
+// Keep the speed ratios between walking, running and bracing consistent.
+export const MOVEMENT_SPEED={walk:3.375,run:5.325,clench:1.98};
+
 export class Controls {
  constructor(root,settings){
    this.root=root;this.settings=settings;this.x=0;this.y=0;this.yaw=0;this.pitch=0;this.run=false;this.clench=false;this.enabled=false;this.keys=new Set();this.pointers=new Map();this.lookId=null;this.joyId=null;
-   const joy=root.querySelector('#joystick'),knob=root.querySelector('#joystick-knob'),zone=root.querySelector('#look-zone');
+   const joy=root.querySelector('#joystick'),knob=root.querySelector('#joystick-knob');
+   const lookSurfaces=[root.querySelector('#look-zone'),root.querySelector('#world')];
    const capture=(e)=>{e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}};
    joy.addEventListener('pointerdown',e=>{if(!this.enabled||this.joyId!==null)return;capture(e);this.joyId=e.pointerId;this.joyBounds=joy.getBoundingClientRect();this.updateJoy(e,knob);});
    joy.addEventListener('pointermove',e=>{if(e.pointerId===this.joyId)this.updateJoy(e,knob);});
    const endJoy=e=>{if(e.pointerId!==this.joyId)return;this.joyId=null;this.x=0;this.y=0;knob.style.transform='translate(-50%,-50%)';};
    for(const type of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(type,endJoy);
-   zone.addEventListener('pointerdown',e=>{if(!this.enabled||this.lookId!==null)return;capture(e);this.lookId=e.pointerId;this.lookX=e.clientX;this.lookY=e.clientY;});
+   for(const zone of lookSurfaces){
+   zone.addEventListener('pointerdown',e=>{if(!this.enabled||this.lookId!==null||(e.button!==undefined&&e.button!==0&&e.button!==2))return;capture(e);this.lookId=e.pointerId;this.lookX=e.clientX;this.lookY=e.clientY;});
    zone.addEventListener('pointermove',e=>{
      if(e.pointerId!==this.lookId)return;
      const scale=.0042*this.settings.sensitivity;
@@ -15,6 +20,7 @@ export class Controls {
      this.lookX=e.clientX;this.lookY=e.clientY;
    });
    for(const type of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(type,e=>{if(e.pointerId===this.lookId)this.lookId=null;});
+   }
    for(const name of ['run','clench']){
      const button=root.querySelector('#'+name),ids=new Set();this.pointers.set(name,ids);
      button.addEventListener('pointerdown',e=>{if(!this.enabled)return;capture(e);ids.add(e.pointerId);this[name]=true;button.classList.add('held');});
@@ -43,7 +49,10 @@ export class Controls {
    if(this.keys.has('ArrowUp'))this.pitch+=dt*.85;if(this.keys.has('ArrowDown'))this.pitch-=dt*.85;
    if(this.keys.has('ArrowLeft'))this.yaw-=dt*1.7;if(this.keys.has('ArrowRight'))this.yaw+=dt*1.7;
    const length=Math.hypot(x,y);if(length>1){x/=length;y/=length;}
-   return{x,y,yaw:this.yaw,pitch:this.pitch,run:this.run||this.keys.has('ShiftLeft')||this.keys.has('ShiftRight'),clench:this.clench||this.keys.has('Space')};
+   const run=this.run||this.keys.has('ShiftLeft')||this.keys.has('ShiftRight'),clench=this.clench||this.keys.has('Space');
+   this.root.querySelector('#run').classList.toggle('held',run);
+   this.root.querySelector('#clench').classList.toggle('held',clench);
+   return{x,y,yaw:this.yaw,pitch:this.pitch,run,clench};
  }
  clear(){
    this.x=0;this.y=0;this.run=false;this.clench=false;this.keys.clear();this.lookId=null;this.joyId=null;

@@ -2,6 +2,33 @@
 // makes new stages possible without changing the simulation.
 export const TILE=3;
 export const SPAWN={x:0,z:28,yaw:0};
+const normalProps=[
+ {x:-1.7,z:17,w:2.1,d:1.4,type:'display'},
+ {x:17,z:7.5,w:1.3,d:1.3,type:'cart'},
+ {x:27,z:-4.5,w:1.2,d:.8,type:'display'},
+];
+export const STAGES=[
+ {id:'easy',level:'EASY',name:'閉店間際のモール',description:'静かな館内。案内板を頼りに、まずは生還を。',crowdCount:0,props:[]},
+ {id:'normal',level:'NORMAL',name:'週末のショッピングモール',description:'行き交う買い物客と搬入カート。進路を見極めろ。',crowdCount:8,props:normalProps},
+ {id:'hard',level:'HARD',name:'セール最終日のモール',description:'増える人混み、売り場にはみ出す什器。一瞬の判断が命取り。',crowdCount:18,props:[...normalProps,
+   {x:4.7,z:24,w:2.2,d:1.4,type:'display'},
+   {x:-4,z:14,w:2.4,d:1.4,type:'display'},
+   {x:5.7,z:10,w:2,d:1.6,type:'cart'},
+   {x:22,z:4.3,w:1.3,d:1.1,type:'cart'},
+   {x:15,z:-6.3,w:2.2,d:1.4,type:'display'},
+   {x:28,z:-8.8,w:1.2,d:.9,type:'cart'},
+ ]},
+];
+export const stageObstacles=[];
+export const crowd=[];
+// Pedestrian routes stay out of the usable restroom and leave room to pass.
+const crowdRoutes=[
+ [-5.3,29.6,5.3,29.6], [7.7,15,7.7,30], [-6.3,11.8,6.3,11.8], [13,6.2,29,6.2],
+ [-7.7,15,-7.7,30], [-6,-2,6,-2], [28.4,-8,28.4,5.5], [5,-9.9,21,-9.9],
+ [-5.5,26.5,5.5,26.5], [-5.5,21.4,5.5,21.4], [9.5,-2,9.5,10], [-9.5,-2,-9.5,10],
+ [13,5.6,29,5.6], [6,-4.4,21,-4.4], [-21,6.6,-13,6.6], [7.7,15,7.7,30],
+ [-6.3,11.8,6.3,11.8], [5,-9.9,21,-9.9],
+];
 const rects=[[-9,9,12,33],[-12,12,-3,12],[12,30,3,9],[24,30,-12,9],[-12,30,-12,-3],[-24,-12,3,9],[-24,-18,-12,9],[-24,-12,-12,-6],[-30,-24,0,9],[-6,3,-21,-12],[30,39,-12,-3],[9,15,21,30]];
 export const floors=new Set();
 for(const [x0,x1,z0,z1] of rects)for(let x=x0;x<x1;x+=TILE)for(let z=z0;z<z1;z+=TILE)floors.add(`${x/TILE},${z/TILE}`);
@@ -50,9 +77,11 @@ export const targets=[
  {id:'seat',x:37.5,z:-10.5,r:1.65,label:'便座',action:'座る',text:'ここまで、よく耐えた。',kind:'seat'},
 ];
 export function inBox(x,z,b,r=0){return Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r;}
-export function canStand(x,z,r=.24,doorState=doors){
+export function canStand(x,z,r=.24,doorState=doors,ignorePerson=null){
  for(const [dx,dz] of [[-r,-r],[-r,r],[r,-r],[r,r],[0,0]])if(!isFloor(x+dx,z+dz))return false;
  for(const b of obstacles)if(inBox(x,z,b,r))return false;
+ for(const b of stageObstacles)if(inBox(x,z,b,r))return false;
+ for(const person of crowd)if(person!==ignorePerson&&inBox(x,z,person,r))return false;
  for(const d of doorState){
    if(!d.open&&inBox(x,z,{x:d.x,z:d.z,w:d.w,d:.13},r))return false;
    // The open panel rests against the right wall of the cubicle.
@@ -73,10 +102,38 @@ export function lineOfSight(ax,az,bx,bz,doorState=doors){
  for(let i=1;i<steps;i++){
    const t=i/steps,x=ax+(bx-ax)*t,z=az+(bz-az)*t;
    if(!isFloor(x,z))return false;
-   if(obstacles.some(o=>o.type!=='toilet'&&inBox(x,z,o)))return false;
+   if(obstacles.some(o=>o.type!=='toilet'&&inBox(x,z,o))||stageObstacles.some(o=>inBox(x,z,o))||crowd.some(o=>inBox(x,z,o)))return false;
    if(doorState.some(d=>!d.open&&inBox(x,z,{x:d.x,z:d.z,w:d.w,d:.10})))return false;
  }
  return true;
+}
+export function activateStage(id='easy'){
+ const stage=STAGES.find(s=>s.id===id)||STAGES[0];
+ stageObstacles.splice(0,stageObstacles.length,...stage.props.map(p=>({...p})));
+ crowd.length=0;
+ for(let i=0;i<stage.crowdCount;i++){
+   const [ax,az,bx,bz]=crowdRoutes[i],length=Math.hypot(bx-ax,bz-az);
+   const person={id:i,x:ax,z:az,w:.56,d:.56,ax,az,bx,bz,t:(i*.337+.2)%1,direction:i%2?-1:1,speed:.65+(i%4)*.12,length,yaw:0};
+   for(let attempt=0;attempt<24;attempt++){
+     person.x=ax+(bx-ax)*person.t;person.z=az+(bz-az)*person.t;
+     if(canStand(person.x,person.z,.29,doors))break;
+     person.t=(person.t+.073)%1;
+   }
+   if(canStand(person.x,person.z,.29,doors))crowd.push(person);
+ }
+ return stage;
+}
+export function updateCrowd(dt,player){
+ for(const person of crowd){
+   let t=person.t+person.direction*person.speed*dt/person.length;
+   if(t<0||t>1){person.direction*=-1;t=Math.max(0,Math.min(1,t));}
+   const x=person.ax+(person.bx-person.ax)*t,z=person.az+(person.bz-person.az)*t;
+   // Never push the player through a wall or clip through someone standing still.
+   if(Math.hypot(player.x-x,player.z-z)>.78&&canStand(x,z,.29,doors,person)){
+     person.x=x;person.z=z;person.t=t;
+   }else if(Math.hypot(player.x-x,player.z-z)>.78){person.direction*=-1;}
+   person.yaw=Math.atan2((person.bx-person.ax)*person.direction,-(person.bz-person.az)*person.direction);
+ }
 }
 export function locationName(x,z){
  if(x>30)return '東側トイレ';if(z< -12)return '北側トイレ';if(x< -24)return '西側トイレ';
