@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111917">
+  <meta name="description" content="人間には、絶対に負けられない戦いがある。一人称3Dサバイバルゲーム『尊厳を守ろう。』">
+  <title>尊厳を守ろう。</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2215%22%20fill%3D%22%23141d19%22%2F%3E%3Cpath%20d%3D%22M18%2014h13c25%200%2025%2036%200%2036H18zm9%209v18h4c12%200%2012-18%200-18z%22%20fill%3D%22%23d9ee92%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2248%22%20r%3D%225%22%20fill%3D%22%23d9ee92%22%2F%3E%3C%2Fsvg%3E%0A" type="image/svg+xml">
+  <style>:root{color-scheme:dark;--ink:#ecede4;--dim:#a3afa5;--lime:#d4ee99;--red:#f5826b;--panel:#101a17;--line:#ffffff26;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",YuGothic,"Yu Gothic",sans-serif;font-synthesis:none;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none;background:#0d1512}button,input{font:inherit}button{cursor:pointer;color:inherit;border:0;background:none;touch-action:none}button:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:5px}button:disabled{cursor:default}button:active:not(:disabled){filter:brightness(1.2)}button,canvas{outline:0}#game{position:relative;width:100%;height:100%;height:100dvh;overflow:hidden;isolation:isolate}#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#vignette{position:absolute;inset:-2px;pointer-events:none;background:radial-gradient(ellipse at 50% 43%,transparent 25%,rgba(2,9,7,.68) 100%);z-index:1}.grain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' opacity='.6' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}#flash{position:absolute;inset:0;pointer-events:none;z-index:3;background:#9b3323;opacity:0;transition:opacity .2s}.hidden{display:none!important}.screen{position:absolute;inset:0;z-index:4}.masthead{display:flex;gap:10px;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 27px 0;font-size:7px;font-weight:600;letter-spacing:1.7px;line-height:1.6;color:#c8d3c6}.brand-mark{font-family:Georgia,serif;font-size:30px;line-height:1;position:relative}.brand-mark span{font-size:9px;position:absolute;bottom:0;right:-3px;color:var(--lime)}.edition{margin-left:auto;align-self:center;font-family:monospace;letter-spacing:1px;font-size:8px;color:#aebbac}#title-screen{display:flex;flex-direction:column;background:linear-gradient(90deg,rgba(4,13,10,.78),rgba(4,13,10,.18) 90%),linear-gradient(0deg,#0b1512 0%,transparent 53%)}.title-copy{padding:0 29px;margin-top:clamp(30px,7.2vh,85px)}.eyebrow{display:flex;align-items:center;gap:8px;font-size:8px;letter-spacing:1.8px;color:var(--lime);font-family:monospace}.eyebrow i,.hud-heading i{display:inline-block;width:5px;height:5px;background:var(--lime);border-radius:50%;box-shadow:0 0 9px #cfed9370}.tagline{font-size:12px;font-weight:500;letter-spacing:2px;line-height:2;margin:22px 0 19px;color:#dfe5d9}h1{font-family:"Hiragino Mincho ProN","Yu Mincho",YuMincho,serif;font-size:clamp(60px,17.5vw,96px);font-weight:600;line-height:1.19;letter-spacing:3px;margin:0;text-shadow:0 2px 30px #04100a55}.period{color:var(--lime)}.english-title{font-family:monospace;font-size:10px;letter-spacing:2.8px;color:#c9d6c2;margin-top:18px}.title-rule{width:35px;height:1px;background:var(--lime);margin:25px 0 17px}.premise{font-size:11px;line-height:2.1;letter-spacing:1px;color:#b8c3b4}.title-bottom{padding:12px 27px calc(env(safe-area-inset-bottom,0px) + 19px);margin-top:auto}.stage-label{display:flex;justify-content:space-between;font-family:monospace;font-size:8px;letter-spacing:1.6px;margin-bottom:13px;color:#a5b4a3}.stage-label>span:first-child{color:var(--lime)}.stage-label i{font-style:normal;color:var(--lime)}.primary{width:100%;min-height:59px;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:var(--lime);color:#162115;text-align:left;font-size:14px;font-weight:700;letter-spacing:1.3px;border:1px solid #e4fac1;box-shadow:0 0 35px #b9df7610}.button-arrow{font-size:25px;font-weight:300;line-height:1}.title-nav{display:flex;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding:17px 0 19px}.title-nav button{font-size:10px;letter-spacing:1px;padding:0;display:flex;align-items:center;justify-content:space-between;flex:1}.title-nav button span{color:#afbcab;margin-left:5px}.title-foot{display:flex;justify-content:space-between;font:7px monospace;letter-spacing:1px;color:#728573;margin-top:17px}.title-foot>span:last-child{font-family:inherit;letter-spacing:1px}
+#hud{position:absolute;inset:0;z-index:4;pointer-events:none}.hud-top{position:absolute;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 13px) 22px 16px;background:linear-gradient(#0b1412ec,#0b141280 80%,transparent)}.hud-heading{display:flex;align-items:center;justify-content:space-between;height:29px}.hud-heading>span{display:flex;align-items:center;gap:7px;font:8px monospace;letter-spacing:1.5px;color:#c9d7bf}.icon-button{width:35px;height:35px;border:1px solid var(--line);font-size:18px;display:flex;justify-content:center;align-items:center;pointer-events:auto}.meter-label{display:flex;justify-content:space-between;align-items:baseline;margin-top:6px}.meter-label>span{font-size:11px;letter-spacing:2px}.meter-label small{font:7px monospace;letter-spacing:1px;color:#acb4a6;margin-left:8px}.meter-label strong{font:32px Georgia,serif;line-height:1.2;color:var(--lime);font-variant-numeric:tabular-nums}.meter-label strong>span{font:11px monospace;margin-left:3px;color:var(--dim)}.meter-track{position:relative;height:5px;background:#ffffff1d;margin-top:6px}.meter-track>div{height:100%;width:28%;background:var(--lime);transition:width .1s linear,background .5s}.limit-tick{position:absolute;height:9px;width:1px;background:#eebcac99;top:-2px;left:90%}.meter-secondary{display:flex;align-items:center;gap:12px;font-size:9px;color:#becab6;margin-top:13px;letter-spacing:.8px}.stamina-track{height:3px;flex:1;background:#ffffff1a}.stamina-track>div{height:100%;background:#b6d4c4;width:100%;transition:width .1s linear}.meter-secondary>span:last-child{font:9px monospace;min-width:30px;text-align:right}.location-row{display:flex;justify-content:space-between;margin-top:13px;font-size:9px;color:#b0b8a7;letter-spacing:1px}.location-row i{font-style:normal;color:#5e7365;padding:0 5px}#timer{font-family:monospace}#wave-warning{position:absolute;top:calc(env(safe-area-inset-top,0px) + 174px);left:18px;right:18px;min-height:58px;display:flex;gap:12px;align-items:center;background:#201c13eb;border:1px solid #edbb5c73;border-left:3px solid #f4ce77;padding:11px 12px;color:#f4d89e}.warning-icon{border:1px solid #e5c586;width:24px;height:24px;display:flex;justify-content:center;align-items:center;font-family:serif;border-radius:50%}#wave-warning strong{display:block;font-size:12px;letter-spacing:1px}#wave-warning div>span{display:block;font-size:8px;margin-top:5px;color:#c6bda9}#wave-countdown{margin-left:auto;font:19px monospace}.wave-active #wave-warning{border-color:#e6876e;background:#321912e8;color:#ffc3a6}.crosshair{position:absolute;left:50%;top:46%;width:4px;height:4px;border-radius:50%;background:#f3f1ddbb;box-shadow:0 0 0 5px #ffffff05}#target-label{position:absolute;left:20px;right:20px;top:calc(46% + 25px);text-align:center;font-size:12px;letter-spacing:1px;text-shadow:0 1px 10px #000;color:#edf4ce}#objective{position:absolute;top:calc(env(safe-area-inset-top,0px) + 178px);left:23px;transition:opacity 1s}#objective>span{font:7px monospace;letter-spacing:2px;color:var(--lime)}#objective>p{font-size:10px;letter-spacing:.7px;color:#d0d5c8;line-height:1.8;margin:8px 0}#look-zone{position:absolute;left:42%;right:0;top:155px;bottom:200px;pointer-events:auto;touch-action:none}#subtitle{position:absolute;left:15px;right:15px;bottom:calc(env(safe-area-inset-bottom,0px) + 224px);text-align:center;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;font-size:15px;line-height:1.7;letter-spacing:1.4px;text-shadow:0 2px 9px #000,0 0 20px #000;opacity:0;transition:opacity .4s}#subtitle.visible{opacity:1}#controls{position:absolute;left:22px;right:20px;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);display:flex;align-items:flex-end;justify-content:space-between}.movement-control{position:relative;text-align:center;padding-bottom:18px}#joystick{width:116px;height:116px;border-radius:50%;border:1px solid #d8e1c844;background:radial-gradient(#d9e7c60b,transparent 65%);position:relative;pointer-events:auto;touch-action:none}.joystick-cross:before,.joystick-cross:after{content:"";position:absolute;left:50%;top:50%;background:#d4e5c91f;transform:translate(-50%,-50%)}.joystick-cross:before{width:82px;height:1px}.joystick-cross:after{width:1px;height:82px}#joystick-knob{position:absolute;left:50%;top:50%;width:47px;height:47px;border:1px solid #e1edd15c;border-radius:50%;background:#d9e7c622;box-shadow:inset 0 0 15px #d9e7c60b;transform:translate(-50%,-50%);pointer-events:none}.control-caption{font:7px monospace;letter-spacing:2px;color:#b3c6a999;position:absolute;bottom:0;left:0;right:0}.action-controls{display:flex;flex-direction:column;align-items:flex-end;gap:13px}.action{border:1px solid #d8e1c84d;background:#101e17a3;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:auto;touch-action:none;letter-spacing:1px;font-size:10px;padding:8px}.action-symbol{font:23px Georgia,serif;margin-bottom:4px;line-height:1.1}.interact{width:66px;height:63px;border-radius:4px;margin-right:3px}.interact:disabled{opacity:.4}.interact.available{color:var(--lime);border-color:var(--lime);box-shadow:0 0 20px #d4ee9910}.hold-actions{display:flex;gap:12px;align-items:flex-end}.run{width:62px;height:62px;border-radius:50%;margin-bottom:13px}.clench{width:86px;height:86px;border-radius:50%;border-color:#dae8c990;color:#e7f4d1;background:#afcd7e1a}.clench small{font:7px monospace;letter-spacing:1.7px;margin-top:5px;color:#c2d59f}.action.held{background:#d4ee995c;border-color:var(--lime);box-shadow:0 0 22px #d4ee9929}.clench.exhausted{opacity:.42;border-color:var(--red);color:var(--red)}.hud-bottom{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 13px);left:22px;right:22px;display:flex;justify-content:space-between;font-size:7px;color:#a6b49d7a;letter-spacing:.5px}
+#panel-overlay{position:absolute;inset:0;z-index:12;background:#050e0bb8;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:center;padding:24px 21px}#panel{width:100%;max-width:420px;max-height:85dvh;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#14201b;border:1px solid #7f92724d;padding:23px}.panel-header{display:flex;justify-content:space-between;align-items:center}.panel-header>span{font:8px monospace;letter-spacing:2px;color:var(--lime)}#panel h2{font-family:"Yu Mincho",serif;font-size:29px;letter-spacing:2px;margin:18px 0 25px}#panel-body{font-size:12px;line-height:1.95;color:#c1ccb9}#panel-body p{margin:15px 0}#panel-body strong{color:#e4eacd;font-weight:500}#panel-body .manual-row{display:grid;grid-template-columns:55px 1fr;gap:15px;margin:0;padding:12px 0;border-top:1px solid var(--line)}.manual-row b{color:var(--lime);font-size:11px}.panel-note{font-size:10px!important;color:#97a98f!important;border-left:2px solid #9dab81;padding-left:12px;margin-top:22px!important}.setting{padding:15px 0;border-top:1px solid var(--line)}.setting label{display:flex;justify-content:space-between;align-items:center}.setting input[type=range]{display:block;width:100%;accent-color:var(--lime);margin:15px 0 0;touch-action:pan-x}.setting input[type=checkbox]{width:18px;height:18px;accent-color:var(--lime)}.setting select{background:#26372b;color:#dce8c5;border:1px solid var(--line);padding:7px;max-width:135px}#panel-body .primary{margin-top:18px;min-height:47px;font-size:12px}#panel-body .text-button{display:block;margin:auto}.text-button{font-size:11px;letter-spacing:1px;padding:17px 12px;color:#abbba1}#result-screen{padding:calc(env(safe-area-inset-top,0px) + 42px) 28px calc(env(safe-area-inset-bottom,0px) + 20px);background:linear-gradient(#0d1d16ee,#0b1513f7);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}#result-screen .eyebrow{justify-content:center;font-size:9px;letter-spacing:3px}#result-icon{font:75px Georgia,serif;line-height:1;color:var(--lime);margin:24px 0 4px;text-shadow:0 0 50px #d4ee9944}#result-title{font-family:"Yu Mincho",serif;font-size:52px;font-weight:500;letter-spacing:12px;margin:9px 0 15px}#result-message{font-family:"Yu Mincho",serif;font-size:15px;line-height:2;letter-spacing:1px;margin:0}#result-distance{font-size:10px;color:#b5c2a7;letter-spacing:2px;min-height:15px;margin:11px 0 15px}#result-stats{width:100%;margin:0 0 20px}#result-stats>div{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:10px 0;font-size:10px;letter-spacing:1px;color:#aabda0}#result-stats strong{font:17px monospace;color:#e2ebcf;letter-spacing:0}#result-stats>div:last-child strong{color:var(--lime);font-size:23px}#new-record{font:9px monospace;letter-spacing:2px;color:var(--lime);margin:0 0 18px}#result-screen.failed{background:linear-gradient(#181a19ed,#101211fc);--lime:#bebbb0}#result-screen.failed #result-icon{color:#a59a8c}#result-screen .primary{max-width:450px}#orientation{display:none;position:absolute;inset:0;background:#101b16;z-index:30;align-items:center;justify-content:center;flex-direction:column;text-align:center}#orientation>div{font:65px Georgia,serif;color:var(--lime)}#orientation h2{font-family:"Yu Mincho",serif;font-size:22px;font-weight:400;letter-spacing:2px}#orientation p{font-size:11px;color:var(--dim)}#boot-error{position:absolute;inset:0;background:#101b16;z-index:40;padding:50px 25px;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}#boot-error h2{font-size:20px}#boot-error p{font-size:13px;line-height:2;color:var(--dim)}#boot-error button{max-width:300px;margin-top:20px}.critical #world{filter:saturate(.64) contrast(1.06)}
+@media(min-width:650px) and (min-height:600px){body{display:flex;justify-content:center;background:radial-gradient(ellipse,#24372a,#0b120f 75%)}#game{width:min(100%,480px);box-shadow:0 0 90px #0008;border-left:1px solid #ffffff10;border-right:1px solid #ffffff10}h1{font-size:82px}.title-copy{margin-top:55px}.title-bottom{padding-bottom:23px}}
+@media(orientation:landscape) and (max-height:600px) and (pointer:coarse){#orientation{display:flex}}
+@media(max-height:720px){.title-copy{margin-top:26px}.tagline{font-size:10px;margin:15px 0}h1{font-size:62px}.english-title{margin-top:12px;font-size:8px}.title-rule{margin:18px 0 10px}.premise{font-size:10px}.title-nav{padding:14px 0}.title-foot{margin-top:12px}.primary{min-height:52px}.title-bottom{padding-top:4px}.masthead{padding-top:calc(env(safe-area-inset-top,0px) + 18px)}#result-icon{font-size:50px;margin-top:15px}#result-title{font-size:42px}#result-stats>div{padding:8px 0}#result-screen{padding-top:22px}#controls{bottom:calc(env(safe-area-inset-bottom,0px) + 30px)}#joystick{width:102px;height:102px}#subtitle{bottom:calc(env(safe-area-inset-bottom,0px) + 206px)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+@media(max-height:620px){.title-copy{margin-top:18px}h1{font-size:53px;line-height:1.12}.tagline{margin:13px 0}.title-rule,.premise{display:none}.english-title{margin-top:15px}.title-nav{padding:13px 0}.title-foot{margin-top:10px}#result-screen{overflow:auto;justify-content:flex-start;touch-action:pan-y}#result-title{font-size:36px;margin:8px 0}#result-icon{font-size:39px;margin:13px 0 0}#result-message{font-size:12px}#result-distance{margin:7px 0 10px}#result-stats{margin-bottom:12px}#result-stats>div{padding:6px 0}}
+</style>
+</head>
+<body>
+  <main id="game" aria-label="尊厳を守ろう。">
+    <canvas id="world" aria-label="ショッピングモールの3D空間"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <section id="title-screen" class="screen">
+      <header class="masthead"><span class="brand-mark">D<span>●</span></span><span>DIGNITY<br>SURVIVAL PROJECT</span><span class="edition">VOL. 01 / MALL</span></header>
+      <div class="title-copy">
+        <span class="eyebrow"><i></i> A VERY SERIOUS SURVIVAL GAME</span>
+        <p class="tagline">人間には、<br>絶対に負けられない戦いがある。</p>
+        <h1>尊厳を<br>守ろう<span class="period">。</span></h1>
+        <p class="english-title">PROTECT YOUR DIGNITY.</p>
+        <div class="title-rule"></div>
+        <p class="premise">閉店間際のモール。迫りくる限界。<br>残された希望は、ひとつの個室。</p>
+      </div>
+      <div class="title-bottom">
+        <div class="stage-label"><span>STAGE 01</span><span>KASUMI MALL <i>·</i> 21:47</span></div>
+        <button id="start" class="primary"><span>ゲームスタート</span><span class="button-arrow">↗</span></button>
+        <nav class="title-nav" aria-label="メニュー"><button data-panel="how">遊び方 <span>↗</span></button><button data-panel="settings">設定 <span>↗</span></button><button data-panel="records">最高記録 <span>↗</span></button></nav>
+        <div class="title-foot"><span>HEADPHONES RECOMMENDED</span><span>縦画面 / 1人用</span></div>
+      </div>
+    </section>
+
+    <section id="hud" class="hidden" aria-label="プレイ画面">
+      <div class="hud-top">
+        <div class="hud-heading"><span><i></i> DIGNITY MONITOR</span><button id="pause" class="icon-button" aria-label="一時停止">Ⅱ</button></div>
+        <div class="meter-main"><div class="meter-label"><span>便意 <small>URGENCY</small></span><strong id="urge-value">28<span>%</span></strong></div><div class="meter-track"><div id="urge-bar"></div><span class="limit-tick"></span></div></div>
+        <div class="meter-secondary"><span>肛門耐久力</span><div class="stamina-track"><div id="stamina-bar"></div></div><span id="stamina-value">100%</span></div>
+        <div class="location-row"><span>1F <i>/</i> <span id="location">南エントランス</span></span><span id="timer">00:00</span></div>
+      </div>
+      <div id="wave-warning" class="hidden"><span class="warning-icon">!</span><div><strong id="wave-label">便意の波、接近。</strong><span id="wave-detail">立ち止まって「締める」を長押し</span></div><span id="wave-countdown"></span></div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div id="target-label"></div>
+      <div id="objective"><span>OBJECTIVE</span><p>案内板を頼りに、トイレを探す。</p></div>
+      <div id="look-zone" aria-label="スワイプで視点移動"></div>
+      <div id="subtitle" role="status"></div>
+      <div id="controls">
+        <div class="movement-control"><div id="joystick" aria-label="移動ジョイスティック"><span class="joystick-cross"></span><span id="joystick-knob"></span></div><span class="control-caption">MOVE</span></div>
+        <div class="action-controls">
+          <button id="interact" class="action interact" disabled><span class="action-symbol">⌾</span><span id="interact-text">調べる</span></button>
+          <div class="hold-actions"><button id="run" class="action run"><span class="action-symbol">↟</span><span>走る</span></button><button id="clench" class="action clench"><span class="action-symbol">◈</span><span>締める</span><small>HOLD</small></button></div>
+        </div>
+      </div>
+      <div class="hud-bottom"><span id="control-hint">右側スワイプで視点移動</span><span>生存を、あきらめない。</span></div>
+    </section>
+
+    <section id="result-screen" class="screen hidden" aria-label="リザルト">
+      <span class="eyebrow" id="result-eyebrow">DIGNITY PRESERVED</span>
+      <div id="result-icon" aria-hidden="true">✧</div>
+      <h2 id="result-title">生還。</h2>
+      <p id="result-message"></p>
+      <p id="result-distance"></p>
+      <div id="result-stats"></div>
+      <p id="new-record" class="hidden">NEW PERSONAL BEST</p>
+      <button id="retry" class="primary"><span>もう一度、守り抜く</span><span>↗</span></button>
+      <button id="result-home" class="text-button">タイトルに戻る</button>
+    </section>
+
+    <div id="panel-overlay" class="hidden">
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-header"><span id="panel-kicker">FIELD MANUAL</span><button id="close-panel" class="icon-button" aria-label="閉じる">×</button></div>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+      </section>
+    </div>
+    <div id="orientation"><div>↻</div><h2>縦画面で、尊厳を守ろう。</h2><p>スマートフォンを縦にしてください。</p></div>
+    <div id="boot-error" class="hidden" role="alert"><h2>3D空間を開始できませんでした。</h2><p id="boot-message"></p><button onclick="location.reload()" class="primary">再読み込み</button></div>
+    <noscript>このゲームを遊ぶにはJavaScriptを有効にしてください。</noscript>
+  </main>
+  <script>(()=>{ "use strict"; const modules = {};
+modules['engine'] = (()=>{
+// Small, dependency-free WebGL renderer. All geometry and sign artwork are local.
+const VERTEX = `
+attribute vec3 aPosition; attribute vec3 aNormal; attribute vec3 aColor;
+attribute vec2 aUV; attribute float aKind; attribute float aGlow;
+uniform mat4 uProjection; uniform mat4 uView; uniform mat4 uModel;
+varying vec3 vWorld; varying vec3 vNormal; varying vec3 vColor;
+varying vec2 vUV; varying float vKind; varying float vGlow;
+void main(){vec4 p=uModel*vec4(aPosition,1.);vWorld=p.xyz;vNormal=mat3(uModel)*aNormal;
+vColor=aColor;vUV=aUV;vKind=aKind;vGlow=aGlow;gl_Position=uProjection*uView*p;}`;
+const FRAGMENT = `
+precision mediump float;
+varying vec3 vWorld; varying vec3 vNormal; varying vec3 vColor;
+varying vec2 vUV; varying float vKind; varying float vGlow;
+uniform sampler2D uAtlas; uniform vec3 uEye; uniform float uTime;
+uniform float uTension;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+void main(){
+ vec3 base=vColor;
+ if(vKind>1.5&&vKind<2.5)base*=texture2D(uAtlas,vUV).rgb;
+ if(vKind>.5&&vKind<1.5){
+   vec2 tile=abs(fract(vWorld.xz/1.5)-.5);
+   float grout=step(.489,max(tile.x,tile.y));
+   base*=mix(.94+hash(floor(vWorld.xz*65.))*.08,.40,grout);
+   float check=mod(floor(vWorld.x/1.5)+floor(vWorld.z/1.5),2.);
+   base*=1.-check*.065;
+ }
+ if(vKind>2.5){vec2 t=abs(fract(vWorld.xz/1.5)-.5);base*=1.-step(.48,max(t.x,t.y))*.36;}
+ vec3 n=normalize(vNormal);
+ float diffuse=max(dot(n,normalize(vec3(-.35,.82,.45))),0.);
+ float ceilingLight=.5+.5*cos(vWorld.z*.43)*cos(vWorld.x*.27);
+ vec3 light=vec3(.23,.30,.27)+diffuse*vec3(.46,.43,.33)+ceilingLight*vec3(.12,.13,.10);
+ // Warm pools of light and a cold, green emergency glow.
+ float pool=1./(1.+.035*dot(vWorld.xz-vec2(0.,19.),vWorld.xz-vec2(0.,19.)));
+ light+=pool*vec3(.17,.12,.055);
+ base*=mix(light,vec3(1.0),vGlow);
+ float distanceToEye=length(vWorld-uEye);
+ float fog=1.-exp(-distanceToEye*distanceToEye*.00068);
+ vec3 color=mix(base,vec3(.046,.080,.069),clamp(fog,0.,.94));
+ color=pow(max(color,vec3(0.)),vec3(.91));
+ color=mix(color,color*vec3(1.03,.94,.90),uTension*.13);
+ gl_FragColor=vec4(color,1.);
+}`;
+
+const identity = () => new Float32Array([1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]);
+function modelMatrix(x=0,y=0,z=0,angle=0){
+ const c=Math.cos(angle),s=Math.sin(angle);
+ return new Float32Array([c,0,-s,0,0,1,0,0,s,0,c,0,x,y,z,1]);
+}
+function rgb(hex){return [(hex>>16&255)/255,(hex>>8&255)/255,(hex&255)/255];}
+
+class Geometry {
+ constructor(){this.data=[];}
+ vertex(p,n,c,uv=[0,0],kind=0,glow=0){this.data.push(...p,...n,...c,...uv,kind,glow);}
+ quad(a,b,c,d,n,color,kind=0,glow=0,uv=[0,0,1,1]){
+   if(typeof color==='number')color=rgb(color);
+   const [u0,v0,u1,v1]=uv;
+   this.vertex(a,n,color,[u0,v0],kind,glow);this.vertex(b,n,color,[u1,v0],kind,glow);this.vertex(c,n,color,[u1,v1],kind,glow);
+   this.vertex(a,n,color,[u0,v0],kind,glow);this.vertex(c,n,color,[u1,v1],kind,glow);this.vertex(d,n,color,[u0,v1],kind,glow);
+ }
+ box(x,y,z,w,h,d,color,kind=0,glow=0){
+   const l=x-w/2,r=x+w/2,b=y-h/2,t=y+h/2,f=z+d/2,k=z-d/2;
+   this.quad([l,b,f],[r,b,f],[r,t,f],[l,t,f],[0,0,1],color,kind,glow);
+   this.quad([r,b,k],[l,b,k],[l,t,k],[r,t,k],[0,0,-1],color,kind,glow);
+   this.quad([r,b,f],[r,b,k],[r,t,k],[r,t,f],[1,0,0],color,kind,glow);
+   this.quad([l,b,k],[l,b,f],[l,t,f],[l,t,k],[-1,0,0],color,kind,glow);
+   this.quad([l,t,f],[r,t,f],[r,t,k],[l,t,k],[0,1,0],color,kind,glow);
+   this.quad([l,b,k],[r,b,k],[r,b,f],[l,b,f],[0,-1,0],color,kind,glow);
+ }
+ cylinder(x,y,z,r,h,color,sides=10,topR=r){
+   const c=typeof color==='number'?rgb(color):color;
+   for(let i=0;i<sides;i++){
+     const a=i/sides*Math.PI*2,b=(i+1)/sides*Math.PI*2;
+     const p=[x+Math.sin(a)*r,y-h/2,z+Math.cos(a)*r],q=[x+Math.sin(b)*r,y-h/2,z+Math.cos(b)*r];
+     const s=[x+Math.sin(a)*topR,y+h/2,z+Math.cos(a)*topR],t=[x+Math.sin(b)*topR,y+h/2,z+Math.cos(b)*topR];
+     const n=[Math.sin((a+b)/2),.05,Math.cos((a+b)/2)];
+     this.quad(p,q,t,s,n,c);
+     this.vertex([x,y+h/2,z],[0,1,0],c);this.vertex(s,[0,1,0],c);this.vertex(t,[0,1,0],c);
+   }
+ }
+ sign(x,y,z,w,h,yaw,uv,glow=.75){
+   const c=Math.cos(yaw),s=Math.sin(yaw);
+   const point=(px,py)=>[x+px*c,y+py,z-px*s];
+   this.quad(point(-w/2,-h/2),point(w/2,-h/2),point(w/2,h/2),point(-w/2,h/2),[s,0,c],0xffffff,2,glow,uv);
+ }
+}
+
+class SignAtlas {
+ constructor(){
+   this.canvas=document.createElement('canvas');this.canvas.width=2048;this.canvas.height=2048;
+   this.ctx=this.canvas.getContext('2d');this.count=0;this.cache=new Map();
+   this.ctx.fillStyle='#15231d';this.ctx.fillRect(0,0,2048,2048);
+ }
+ add(title,subtitle='',style='green'){
+   const key=[title,subtitle,style].join('|');if(this.cache.has(key))return this.cache.get(key);
+   if(this.count>=64)throw new Error('Sign atlas is full');
+   const x=(this.count%4)*512,y=Math.floor(this.count/4)*128;this.count++;
+   const c=this.ctx;
+   const palettes={green:['#17372d','#deedcb'],cream:['#d1c5a8','#263d32'],dark:['#17201c','#c7bda4'],red:['#442b24','#e7ba9e'],gold:['#26281e','#d6bd83']};
+   const [bg,fg]=palettes[style]||palettes.green;
+   c.fillStyle=bg;c.fillRect(x,y,512,128);c.fillStyle=fg;
+   c.fillRect(x+13,y+15,3,98);c.textAlign='center';c.textBaseline='middle';
+   c.font=`500 ${title.length>17?27:34}px "Hiragino Kaku Gothic ProN",sans-serif`;
+   c.fillText(title,x+265,y+(subtitle?48:64),464);
+   if(subtitle){c.globalAlpha=.72;c.font='17px monospace';c.fillText(subtitle,x+265,y+94,465);c.globalAlpha=1;}
+   const uv=[x/2048,1-(y+128)/2048,(x+512)/2048,1-y/2048];this.cache.set(key,uv);return uv;
+ }
+}
+
+class Renderer {
+ constructor(canvas){
+   this.canvas=canvas;
+   this.gl=canvas.getContext('webgl',{alpha:false,antialias:false,powerPreference:'high-performance',depth:true,preserveDrawingBuffer:false});
+   if(!this.gl)throw new Error('WebGLに対応したブラウザで開いてください。ブラウザのハードウェアアクセラレーションもご確認ください。');
+   const gl=this.gl;
+   const shader=(type,source)=>{const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));return s;};
+   this.program=gl.createProgram();gl.attachShader(this.program,shader(gl.VERTEX_SHADER,VERTEX));gl.attachShader(this.program,shader(gl.FRAGMENT_SHADER,FRAGMENT));gl.linkProgram(this.program);
+   if(!gl.getProgramParameter(this.program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(this.program));
+   gl.useProgram(this.program);
+   this.attrs=['aPosition','aNormal','aColor','aUV','aKind','aGlow'].map(n=>gl.getAttribLocation(this.program,n));
+   this.uniforms={};for(const n of ['uProjection','uView','uModel','uAtlas','uEye','uTime','uTension'])this.uniforms[n]=gl.getUniformLocation(this.program,n);
+   gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(.04,.07,.06,1);
+   this.projection=identity();this.view=identity();this.eye=[0,1.65,28];this.quality='auto';this.ratio=1.35;
+   this.width=0;this.height=0;this.drawCalls=0;this.triangles=0;
+ }
+ upload(geometry){const gl=this.gl;const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(geometry.data),gl.STATIC_DRAW);return{buffer,count:geometry.data.length/13,model:identity()};}
+ setAtlas(atlas){
+   const gl=this.gl;this.texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,this.texture);
+   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,atlas.canvas);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ }
+ resize(){
+   const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
+   const cap=this.quality==='low'?1:this.quality==='high'?1.8:this.ratio;
+   const dpr=Math.min(devicePixelRatio||1,cap),pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+   if(pw===this.width&&ph===this.height)return;
+   this.canvas.width=pw;this.canvas.height=ph;this.width=pw;this.height=ph;this.gl.viewport(0,0,pw,ph);
+   const f=1/Math.tan(72*Math.PI/360),aspect=w/h,near=.07,far=95;
+   this.projection=new Float32Array([f/aspect,0,0,0,0,f,0,0,0,0,(far+near)/(near-far),-1,0,0,2*far*near/(near-far),0]);
+ }
+ camera(x,y,z,yaw,pitch){
+   const sy=Math.sin(yaw),cy=Math.cos(yaw),sp=Math.sin(pitch),cp=Math.cos(pitch);
+   const r=[cy,0,sy],u=[-sy*sp,cp,cy*sp],f=[sy*cp,sp,-cy*cp];
+   const dot=(a)=>a[0]*x+a[1]*y+a[2]*z;
+   this.view=new Float32Array([r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-dot(r),-dot(u),dot(f),1]);this.eye=[x,y,z];
+ }
+ render(meshes,time,tension=0){
+   this.resize();const gl=this.gl;gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(this.program);
+   const u=this.uniforms;gl.uniformMatrix4fv(u.uProjection,false,this.projection);gl.uniformMatrix4fv(u.uView,false,this.view);
+   gl.uniform3fv(u.uEye,this.eye);gl.uniform1f(u.uTime,time);gl.uniform1f(u.uTension,tension);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.texture);gl.uniform1i(u.uAtlas,0);
+   this.drawCalls=0;this.triangles=0;
+   for(const mesh of meshes){
+     gl.bindBuffer(gl.ARRAY_BUFFER,mesh.buffer);const sizes=[3,3,3,2,1,1];let offset=0;
+     this.attrs.forEach((a,i)=>{gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,sizes[i],gl.FLOAT,false,52,offset*4);offset+=sizes[i];});
+     gl.uniformMatrix4fv(u.uModel,false,mesh.model);gl.drawArrays(gl.TRIANGLES,0,mesh.count);this.drawCalls++;this.triangles+=mesh.count/3;
+   }
+ }
+}
+
+return {identity,modelMatrix,rgb,Geometry,SignAtlas,Renderer};
+})();
+modules['map'] = (()=>{
+// Coordinates are metres. Keeping navigation/collision data independent of graphics
+// makes new stages possible without changing the simulation.
+const TILE=3;
+const SPAWN={x:0,z:28,yaw:0};
+const rects=[[-9,9,12,33],[-12,12,-3,12],[12,30,3,9],[24,30,-12,9],[-12,30,-12,-3],[-24,-12,3,9],[-24,-18,-12,9],[-24,-12,-12,-6],[-30,-24,0,9],[-6,3,-21,-12],[30,39,-12,-3],[9,15,21,30]];
+const floors=new Set();
+for(const [x0,x1,z0,z1] of rects)for(let x=x0;x<x1;x+=TILE)for(let z=z0;z<z1;z+=TILE)floors.add(`${x/TILE},${z/TILE}`);
+const isFloor=(x,z)=>floors.has(`${Math.floor(x/TILE)},${Math.floor(z/TILE)}`);
+const obstacles=[
+ {x:0,z:4,w:5.2,d:5.2,type:'fountain'},
+ {x:-6.7,z:20,w:1.1,d:3.2,type:'bench'},{x:6.7,z:16,w:1.1,d:3.2,type:'bench'},
+ {x:-8,z:9,w:1.3,d:1.3,type:'plant'},{x:8,z:9,w:1.3,d:1.3,type:'plant'},
+ {x:8,z:-1,w:1.3,d:1.3,type:'plant'},{x:-8,z:-1,w:1.3,d:1.3,type:'plant'},
+ {x:18,z:4.1,w:2.4,d:.85,type:'bench'},{x:26,z:-.5,w:1.4,d:1.4,type:'plant'},
+ {x:-20,z:3.7,w:1.3,d:1.3,type:'plant'},
+ {x:1.8,z:20,w:.75,d:.75,type:'wetfloor'},
+ {x:24,z:-8,w:.8,d:.8,type:'wetfloor'},
+ {x:11,z:26,w:2,d:2,type:'locker'},
+ // Restroom cubicle partitions, with a 1.5m entrance for each cubicle.
+ {x:33,z:-10.3,w:.12,d:3.4,type:'partition'},
+ {x:36,z:-10.3,w:.12,d:3.4,type:'partition'},
+ {x:30.35,z:-8.55,w:.7,d:.12,type:'partition'},
+ {x:33.35,z:-8.55,w:.7,d:.12,type:'partition'},
+ {x:36.35,z:-8.55,w:.7,d:.12,type:'partition'},
+ {x:31.5,z:-10.9,w:.8,d:1.1,type:'toilet'},
+ {x:34.5,z:-10.9,w:.8,d:1.1,type:'toilet'},
+ {x:37.5,z:-10.9,w:.8,d:1.1,type:'toilet'},
+ {x:-4.5,z:-19.5,w:2.8,d:1.9,type:'occupied'},
+ {x:-1.5,z:-19.5,w:2.8,d:1.9,type:'occupied'},
+ {x:1.5,z:-19.5,w:2.8,d:1.9,type:'occupied'},
+ {x:-3.8,z:22.7,w:2.85,d:.55,type:'kiosk'},
+ {x:7.3,z:4.9,w:.2,d:1.8,type:'east-sign'},
+ {x:-25.1,z:5.1,w:.5,d:3.8,type:'cleaning-barrier'},
+ ...[-11,11].flatMap(x=>[-1.8,10.8].map(z=>({x,z,w:.8,d:.8,type:'pillar'}))),
+];
+const doors=[
+ {id:'broken',x:31.8,z:-8.55,w:2.1,open:false,locked:true},
+ {id:'occupied',x:34.8,z:-8.55,w:2.1,open:false,locked:true},
+ {id:'available',x:37.8,z:-8.55,w:2.1,open:false,locked:false},
+];
+const targets=[
+ {id:'directory',x:-3.8,z:23.02,r:3.5,label:'フロア案内',action:'案内を見る',text:'トイレは北側と西側。東側の連絡通路にもあるようだ。',kind:'sign'},
+ {id:'east-sign',x:7.5,z:4.9,r:3.4,label:'東ウイング案内',action:'案内を見る',text:'東ウイングのトイレ → 連絡通路を進み、左折。その先を右。',kind:'sign'},
+ {id:'cleaning',x:-24.72,z:5.1,r:4,label:'西側トイレ',action:'調べる',text:'清掃中……だと……？ 北側にもトイレがあるらしい。',kind:'blocked'},
+ {id:'full',x:-1.5,z:-17.4,r:4,label:'北側トイレ',action:'調べる',text:'全部、使用中。東側のトイレへ……頼む。',kind:'blocked'},
+ {id:'locker',x:11,z:27.15,r:3.8,label:'青いピクトグラム',action:'調べる',text:'コインロッカー。今、預けたいのは荷物じゃない。',kind:'blocked'},
+ {id:'broken',x:31.8,z:-8.45,r:2.25,label:'個室 01 / 故障中',action:'調べる',text:'故障中。隣だ。まだ、隣がある。',kind:'door'},
+ {id:'occupied',x:34.8,z:-8.45,r:2.25,label:'個室 02 / 使用中',action:'調べる',text:'「入ってます」……どうか、ごゆっくり。',kind:'door'},
+ {id:'available',x:37.8,z:-8.45,r:2.45,label:'個室 03 / 空室',action:'扉を開く',text:'空いてる……！ 便座まで、あと少し。',kind:'door'},
+ {id:'seat',x:37.5,z:-10.5,r:1.65,label:'便座',action:'座る',text:'ここまで、よく耐えた。',kind:'seat'},
+];
+function inBox(x,z,b,r=0){return Math.abs(x-b.x)<b.w/2+r&&Math.abs(z-b.z)<b.d/2+r;}
+function canStand(x,z,r=.24,doorState=doors){
+ for(const [dx,dz] of [[-r,-r],[-r,r],[r,-r],[r,r],[0,0]])if(!isFloor(x+dx,z+dz))return false;
+ for(const b of obstacles)if(inBox(x,z,b,r))return false;
+ for(const d of doorState){
+   if(!d.open&&inBox(x,z,{x:d.x,z:d.z,w:d.w,d:.13},r))return false;
+   // The open panel rests against the right wall of the cubicle.
+   if(d.open&&inBox(x,z,{x:d.x+d.w/2-.07,z:d.z-d.w/2,w:.13,d:d.w},r))return false;
+ }
+ return true;
+}
+function moveWithCollision(player,dx,dz,doorState=doors){
+ let hit=false;const steps=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.1));
+ for(let i=0;i<steps;i++){
+   if(canStand(player.x+dx/steps,player.z,.24,doorState))player.x+=dx/steps;else if(Math.abs(dx)>.0001)hit=true;
+   if(canStand(player.x,player.z+dz/steps,.24,doorState))player.z+=dz/steps;else if(Math.abs(dz)>.0001)hit=true;
+ }
+ return hit;
+}
+function lineOfSight(ax,az,bx,bz,doorState=doors){
+ const distance=Math.hypot(bx-ax,bz-az),steps=Math.ceil(distance/.15);
+ for(let i=1;i<steps;i++){
+   const t=i/steps,x=ax+(bx-ax)*t,z=az+(bz-az)*t;
+   if(!isFloor(x,z))return false;
+   if(obstacles.some(o=>o.type!=='toilet'&&inBox(x,z,o)))return false;
+   if(doorState.some(d=>!d.open&&inBox(x,z,{x:d.x,z:d.z,w:d.w,d:.10})))return false;
+ }
+ return true;
+}
+function locationName(x,z){
+ if(x>30)return '東側トイレ';if(z< -12)return '北側トイレ';if(x< -24)return '西側トイレ';
+ if(z< -3)return '北ギャラリー';if(x>12)return '東ウイング';if(x< -12)return '西ウイング';
+ if(z<12)return '中央アトリウム';if(x>9)return 'ロッカーコーナー';return '南エントランス';
+}
+// Navigation distance to the usable cubicle (not a misleading through-wall line).
+function distanceToToilet(x,z){
+ const step=.75,start=[Math.floor(x/step),Math.floor(z/step)],goal=[50,-13];
+ const key=(a,b)=>`${a},${b}`;const queue=[[...start,0]],seen=new Set([key(...start)]);
+ const openDoors=doors.map(d=>({...d,open:!d.locked}));
+ for(let head=0;head<queue.length;head++){
+   const [cx,cz,dist]=queue[head];if(cx===goal[0]&&cz===goal[1])return Math.round(dist*step);
+   for(const [dx,dz] of [[0,1],[0,-1],[1,0],[-1,0]]){
+     const nx=cx+dx,nz=cz+dz,k=key(nx,nz);if(seen.has(k))continue;seen.add(k);
+     if(canStand((nx+.5)*step,(nz+.5)*step,.20,openDoors))queue.push([nx,nz,dist+1]);
+   }
+ }
+ return null;
+}
+
+return {TILE,SPAWN,floors,isFloor,obstacles,doors,targets,inBox,canStand,moveWithCollision,lineOfSight,locationName,distanceToToilet};
+})();
+modules['world'] = (()=>{
+const {Geometry,SignAtlas,modelMatrix} = modules['engine'];
+const {floors,TILE,obstacles,doors} = modules['map'];
+
+function buildWorld(renderer){
+ const g=new Geometry(),atlas=new SignAtlas(),signs=new Geometry();
+ const colors={wall:0x777d6d,trim:0x263c33,floor:0x9b9c88,ceiling:0x626e61,metal:0x32463b,wood:0x756a46};
+ // The exposed faces of the walkable tile union define all external walls.
+ // Consecutive faces are merged, keeping draw calls and geometry small.
+ const edgeGroups=new Map();
+ const addEdge=(axis,fixed,along,side)=>{const key=`${axis},${fixed},${side}`;if(!edgeGroups.has(key))edgeGroups.set(key,[]);edgeGroups.get(key).push(along);};
+ for(const key of floors){
+   const [cx,cz]=key.split(',').map(Number),x=cx*TILE,z=cz*TILE;
+   g.quad([x,.0,z+TILE],[x+TILE,0,z+TILE],[x+TILE,0,z],[x,0,z],[0,1,0],colors.floor,1);
+   g.quad([x,4.7,z],[x+TILE,4.7,z],[x+TILE,4.7,z+TILE],[x,4.7,z+TILE],[0,-1,0],colors.ceiling,3);
+   if(!floors.has(`${cx-1},${cz}`))addEdge('x',x,z,-1);
+   if(!floors.has(`${cx+1},${cz}`))addEdge('x',x+TILE,z,1);
+   if(!floors.has(`${cx},${cz-1}`))addEdge('z',z,x,-1);
+   if(!floors.has(`${cx},${cz+1}`))addEdge('z',z+TILE,x,1);
+ }
+ for(const [key,values]of edgeGroups){
+   const [axis,ff,ss]=key.split(','),fixed=+ff,side=+ss;values.sort((a,b)=>a-b);
+   for(let i=0;i<values.length;){let end=i;while(values[end+1]===values[end]+TILE)end++;
+     const length=values[end]-values[i]+TILE,mid=values[i]+length/2;
+     const x=axis==='x'?fixed+side*.08:mid,z=axis==='z'?fixed+side*.08:mid;
+     const w=axis==='x'?.16:length,d=axis==='z'?.16:length;
+     g.box(x,2.35,z,w,4.7,d,colors.wall);
+     g.box(x,.14,z,w+.035,.28,d+.035,colors.trim);
+     g.box(x,3.75,z,w+.04,.12,d+.04,0x505d4d);
+     i=end+1;
+   }
+ }
+ const sign=(x,y,z,w,h,yaw,title,sub,style='green')=>signs.sign(x,y,z,w,h,yaw,atlas.add(title,sub,style));
+ const hanging=(x,z,w,title,sub='',yaw=0)=>{
+   const dx=Math.cos(yaw)*w*.36,dz=-Math.sin(yaw)*w*.36;
+   for(const s of [-1,1])g.box(x+dx*s,4.14,z+dz*s,.025,1.08,.025,0x333f33);
+   if(Math.abs(Math.sin(yaw))<.5)g.box(x,3.53,z,w,.72,.12,0x102e24);
+   else g.box(x,3.53,z,.12,.72,w,0x102e24);
+   const nx=Math.sin(yaw)*.075,nz=Math.cos(yaw)*.075;
+   sign(x+nx,3.53,z+nz,w-.05,.68,yaw,title,sub);
+   sign(x-nx,3.53,z-nz,w-.05,.68,yaw+Math.PI,title,sub);
+ };
+ const light=(x,z,w=2.3,d=.18)=>{
+   g.box(x,4.58,z,w,.10,d,0xcbd9b4,0,.95);
+   g.box(x,4.63,z,w+.16,.11,d+.08,0x233b31);
+   // A small inlaid reflection in the polished tile.
+   g.box(x,.008,z,w*.7,.006,d*.32,0xa8ad8d,0,.15);
+ };
+ for(let z=15;z<=30;z+=4.5)for(const x of [-4.5,4.5])light(x,z);
+ for(let z=-9;z<13;z+=6)for(const x of [-7.5,7.5])light(x,z);
+ for(let x=-21;x<=36;x+=6){light(x,-7.5);if(x< -12||x>12)light(x,6,1.6);}
+ for(const z of [-3,3])light(27,z,1.6);
+ light(-1.5,-15,1.8);light(34.5,-5.5,2.5);
+ // Slatted storefronts, with illuminated fascia and shallow window displays.
+ function shop(x,z,yaw,name,sub,w=6){
+   const local=(px,py,pz)=>[x+px*Math.cos(yaw)+pz*Math.sin(yaw),py,z-px*Math.sin(yaw)+pz*Math.cos(yaw)];
+   const box=(px,py,pz,ww,hh,dd,color)=>{const p=local(px,py,pz);if(Math.abs(Math.sin(yaw))>.5)g.box(...p,dd,hh,ww,color);else g.box(...p,ww,hh,dd,color);};
+   box(0,1.65,0,w,3.3,.08,0x293f36);
+   for(let y=.3;y<3.0;y+=.16)box(0,y,.06,w-.24,.035,.035,0x536255);
+   for(const s of [-1,1])box(s*(w/2-.08),1.68,.12,.16,3.35,.16,0x77735a);
+   box(0,3.45,.05,w,.55,.18,0x172d24);
+   const p=local(0,3.46,.155);sign(...p,w-.3,.50,yaw,name,sub,'gold');
+ }
+ shop(-8.88,27,Math.PI/2,'mori.','LIFE & HOME',7);
+ shop(-8.88,18,Math.PI/2,'LUNE','FINE JEWELRY',5.5);
+ shop(8.88,16,-Math.PI/2,'NOCTURNE','COFFEE & ROASTERY',5.2);
+ shop(8.88,31,-Math.PI/2,'SEASON','FLOWER & GREEN',3.4);
+ shop(-11.88,0,Math.PI/2,'FORME','CONTEMPORARY WEAR',4.7);
+ shop(11.88,0,-Math.PI/2,'quiet room','BOOKS & CULTURE',4.7);
+ shop(-11.88,10.4,Math.PI/2,'KASA','DAILY ESSENTIALS',2.7);
+ shop(11.88,10.4,-Math.PI/2,'THÉ','TEA & SWEETS',2.7);
+ shop(8,-11.88,0,'ECHO','SOUND & LIVING',7.6);
+ shop(18,-11.88,0,'THE ARCHIVE','SELECT STORE',7.8);
+ shop(15,8.88,Math.PI,'MIZU','COSMETICS',5.5);
+ shop(-15,8.88,Math.PI,'PATINA','LEATHER GOODS',5.5);
+ // Architectural beams, not at player height.
+ for(const z of [13,22,32]){g.box(0,4.4,z,18,.40,.42,0x4f5b4b);}
+ for(const x of [-11,11])for(const z of [-1.8,10.8]){
+   g.box(x,2.2,z,.7,4.4,.7,0x66705c);g.box(x,.25,z,.8,.5,.8,0x33483a);
+ }
+ // Benches and planters match the collider footprints in map.js.
+ for(const o of obstacles){
+   if(o.type==='bench'){
+     g.box(o.x,.46,o.z,o.w,.18,o.d,colors.wood);
+     for(const s of [-1,1])g.box(o.x+(o.w>o.d?s*o.w*.35:0),.2,o.z+(o.d>=o.w?s*o.d*.35:0),o.w>o.d?.13:.65,.45,o.d>o.w?.13:.65,colors.metal);
+     if(o.d>o.w){g.box(o.x+(o.x<0?-.38:.38),.85,o.z,.13,.65,o.d,0x6d6548);}
+   }
+   if(o.type==='plant'){
+     g.cylinder(o.x,.42,o.z,.60,.84,0x666650,10,.68);g.cylinder(o.x,.87,o.z,.61,.1,0x293d2c,10);
+     g.cylinder(o.x,1.43,o.z,.095,1.3,0x62523a,7,.055);
+     for(let j=0;j<7;j++){const a=j*2.4;g.cylinder(o.x+Math.sin(a)*.38,1.9+(j%3)*.22,o.z+Math.cos(a)*.38,.5,.9,0x34563a,5,.08);}
+   }
+   if(o.type==='wetfloor'){
+     g.box(o.x,.43,o.z,.55,.86,.45,0xbca157);sign(o.x,.5,o.z+.24,.48,.31,0,'!','CAUTION','gold');
+   }
+   if(o.type==='partition'){g.box(o.x,1.34,o.z,o.w,2.68,o.d,0x688877);g.box(o.x,.12,o.z,o.w+.02,.24,o.d+.02,0x233c32);}
+   if(o.type==='toilet'){
+     g.cylinder(o.x,.25,o.z,.26,.5,0xc5cdc0,12,.30);
+     g.cylinder(o.x,.49,o.z+.18,.4,.15,0xe0e3d5,14,.43);
+     g.cylinder(o.x,.574,o.z+.18,.25,.015,0x405e50,14);
+     g.box(o.x,.83,o.z-.3,.7,.75,.30,0xd2d9c9);
+     g.box(o.x+.19,1.23,o.z-.29,.12,.025,.09,0x879c89);
+     g.box(o.x+.58,.70,o.z+.10,.12,.10,.26,0xbdc2ad);
+   }
+   if(o.type==='occupied'){
+     g.box(o.x,1.4,o.z,o.w,2.8,o.d,0x577261);sign(o.x,1.6,o.z+o.d/2+.02,1.5,.38,0,'使用中','OCCUPIED','red');
+   }
+   if(o.type==='locker'){
+     g.box(o.x,1.35,o.z,o.w,2.7,o.d,0x304e51);
+     for(let y=.4;y<2.7;y+=.65)for(const x of [-.55,.05,.65]){g.box(o.x+x,y,o.z+1.02,.52,.55,.06,0x607c78);g.box(o.x+x+.14,y,o.z+1.06,.04,.12,.04,0xb8b397);}
+   }
+ }
+ // Atrium fountain, deliberately dry after hours.
+ g.cylinder(0,.20,4,2.60,.4,0x555e4b,24);g.cylinder(0,.45,4,2.43,.2,0xaca387,24);
+ g.cylinder(0,.56,4,2.12,.07,0x203f36,24);g.cylinder(0,.80,4,.48,.6,0x78836a,10,.36);
+ g.cylinder(0,1.45,4,.12,1,0x828d6d,8,.09);g.cylinder(0,1.93,4,.70,.14,0x969d7e,14);
+ // Directory kiosk.
+ g.box(-3.8,.55,22.7,.65,1.1,.5,0x364a3b);g.box(-3.8,1.6,22.7,2.8,1.5,.18,0x233e31);
+ sign(-3.8,1.8,22.805,2.62,.68,0,'1F   FLOOR GUIDE','KASUMI MALL','cream');
+ sign(-3.8,1.12,22.81,2.62,.55,0,'↑ 北側 WC   ← 西側 WC','RESTROOMS / NORTH & WEST','green');
+ hanging(0,20,4.5,'↑  お手洗い   RESTROOMS','NORTH GALLERY / WEST WING');
+ hanging(0,12,4.4,'← 西側 WC     東側 WC →','KASUMI MALL / 1F');
+ hanging(14.5,6,3.5,'↑ 東側トイレ','EAST WING → NORTH GALLERY',Math.PI/2);
+ hanging(27,2,3.7,'↑ お手洗い  右折 →','NORTH GALLERY');
+ hanging(27,-6.8,3.6,'お手洗い →','RESTROOMS / EAST');
+ sign(7.39,1.55,4.9,1.7,.9,Math.PI/2,'東側トイレ →','左折、その先を右へ','cream');
+ g.box(7.3,1.0,4.9,.15,2,1.8,0x273e30);
+ sign(-23.82,2.8,5.5,3.5,.7,Math.PI/2,'お手洗い','RESTROOMS / WEST');
+ g.box(-25.1,.75,5.1,.45,1.5,3.8,0x687553);
+ sign(-24.83,1.25,5.1,2.9,.9,Math.PI/2,'清 掃 中','CLEANING / USE NORTH WC','gold');
+ sign(-1.5,3.25,-12.1,4,.7,0,'お手洗い','RESTROOMS / NORTH');
+ sign(-1.5,2.9,-20.85,4,.7,0,'東側トイレをご利用ください →','ALL CUBICLES OCCUPIED','gold');
+ sign(30.12,3.1,-7.5,4.8,.78,-Math.PI/2,'お手洗い','RESTROOMS / EAST');
+ sign(13,3.2,29.86,3.6,.7,Math.PI,'▣ コインロッカー','COIN LOCKERS','cream');
+ // Restroom mirrors, washbasins, and a hand dryer.
+ g.box(34.5,1.85,-3.12,3.2,1.25,.09,0x8ba49a);
+ g.box(34.5,.9,-3.45,3.6,.16,.65,0xc6c6ad);
+ for(const x of [33.5,35.5]){g.cylinder(x,1,-3.6,.34,.15,0xd2d8c9,12);g.box(x,1.15,-3.3,.04,.28,.04,0x97a79a);}
+ g.box(38.83,1.35,-5,.26,.65,.6,0xb9c8b4);
+ sign(31.5,2.9,-11.86,2.5,.55,0,'01  故障中','OUT OF ORDER','red');
+ sign(34.5,2.9,-11.86,2.5,.55,0,'02  使用中','OCCUPIED','red');
+ sign(37.5,2.9,-11.86,2.5,.55,0,'03  空室','VACANT','green');
+ // A distant closed entrance, mall branding and clock.
+ sign(0,3.25,32.82,6,.9,Math.PI,'KASUMI MALL','HAVE A QUIET EVENING','gold');
+ for(const x of [-4.5,0,4.5])g.box(x,1.8,32.9,4.35,3.55,.10,0x203e35);
+ sign(0,2.3,32.8,3,.7,Math.PI,'CLOSED','21:47','dark');
+
+ const staticMesh=renderer.upload(g),signMesh=renderer.upload(signs),doorMeshes=[];
+ for(const d of doors){
+   const dg=new Geometry();dg.box(-d.w/2,1.34,0,d.w,2.5,.12,d.locked?0x526e5c:0x7d9c87);
+   dg.box(-d.w+.18,1.1,.09,.07,.24,.09,0xb0b49a);
+   dg.box(-d.w+.16,1.55,.078,.12,.12,.03,d.locked?0xc68b73:0xc4e5a6,0,.7);
+   const mesh=renderer.upload(dg);doorMeshes.push({door:d,mesh,angle:0});
+ }
+ renderer.setAtlas(atlas);
+ return{
+   meshes:[staticMesh,signMesh,...doorMeshes.map(d=>d.mesh)],
+   update(dt){for(const d of doorMeshes){const goal=d.door.open?-Math.PI/2:0;d.angle+=(goal-d.angle)*Math.min(1,dt*7);d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,d.angle);}},
+   reset(){for(const d of doorMeshes){d.door.open=false;d.angle=0;d.mesh.model=modelMatrix(d.door.x+d.door.w/2,0,d.door.z,0);}},
+ };
+}
+
+return {buildWorld};
+})();
+modules['simulation'] = (()=>{
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+function seededRandom(seed=Date.now()){
+ let a=seed>>>0;return()=>{a+=0x6D2B79F5;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};
+}
+class Simulation {
+ constructor(random=Math.random){this.random=random;this.reset();}
+ reset(){
+   this.time=0;this.urge=28;this.stamina=100;this.exhausted=false;this.clenching=false;this.running=false;
+   this.wave='calm';this.waveRemaining=0;this.nextWave=14+this.random()*4;this.wavesSurvived=0;
+   this.nextEvent=30+this.random()*9;this.eventWarning=null;this.eventAt=0;this.reliefUntil=0;
+   this.collisionCooldown=0;this.status='playing';this.messages=[];this.events=[];this.seating=0;
+ }
+ emit(type,data={}){this.events.push({type,...data});}
+ drain(){const events=this.events;this.events=[];return events;}
+ bump(){if(this.collisionCooldown<=0){this.urge=Math.min(100,this.urge+.65);this.collisionCooldown=2.2;this.emit('bump');}}
+ tick(dt,input){
+   if(this.status!=='playing')return;
+   dt=Math.min(Math.max(dt,0),.1);this.time+=dt;this.collisionCooldown-=dt;
+   const moving=!!input.moving;
+   this.running=!!input.run&&moving&&!input.clench&&!this.seating;
+   if(this.exhausted&&!input.clench&&this.stamina>=24){this.exhausted=false;this.emit('recovered');}
+   this.clenching=!!input.clench&&!this.exhausted&&this.stamina>0;
+   if(this.clenching){
+     this.stamina=Math.max(0,this.stamina-dt*(this.wave==='active'?19:16));
+     if(this.stamina<=0){this.exhausted=true;this.clenching=false;this.emit('exhausted');}
+   }else this.stamina=Math.min(100,this.stamina+dt*(moving?9:12));
+   if(this.wave==='calm'&&this.time>=this.nextWave){this.wave='warning';this.waveRemaining=3.2;this.emit('wave-warning');}
+   if(this.wave!=='calm'){
+     this.waveRemaining-=dt;
+     if(this.waveRemaining<=0){
+       if(this.wave==='warning'){this.wave='active';this.waveRemaining=4.6+this.random()*1.2;this.emit('wave-start');}
+       else {this.wave='calm';this.wavesSurvived++;const relief=this.clenching&&!moving?4:2;this.urge=Math.max(0,this.urge-relief);this.nextWave=this.time+18+this.random()*9;this.emit('wave-end');}
+     }
+   }
+   let rate=.25+(moving?.09:0)+(this.running?1.14:0);
+   if(this.time<this.reliefUntil)rate*=.15;
+   if(this.clenching)rate*=.20;
+   if(this.wave==='active')rate+=this.clenching?(moving?1.25:.14):2.75;
+   this.urge=clamp(this.urge+rate*dt,0,100);
+   // Random shocks always have a warning; they never overlap a wave.
+   if(this.time>=this.nextEvent&&this.wave==='calm'&&!this.eventWarning){
+     const events=['sneeze','rumble','relief','doubt'];this.eventWarning=events[Math.floor(this.random()*events.length)];
+     this.eventAt=this.time+2.1;this.nextEvent=this.time+32+this.random()*13;this.emit('event-warning',{event:this.eventWarning});
+   }
+   if(this.eventWarning&&this.time>=this.eventAt&&this.wave==='calm'){
+     const event=this.eventWarning;this.eventWarning=null;
+     if(event==='relief'){this.urge=Math.max(0,this.urge-5);this.reliefUntil=this.time+4;}
+     else this.urge=Math.min(100,this.urge+(this.clenching?event==='sneeze'?1.2:.7:event==='sneeze'?5:3));
+     this.emit('event',{event});
+   }
+   if(this.urge>=100){this.status='lost';this.emit('lost');return;}
+   if(this.seating>0){this.seating+=dt;if(this.seating>=2.1){this.status='won';this.emit('won');}}
+ }
+ sit(){if(this.status==='playing'&&!this.seating){this.seating=.001;this.emit('seating');}}
+ result(){
+   // A bounded score: 50 points for success, 30 for control, 20 for time.
+   const success=this.status==='won';
+   const control=((100-this.urge)*.65+this.stamina*.35)/100;
+   const efficiency=clamp(1-this.time/210,0,1);
+   return{success,time:this.time,urge:this.urge,stamina:this.stamina,waves:this.wavesSurvived,score:success?Math.round(50+30*control+20*efficiency):0};
+ }
+}
+
+return {clamp,seededRandom,Simulation};
+})();
+modules['audio'] = (()=>{
+// Original sounds synthesized with Web Audio: no recordings or external assets.
+class Sound {
+ constructor(){this.ctx=null;this.volume=.55;this.muted=false;this.running=false;this.lastStep=0;this.lastHeart=0;this.lastBreath=0;this.lastGurgle=0;this.lastPad=0;this.musicTimers=[];}
+ async unlock(){
+   if(!this.ctx){
+     const Context=window.AudioContext||window.webkitAudioContext;if(!Context)return;
+     this.ctx=new Context();this.master=this.ctx.createGain();this.master.connect(this.ctx.destination);
+     this.master.gain.value=this.muted?0:this.volume;
+     const n=this.ctx.sampleRate*2;this.noiseBuffer=this.ctx.createBuffer(1,n,this.ctx.sampleRate);
+     const data=this.noiseBuffer.getChannelData(0);let last=0;
+     for(let i=0;i<n;i++){last=(last+Math.random()*2-1)*.49;data[i]=last;}
+   }
+   try{await this.ctx.resume();}catch{ /* Silent play remains possible on restricted browsers. */ }
+ }
+ set(volume,muted){this.volume=volume;this.muted=muted;if(this.ctx)this.master.gain.setTargetAtTime(muted?0:volume,this.ctx.currentTime,.05);}
+ tone(freq,duration=.2,gain=.1,type='sine',endFreq=freq,delay=0){
+   if(!this.ctx||this.ctx.state!=='running')return;
+   const c=this.ctx,t=c.currentTime+delay,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(8,endFreq),t+duration);
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+Math.min(.035,duration*.15));g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   o.connect(g);g.connect(this.master);o.start(t);o.stop(t+duration+.03);
+ }
+ noise(duration=.2,gain=.1,frequency=450,type='lowpass',delay=0){
+   if(!this.ctx||this.ctx.state!=='running')return;
+   const c=this.ctx,t=c.currentTime+delay,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noiseBuffer;f.type=type;f.frequency.value=frequency;f.Q.value=type==='bandpass'?1.8:.6;
+   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+   s.connect(f);f.connect(g);g.connect(this.master);s.start(t,Math.random()*.6,duration);s.stop(t+duration+.02);
+ }
+ gurgle(strong=false){for(let i=0;i<4;i++)this.tone(65+Math.random()*40,.38,strong?.15:.08,'sine',24+Math.random()*20,i*.14);this.noise(.8,strong?.14:.07,180,'bandpass');}
+ footstep(run=false){this.noise(.13,run?.16:.10,550);this.tone(run?82:68,.10,.055,'sine',35);}
+ door(){this.noise(.25,.13,1700);this.tone(165,.48,.06,'triangle',77);this.tone(420,.06,.08,'sine',200,.45);}
+ sneeze(){this.noise(.4,.22,2500,'bandpass');this.noise(.19,.12,900,'lowpass',.22);}
+ bump(){this.tone(62,.17,.10,'sine',28);this.noise(.12,.07,230);}
+ update(sim,moving,dt){
+   if(!this.running||!this.ctx||this.ctx.state!=='running')return;
+   const t=sim.time;
+   if(moving&&t-this.lastStep>(sim.running?.27:.47)){this.lastStep=t;this.footstep(sim.running);}
+   if(sim.urge>65&&t-this.lastHeart>(sim.urge>90?.43:.72)){
+     this.lastHeart=t;this.tone(53,.12,.13,'sine',33);this.tone(48,.14,.09,'sine',28,.15);
+   }
+   if(sim.urge>48&&t-this.lastBreath>(sim.urge>85?1.3:2.3)){
+     this.lastBreath=t;this.noise(.8,.025+(sim.urge-48)*.0011,850,'bandpass');
+   }
+   if(sim.urge>30&&t-this.lastGurgle>16){this.lastGurgle=t;this.gurgle();}
+   if(t-this.lastPad>3.5){
+     this.lastPad=t;this.noise(3,.024,420,'lowpass');this.tone(55,4,.018,'sine',55);this.tone(82.4,3.8,.012,'triangle',82.4);
+     if(sim.urge>55)this.tone(58.27,3.5,.018,'sine',58.27);
+     // Hollow fragments of the mall's after-hours music.
+     this.tone([220,261.63,293.66,196][Math.floor(t/3.5)%4],2,.009,'sine');
+   }
+ }
+ reset(){this.lastStep=0;this.lastHeart=0;this.lastBreath=0;this.lastGurgle=0;this.lastPad=-4;this.running=true;this.stopMusic();}
+ stopMusic(){for(const t of this.musicTimers)clearTimeout(t);this.musicTimers=[];}
+ finish(won){
+   this.running=false;this.stopMusic();
+   const chords=won?[[261.63,329.63,392],[196,293.66,392],[220,329.63,440],[174.61,261.63,349.23],[261.63,329.63,392,523.25]]:[[220,261.63,329.63],[196,246.94,293.66],[164.81,220,261.63],[146.83,174.61,220]];
+   chords.forEach((notes,i)=>{
+     const timer=setTimeout(()=>{notes.forEach((f,j)=>{this.tone(f,won?3.8:3,.052,won?'triangle':'sine',f,j*.065);this.tone(f/2,3,.027,'sine');});},i*(won?1300:1600));this.musicTimers.push(timer);
+   });
+ }
+ async pause(){this.running=false;if(this.ctx?.state==='running')try{await this.ctx.suspend();}catch{}}
+ async resume(){await this.unlock();this.running=true;}
+}
+
+return {Sound};
+})();
+modules['controls'] = (()=>{
+class Controls {
+ constructor(root,settings){
+   this.root=root;this.settings=settings;this.x=0;this.y=0;this.yaw=0;this.pitch=0;this.run=false;this.clench=false;this.enabled=false;this.keys=new Set();this.pointers=new Map();this.lookId=null;this.joyId=null;
+   const joy=root.querySelector('#joystick'),knob=root.querySelector('#joystick-knob'),zone=root.querySelector('#look-zone');
+   const capture=(e)=>{e.preventDefault();try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}};
+   joy.addEventListener('pointerdown',e=>{if(!this.enabled||this.joyId!==null)return;capture(e);this.joyId=e.pointerId;this.joyBounds=joy.getBoundingClientRect();this.updateJoy(e,knob);});
+   joy.addEventListener('pointermove',e=>{if(e.pointerId===this.joyId)this.updateJoy(e,knob);});
+   const endJoy=e=>{if(e.pointerId!==this.joyId)return;this.joyId=null;this.x=0;this.y=0;knob.style.transform='translate(-50%,-50%)';};
+   for(const type of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(type,endJoy);
+   zone.addEventListener('pointerdown',e=>{if(!this.enabled||this.lookId!==null)return;capture(e);this.lookId=e.pointerId;this.lookX=e.clientX;this.lookY=e.clientY;});
+   zone.addEventListener('pointermove',e=>{
+     if(e.pointerId!==this.lookId)return;
+     const scale=.0042*this.settings.sensitivity;
+     this.yaw+=(e.clientX-this.lookX)*scale;this.pitch-=(e.clientY-this.lookY)*scale;
+     this.lookX=e.clientX;this.lookY=e.clientY;
+   });
+   for(const type of ['pointerup','pointercancel','lostpointercapture'])zone.addEventListener(type,e=>{if(e.pointerId===this.lookId)this.lookId=null;});
+   for(const name of ['run','clench']){
+     const button=root.querySelector('#'+name),ids=new Set();this.pointers.set(name,ids);
+     button.addEventListener('pointerdown',e=>{if(!this.enabled)return;capture(e);ids.add(e.pointerId);this[name]=true;button.classList.add('held');});
+     const release=e=>{ids.delete(e.pointerId);this[name]=ids.size>0;button.classList.toggle('held',this[name]);};
+     for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,release);
+   }
+   window.addEventListener('keydown',e=>{
+     if(!this.enabled||e.target.matches('input,select,textarea'))return;
+     if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space','KeyE'].includes(e.code)){e.preventDefault();this.keys.add(e.code);}
+     if(e.code==='KeyE'&&!e.repeat)this.onInteract?.();
+     if(e.code==='Escape')this.onPause?.();
+   });
+   window.addEventListener('keyup',e=>this.keys.delete(e.code));
+   window.addEventListener('blur',()=>{this.clear();this.onBlur?.();});
+   root.addEventListener('contextmenu',e=>e.preventDefault());
+   root.addEventListener('selectstart',e=>e.preventDefault());
+   window.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
+ }
+ updateJoy(e,knob){
+   const b=this.joyBounds,r=b.width*.35;let dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2);const length=Math.hypot(dx,dy);if(length>r){dx*=r/length;dy*=r/length;}
+   const dead=.10;this.x=Math.abs(dx/r)>dead?dx/r:0;this.y=Math.abs(dy/r)>dead?dy/r:0;
+   knob.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
+ }
+ read(dt){
+   let x=this.x+(this.keys.has('KeyD')?1:0)-(this.keys.has('KeyA')?1:0),y=this.y+(this.keys.has('KeyS')?1:0)-(this.keys.has('KeyW')?1:0);
+   if(this.keys.has('ArrowUp'))this.pitch+=dt*.85;if(this.keys.has('ArrowDown'))this.pitch-=dt*.85;
+   if(this.keys.has('ArrowLeft'))this.yaw-=dt*1.7;if(this.keys.has('ArrowRight'))this.yaw+=dt*1.7;
+   const length=Math.hypot(x,y);if(length>1){x/=length;y/=length;}
+   return{x,y,yaw:this.yaw,pitch:this.pitch,run:this.run||this.keys.has('ShiftLeft')||this.keys.has('ShiftRight'),clench:this.clench||this.keys.has('Space')};
+ }
+ clear(){
+   this.x=0;this.y=0;this.run=false;this.clench=false;this.keys.clear();this.lookId=null;this.joyId=null;
+   for(const ids of this.pointers.values())ids.clear();
+   this.root.querySelectorAll('.held').forEach(b=>b.classList.remove('held'));
+   this.root.querySelector('#joystick-knob').style.transform='translate(-50%,-50%)';
+ }
+}
+
+return {Controls};
+})();
+modules['ui'] = (()=>{
+const $=id=>document.getElementById(id);
+const defaults={volume:.55,muted:false,sensitivity:1,motion:true,vibration:true,quality:'auto'};
+function loadSettings(){
+ let value={};try{value=JSON.parse(localStorage.getItem('dignity.settings.v1')||'{}')||{};}catch{}
+ const settings={...defaults};
+ for(const key of ['muted','motion','vibration'])if(typeof value[key]==='boolean')settings[key]=value[key];
+ for(const [key,min,max]of [['volume',0,1],['sensitivity',.4,2]])if(Number.isFinite(value[key]))settings[key]=Math.max(min,Math.min(max,value[key]));
+ if(['auto','low','high'].includes(value.quality))settings.quality=value.quality;
+ if(!('motion'in value)&&matchMedia('(prefers-reduced-motion: reduce)').matches)settings.motion=false;
+ return settings;
+}
+function saveSettings(settings){try{localStorage.setItem('dignity.settings.v1',JSON.stringify(settings));}catch{}}
+const formatTime=t=>`${String(Math.floor(t/60)).padStart(2,'0')}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+function loadRecord(){
+ try{const r=JSON.parse(localStorage.getItem('dignity.record.v1')||'null');if(r&&Number.isFinite(r.time)&&Number.isFinite(r.score)&&r.time>=0&&r.score>=0&&r.score<=100)return r;}catch{}
+ return null;
+}
+
+class UI {
+ constructor(settings,onSetting){
+   this.settings=settings;this.onSetting=onSetting;this.panelOpen=false;this.subtitleUntil=0;this.lastLines=new Map();this.record=loadRecord();
+   this.els={};for(const id of ['urge-value','urge-bar','stamina-bar','stamina-value','location','timer','wave-warning','wave-label','wave-detail','wave-countdown','target-label','interact','interact-text','subtitle','objective','clench'])this.els[id]=$(id);
+   document.querySelectorAll('[data-panel]').forEach(b=>b.addEventListener('click',()=>this.openPanel(b.dataset.panel)));
+   $('close-panel').addEventListener('click',()=>this.closePanel());
+   $('panel-overlay').addEventListener('click',e=>{if(e.target===$('panel-overlay'))this.closePanel();});
+   document.addEventListener('keydown',e=>{
+     if(!this.panelOpen)return;
+     if(e.key==='Escape'){e.preventDefault();this.closePanel();}
+     if(e.key==='Tab'){
+       const focusables=[...$('panel').querySelectorAll('button,input,select')].filter(e=>!e.disabled);
+       const first=focusables[0],last=focusables.at(-1);
+       if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
+       else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+     }
+   });
+ }
+ screen(name){
+   for(const [id,key]of [['title-screen','title'],['hud','play'],['result-screen','result']])$(id).classList.toggle('hidden',name!==key);
+ }
+ say(text,time,force=false,duration=4){
+   if(!force&&time-(this.lastLines.get(text)??-100)<24)return false;
+   if(!force&&time<this.subtitleUntil-1.2)return false;
+   this.lastLines.set(text,time);this.subtitleUntil=time+duration;this.els.subtitle.textContent=`「${text}」`;this.els.subtitle.classList.add('visible');return true;
+ }
+ reset(){this.subtitleUntil=0;this.lastLines.clear();this.els.subtitle.classList.remove('visible');this.els.objective.style.opacity='1';this.els['target-label'].textContent='';document.body.classList.remove('critical','wave-active');}
+ update(sim,location,target){
+   const e=this.els,urge=Math.floor(sim.urge);e['urge-value'].innerHTML=`${urge}<span>%</span>`;e['urge-bar'].style.width=`${sim.urge}%`;
+   const color=urge>=85?'#f5826b':urge>=65?'#eac783':'#d4ee99';e['urge-bar'].style.background=color;e['urge-value'].style.color=color;
+   e['stamina-bar'].style.width=`${sim.stamina}%`;e['stamina-value'].textContent=`${Math.ceil(sim.stamina)}%`;
+   e['stamina-bar'].style.background=sim.exhausted?'#e3aa8e':'#b6d4c4';e.clench.classList.toggle('exhausted',sim.exhausted);
+   e.location.textContent=location;e.timer.textContent=formatTime(sim.time);
+   const wave=sim.wave!=='calm';e['wave-warning'].classList.toggle('hidden',!wave);document.body.classList.toggle('wave-active',sim.wave==='active');
+   if(wave){e['wave-label'].textContent=sim.wave==='warning'?'便意の波、接近。':'耐えろ。今が、正念場。';e['wave-countdown'].textContent=Math.max(0,sim.waveRemaining).toFixed(1);e['wave-detail'].textContent=sim.clenching?'締めている / 耐久力に注意':'立ち止まって「締める」を長押し';}
+   e.objective.style.opacity=wave||sim.time>10?'0':'1';
+   e.interact.disabled=!target||sim.seating>0;e.interact.classList.toggle('available',!!target);
+   e['interact-text'].textContent=target?.action||'調べる';e['target-label'].textContent=sim.seating?'着席中……':target?.label||'';
+   if(sim.time>this.subtitleUntil)e.subtitle.classList.remove('visible');
+   document.body.classList.toggle('critical',urge>=90);
+ }
+ openPanel(type){
+   this.previousFocus=document.activeElement;this.panelOpen=true;this.panelType=type;
+   const title=$('panel-title'),body=$('panel-body');
+   if(type==='how'){
+     $('panel-kicker').textContent='FIELD MANUAL';title.textContent='生き抜くために。';
+     body.innerHTML=`<div class="manual-row"><b>移動</b><span>左のスティックで移動。画面右側をスワイプして見回す。</span></div><div class="manual-row"><b>走る</b><span>長押しでダッシュ。ただし、便意も急上昇する。</span></div><div class="manual-row"><b>締める</b><span>長押しで耐える。耐久力が尽きたら指を離し、回復を待つ。</span></div><div class="manual-row"><b>調べる</b><span>照準を案内板や扉に向け、近くでタップ。個室に入り、便座で「座る」と生還。</span></div><p><strong>腹が鳴ったら、波が来る。</strong><br>予兆は約3秒。立ち止まって締めると、少ない便意で切り抜けられる。</p><p class="panel-note">イヤホン推奨。排泄物の直接的な描写はありません。<br>PC：WASD 移動 / 矢印 視点 / Shift 走る / Space 締める / E 調べる / Esc 一時停止</p>`;
+   }else if(type==='settings'){
+     $('panel-kicker').textContent='PERSONAL CONFIGURATION';title.textContent='備えを、整える。';const s=this.settings;
+     body.innerHTML=`<div class="setting"><label for="volume">音量 <output id="volume-out">${Math.round(s.volume*100)}%</output></label><input id="volume" type="range" min="0" max="100" step="1" value="${Math.round(s.volume*100)}"></div><div class="setting"><label>ミュート<input id="muted" type="checkbox" ${s.muted?'checked':''}></label></div><div class="setting"><label for="sensitivity">視点の感度 <output id="sensitivity-out">${s.sensitivity.toFixed(1)}</output></label><input id="sensitivity" type="range" min="0.4" max="2" step="0.1" value="${s.sensitivity}"></div><div class="setting"><label>画面の揺れ・歪み<input id="motion" type="checkbox" ${s.motion?'checked':''}></label></div><div class="setting"><label>振動（対応端末）<input id="vibration" type="checkbox" ${s.vibration?'checked':''}></label></div><div class="setting"><label>描画品質<select id="quality"><option value="auto">自動</option><option value="low">軽量</option><option value="high">高精細</option></select></label></div><p class="panel-note">音はスタート操作で有効になります。振動の利用可否は端末とブラウザにより異なります。</p>`;
+     $('quality').value=s.quality;
+     for(const key of ['volume','muted','sensitivity','motion','vibration','quality'])$(key).addEventListener('input',()=>{
+       s[key]=['muted','motion','vibration'].includes(key)?$(key).checked:key==='quality'?$(key).value:Number($(key).value)/(key==='volume'?100:1);
+       if(key==='volume')$('volume-out').textContent=`${Math.round(s.volume*100)}%`;
+       if(key==='sensitivity')$('sensitivity-out').textContent=s.sensitivity.toFixed(1);
+       saveSettings(s);this.onSetting(s);
+     });
+   }else if(type==='records'){
+     $('panel-kicker').textContent='SURVIVOR ARCHIVE';title.textContent='守り抜いた証。';
+     const r=this.record;
+     body.innerHTML=r?`<div class="manual-row"><b>保護率</b><strong>${r.score}%</strong></div><div class="manual-row"><b>所要時間</b><strong>${formatTime(r.time)}</strong></div><div class="manual-row"><b>便意</b><strong>${Math.round(r.urge)}%</strong></div><div class="manual-row"><b>耐久力</b><strong>${Math.round(r.stamina)}%</strong></div><p class="panel-note">尊厳保護率が最も高い生還記録。同率なら所要時間が短い記録を保存します。</p>`:`<p>生還記録は、まだありません。</p><p class="panel-note">その一歩が、人間としての歴史になる。<br>初めての生還をお待ちしています。</p>`;
+   }else{
+     $('panel-kicker').textContent='BREATHING ROOM';title.textContent='いったん、深呼吸。';
+     body.innerHTML='<p>時間と便意は止まっています。<br>準備ができたら、戦いに戻りましょう。</p><button class="primary" id="resume-game"><span>ゲームに戻る</span><span>↗</span></button><button class="text-button" id="pause-settings">設定</button><button class="text-button" id="quit-game">タイトルに戻る</button>';
+     $('resume-game').onclick=()=>this.closePanel();$('pause-settings').onclick=()=>this.openPanel('settings');$('quit-game').onclick=()=>{this.onQuit?.();this.closePanel(false);};
+   }
+   $('panel-overlay').classList.remove('hidden');$('close-panel').focus();
+ }
+ closePanel(resume=true){if(!this.panelOpen)return;this.panelOpen=false;$('panel-overlay').classList.add('hidden');this.previousFocus?.focus?.();if(resume)this.onClosePanel?.();}
+ showResult(result,distance){
+   this.screen('result');const won=result.success;
+   $('result-screen').classList.toggle('failed',!won);$('result-eyebrow').textContent=won?'DIGNITY PRESERVED':'DIGNITY LOST';$('result-icon').textContent=won?'✧':'†';$('result-title').textContent=won?'生還。':'終焉。';
+   $('result-message').textContent=won?'あなたは、人間としての尊厳を守り抜いた。':'あなたは尊厳を失いました。';
+   $('result-distance').textContent=won?'世界は、こんなにも美しかった。':distance===null?'希望は、まだこのモールのどこかにあった。':distance<=1?'あと、一歩だった。':`あと、${distance}メートルだった。`;
+   $('result-stats').innerHTML=[['クリアタイム',formatTime(result.time)],['到達時の便意',`${Math.round(result.urge)}%`],['残存肛門耐久力',`${Math.round(result.stamina)}%`],['耐え抜いた便意の波',`${result.waves} 回`],['尊厳保護率',`${result.score}%`]].map(([k,v],i)=>`<div><span>${!won&&i===0?'生存時間':!won&&i===1?'限界時の便意':k}</span><strong>${v}</strong></div>`).join('');
+   let best=false;
+   if(won&&(!this.record||result.score>this.record.score||(result.score===this.record.score&&result.time<this.record.time))){
+     this.record=result;best=true;try{localStorage.setItem('dignity.record.v1',JSON.stringify(result));}catch{}
+   }
+   $('new-record').classList.toggle('hidden',!best);$('retry').focus();
+ }
+}
+
+return {loadSettings,saveSettings,formatTime,UI};
+})();
+modules['main'] = (()=>{
+const {Renderer} = modules['engine'];
+const {buildWorld} = modules['world'];
+const {SPAWN,doors,targets,moveWithCollision,lineOfSight,locationName,distanceToToilet,inBox} = modules['map'];
+const {Simulation,clamp,seededRandom} = modules['simulation'];
+const {Controls} = modules['controls'];
+const {Sound} = modules['audio'];
+const {UI,loadSettings} = modules['ui'];
+
+const $=id=>document.getElementById(id);
+function boot(){
+ const canvas=$('world'),renderer=new Renderer(canvas),world=buildWorld(renderer),sound=new Sound(),settings=loadSettings();
+ const ui=new UI(settings,s=>{sound.set(s.volume,s.muted);renderer.quality=s.quality;});
+ const controls=new Controls($('game'),settings),sim=new Simulation(seededRandom()),player={...SPAWN,pitch:0};
+ sound.set(settings.volume,settings.muted);renderer.quality=settings.quality;
+ let state='title',currentTarget=null,previous=performance.now(),bob=0,impact=0,fade=0,finishDelay=0,monologueAt=8,lastInteract=-10,lastVibration=0,frames=0,frameTime=0;
+ const desktop=matchMedia('(pointer:fine)').matches;
+ if(desktop)$('control-hint').textContent='WASD 移動 / 矢印 視点 / E 調べる';
+ const vibrate=pattern=>{if(settings.vibration&&navigator.vibrate)navigator.vibrate(pattern);};
+ function start(){
+   // AudioContext creation happens synchronously inside the user's gesture.
+   sound.unlock();sound.reset();world.reset();sim.reset();Object.assign(player,{...SPAWN,pitch:0});controls.clear();controls.yaw=0;controls.pitch=0;controls.enabled=true;
+   state='playing';ui.reset();ui.screen('play');fade=0;impact=0;finishDelay=0;monologueAt=9;lastInteract=-10;previous=performance.now();
+   canvas.style.filter='';$('flash').style.background='#9b3323';$('flash').style.opacity='0';
+   ui.say('……まずい。トイレ、どこだ。',0,true,4.5);currentTarget=null;
+ }
+ function home(){
+   state='title';controls.enabled=false;controls.clear();sound.running=false;sound.stopMusic();ui.screen('title');ui.reset();fade=0;canvas.style.transform='';canvas.style.filter='';$('flash').style.opacity='0';$('start').focus();
+ }
+ function pause(){
+   if(state!=='playing')return;
+   state='paused';controls.enabled=false;controls.clear();sound.pause();ui.openPanel('pause');
+ }
+ function resume(){
+   if(state!=='paused')return;
+   if(document.hidden||needsRotation())return;
+   state='playing';controls.clear();controls.enabled=true;sound.resume();previous=performance.now();
+ }
+ ui.onClosePanel=resume;ui.onQuit=home;controls.onPause=pause;controls.onBlur=pause;
+ $('start').onclick=start;$('retry').onclick=start;$('result-home').onclick=home;$('pause').onclick=pause;
+ const needsRotation=()=>matchMedia('(orientation:landscape) and (max-height:600px) and (pointer:coarse)').matches;
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+ window.addEventListener('resize',()=>{if(needsRotation())pause();});
+ function findTarget(){
+   if(sim.seating)return null;
+   let best=null,bestScore=-100;
+   const fx=Math.sin(player.yaw),fz=-Math.cos(player.yaw);
+   for(const t of targets){
+     if(t.kind==='seat'&&(!doors[2].open||player.x<36.2||player.z> -8.7))continue;
+     const dx=t.x-player.x,dz=t.z-player.z,d=Math.hypot(dx,dz);if(d>t.r)continue;
+     const dot=d<.45?1:(fx*dx+fz*dz)/d;
+     if(dot<.40||Math.abs(player.pitch)>.95)continue;
+     if(!lineOfSight(player.x,player.z,t.x,t.z,doors))continue;
+     const score=dot*3-d*.25+(t.kind==='seat'?3:0);
+     if(score>bestScore){bestScore=score;best={...t};if(t.id==='available'&&doors[2].open){best.action='扉を閉める';best.label='個室 03 / 開放中';}}
+   }
+   return best;
+ }
+ function interact(){
+   if(state!=='playing'||!currentTarget||sim.time-lastInteract<.65||sim.seating)return;lastInteract=sim.time;
+   const target=currentTarget;
+   if(target.kind==='seat'){
+     if(player.z> -8.7||!doors[2].open)return;
+     sim.sit();controls.clear();ui.say('間に合った……のか。',sim.time,true,3);sound.door();
+   }else if(target.id==='available'){
+     const d=doors[2];
+     if(d.open&&inBox(player.x,player.z,{x:d.x,z:d.z,w:d.w,d:.15},.32)){ui.say('扉から、少し離れよう。',sim.time,true);return;}
+     d.open=!d.open;sound.door();ui.say(d.open?target.text:'誰にも、邪魔はさせない。',sim.time,true);
+   }else{
+     ui.say(target.text,sim.time,true,5.5);
+     if(target.kind==='blocked'||target.kind==='door')sound.door();else sound.tone(520,.12,.035,'sine',680);
+   }
+ }
+ $('interact').onclick=interact;controls.onInteract=interact;
+ function finish(won){
+   if(state!=='playing')return;
+   state='ending';controls.enabled=false;controls.clear();currentTarget=null;finishDelay=0;sound.running=false;
+   if(!won){vibrate([100,60,160]);ui.say('……。',sim.time,true);}
+   else{ui.say('世界は、こんなにも美しかった。',sim.time,true,5);}
+ }
+ const eventWarnings={sneeze:'今、くしゃみだけはやめろ。',rumble:'腹の奥で、嫌な音がした。',doubt:'これ……おなら、なのか。',relief:'あれ。少し、楽になった……？'};
+ const eventLines={sneeze:'……っくしゅ！ 今のは、危なかった。',rumble:'ここで人間として終わるわけにはいかない。',doubt:'信用するな。その感覚を、信用するな。',relief:'まだいける。今のうちだ。'};
+ function events(){
+   for(const e of sim.drain())switch(e.type){
+     case 'wave-warning':sound.gurgle(true);ui.say('来る。……波が来る。',sim.time,true);vibrate([40,70,40]);break;
+     case 'wave-start':sound.gurgle(true);vibrate(75);break;
+     case 'wave-end':ui.say('今の波は耐えた……',sim.time,true);sound.tone(220,.65,.025,'sine',330);break;
+     case 'exhausted':ui.say('力が、入らない。いったん緩めろ。',sim.time,true);vibrate([50,50,50]);break;
+     case 'recovered':ui.say('よし。また耐えられる。',sim.time);break;
+     case 'event-warning':ui.say(eventWarnings[e.event],sim.time,true);if(e.event!=='relief')sound.gurgle();break;
+     case 'event':ui.say(eventLines[e.event],sim.time,true);if(e.event==='sneeze'){sound.sneeze();impact=.8;vibrate(60);}else if(e.event!=='relief')sound.gurgle(true);break;
+     case 'bump':impact=.25;sound.bump();break;
+     case 'lost':finish(false);break;
+     case 'won':finish(true);break;
+   }
+ }
+ function frame(now){
+   requestAnimationFrame(frame);
+   const rawdt=Math.max(0,(now-previous)/1000),dt=Math.min(rawdt,.05);previous=now;
+   let tension=0,shake=0,cameraY=1.64;
+   if(state==='playing'){
+     const input=controls.read(dt);player.yaw=input.yaw+SPAWN.yaw;player.pitch=clamp(input.pitch,-.92,.92);controls.pitch=player.pitch;
+     const moving=Math.hypot(input.x,input.y)>.08&&!sim.seating;
+     const speed=sim.seating?0:input.clench?1.32:input.run?3.55:2.25;
+     const sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
+     const dx=(input.x*cy-input.y*sy)*speed*dt,dz=(input.x*sy+input.y*cy)*speed*dt;
+     const oldx=player.x,oldz=player.z;
+     const hit=moveWithCollision(player,dx,dz,doors),actualMove=Math.hypot(player.x-oldx,player.z-oldz)>.0004;
+     if(hit&&moving)sim.bump();
+     sim.tick(dt,{...input,moving:actualMove});events();
+     if(state==='playing'){
+       currentTarget=findTarget();ui.update(sim,locationName(player.x,player.z),currentTarget);
+       if(sim.time>monologueAt){
+         monologueAt=sim.time+12+sim.random()*9;
+         const lines=sim.urge>85?['神様、お願いします。','ここで人間として終わるわけにはいかない。','頼む、空いていてくれ。']:sim.running?['走るな。絶対に走るな。']:sim.urge>60?['まだだ。まだ、終わってない。','落ち着け。呼吸を整えろ。']:['まだいける。','案内板……案内板を探そう。'];
+         ui.say(lines[Math.floor(sim.random()*lines.length)],sim.time);
+       }
+       if(sim.urge>90&&sim.time-lastVibration>3){lastVibration=sim.time;vibrate(35);}
+       sound.update(sim,actualMove,dt);
+     }
+     tension=clamp((sim.urge-55)/45,0,1);
+     bob+=dt*(sim.running?12:8);cameraY+=settings.motion&&actualMove?Math.sin(bob)*(.018+tension*.032):0;
+     if(sim.seating){const t=clamp(sim.seating/2.1,0,1);cameraY=1.64-t*.65;player.pitch=-.15-t*.4;}
+     if(settings.motion){shake=tension*tension*.009+impact*.025;if(sim.wave==='active')shake+=.005;}
+   }else if(state==='title'){
+     renderer.camera(2.8,1.72,27,Math.sin(now*.00007)*.08-.07,-.015);
+   }else if(state==='ending'){
+     finishDelay+=dt;const won=sim.status==='won';
+     fade=Math.min(1,finishDelay/(won?1.1:.9));$('flash').style.background=won?'#edf0d9':'#050706';$('flash').style.opacity=String(fade);
+     if(finishDelay>(won?1.5:1.3)){
+       state='result';sound.finish(won);ui.showResult(sim.result(),won?null:distanceToToilet(player.x,player.z));$('flash').style.opacity='0';
+     }
+   }
+   if(state!=='title'){
+     const jitter=settings.motion?shake:0;
+     renderer.camera(player.x,cameraY,player.z,player.yaw+Math.sin(now*.043)*jitter,player.pitch+Math.cos(now*.037)*jitter*.7);
+   }
+   impact=Math.max(0,impact-dt*1.5);world.update(dt);
+   $('vignette').style.background=`radial-gradient(ellipse at 50% 43%,transparent ${Math.max(0,25-tension*22)}%,rgba(2,9,7,${.60+tension*.30}) 100%)`;
+   if(state==='playing'){
+     const distortion=settings.motion&&sim.urge>=90?Math.sin(now*.005)*.002:0;
+     canvas.style.transform=distortion?`scale(${1.014+distortion}) skewX(${Math.sin(now*.007)*.12}deg)`:'none';
+     $('flash').style.opacity=impact>.1?String(impact*.12):'0';
+   }
+   renderer.render(world.meshes,now/1000,tension);
+   // Reduce the internal resolution on slow devices; avoid fighting explicit settings.
+   if(state==='playing'&&rawdt<.2){frames++;frameTime+=rawdt;if(frameTime>5){if(settings.quality==='auto')renderer.ratio=frames/frameTime<38?1:1.35;frames=0;frameTime=0;}}
+ }
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();pause();$('boot-message').textContent='3D描画が中断されました。ほかのアプリを閉じてから再読み込みしてください。';$('boot-error').classList.remove('hidden');});
+ world.reset();requestAnimationFrame(frame);
+}
+try{boot();}catch(error){console.error(error);$('boot-message').textContent=error.message;$('boot-error').classList.remove('hidden');}
+
+return {};
+})();
+})();</script>
+</body>
+</html>

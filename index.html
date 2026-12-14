@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#111917">
+  <meta name="description" content="人間には、絶対に負けられない戦いがある。一人称3Dサバイバルゲーム『尊厳を守ろう。』">
+  <title>尊厳を守ろう。</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <main id="game" aria-label="尊厳を守ろう。">
+    <canvas id="world" aria-label="ショッピングモールの3D空間"></canvas>
+    <div id="vignette" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div id="flash" aria-hidden="true"></div>
+
+    <section id="title-screen" class="screen">
+      <header class="masthead"><span class="brand-mark">D<span>●</span></span><span>DIGNITY<br>SURVIVAL PROJECT</span><span class="edition">VOL. 01 / MALL</span></header>
+      <div class="title-copy">
+        <span class="eyebrow"><i></i> A VERY SERIOUS SURVIVAL GAME</span>
+        <p class="tagline">人間には、<br>絶対に負けられない戦いがある。</p>
+        <h1>尊厳を<br>守ろう<span class="period">。</span></h1>
+        <p class="english-title">PROTECT YOUR DIGNITY.</p>
+        <div class="title-rule"></div>
+        <p class="premise">閉店間際のモール。迫りくる限界。<br>残された希望は、ひとつの個室。</p>
+      </div>
+      <div class="title-bottom">
+        <div class="stage-label"><span>STAGE 01</span><span>KASUMI MALL <i>·</i> 21:47</span></div>
+        <button id="start" class="primary"><span>ゲームスタート</span><span class="button-arrow">↗</span></button>
+        <nav class="title-nav" aria-label="メニュー"><button data-panel="how">遊び方 <span>↗</span></button><button data-panel="settings">設定 <span>↗</span></button><button data-panel="records">最高記録 <span>↗</span></button></nav>
+        <div class="title-foot"><span>HEADPHONES RECOMMENDED</span><span>縦画面 / 1人用</span></div>
+      </div>
+    </section>
+
+    <section id="hud" class="hidden" aria-label="プレイ画面">
+      <div class="hud-top">
+        <div class="hud-heading"><span><i></i> DIGNITY MONITOR</span><button id="pause" class="icon-button" aria-label="一時停止">Ⅱ</button></div>
+        <div class="meter-main"><div class="meter-label"><span>便意 <small>URGENCY</small></span><strong id="urge-value">28<span>%</span></strong></div><div class="meter-track"><div id="urge-bar"></div><span class="limit-tick"></span></div></div>
+        <div class="meter-secondary"><span>肛門耐久力</span><div class="stamina-track"><div id="stamina-bar"></div></div><span id="stamina-value">100%</span></div>
+        <div class="location-row"><span>1F <i>/</i> <span id="location">南エントランス</span></span><span id="timer">00:00</span></div>
+      </div>
+      <div id="wave-warning" class="hidden"><span class="warning-icon">!</span><div><strong id="wave-label">便意の波、接近。</strong><span id="wave-detail">立ち止まって「締める」を長押し</span></div><span id="wave-countdown"></span></div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div id="target-label"></div>
+      <div id="objective"><span>OBJECTIVE</span><p>案内板を頼りに、トイレを探す。</p></div>
+      <div id="look-zone" aria-label="スワイプで視点移動"></div>
+      <div id="subtitle" role="status"></div>
+      <div id="controls">
+        <div class="movement-control"><div id="joystick" aria-label="移動ジョイスティック"><span class="joystick-cross"></span><span id="joystick-knob"></span></div><span class="control-caption">MOVE</span></div>
+        <div class="action-controls">
+          <button id="interact" class="action interact" disabled><span class="action-symbol">⌾</span><span id="interact-text">調べる</span></button>
+          <div class="hold-actions"><button id="run" class="action run"><span class="action-symbol">↟</span><span>走る</span></button><button id="clench" class="action clench"><span class="action-symbol">◈</span><span>締める</span><small>HOLD</small></button></div>
+        </div>
+      </div>
+      <div class="hud-bottom"><span id="control-hint">右側スワイプで視点移動</span><span>生存を、あきらめない。</span></div>
+    </section>
+
+    <section id="result-screen" class="screen hidden" aria-label="リザルト">
+      <span class="eyebrow" id="result-eyebrow">DIGNITY PRESERVED</span>
+      <div id="result-icon" aria-hidden="true">✧</div>
+      <h2 id="result-title">生還。</h2>
+      <p id="result-message"></p>
+      <p id="result-distance"></p>
+      <div id="result-stats"></div>
+      <p id="new-record" class="hidden">NEW PERSONAL BEST</p>
+      <button id="retry" class="primary"><span>もう一度、守り抜く</span><span>↗</span></button>
+      <button id="result-home" class="text-button">タイトルに戻る</button>
+    </section>
+
+    <div id="panel-overlay" class="hidden">
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+        <div class="panel-header"><span id="panel-kicker">FIELD MANUAL</span><button id="close-panel" class="icon-button" aria-label="閉じる">×</button></div>
+        <h2 id="panel-title"></h2>
+        <div id="panel-body"></div>
+      </section>
+    </div>
+    <div id="orientation"><div>↻</div><h2>縦画面で、尊厳を守ろう。</h2><p>スマートフォンを縦にしてください。</p></div>
+    <div id="boot-error" class="hidden" role="alert"><h2>3D空間を開始できませんでした。</h2><p id="boot-message"></p><button onclick="location.reload()" class="primary">再読み込み</button></div>
+    <noscript>このゲームを遊ぶにはJavaScriptを有効にしてください。</noscript>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
