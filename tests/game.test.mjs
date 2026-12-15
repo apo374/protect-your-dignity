@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Simulation,seededRandom} from '../src/simulation.js';
+import {buildWorld} from '../src/world.js';
 import {MOVEMENT_SPEED} from '../src/controls.js';
-import {SPAWN,STAGES,canStand,moveWithCollision,doors,obstacles,targets,distanceToToilet,lineOfSight,activateStage,stageObstacles,crowd,updateCrowd,inBox,usableDoor,insideUsableCubicle} from '../src/map.js';
+import {SPAWN,STAGES,canStand,moveWithCollision,doors,obstacles,targets,distanceToToilet,lineOfSight,activateStage,stageObstacles,crowd,updateCrowd,inBox,usableDoor,insideUsableCubicle,RESTROOMS,restroomObstacles,activeRestroom} from '../src/map.js';
 
 const quiet={moving:false,run:false,clench:false};
 function advance(sim,seconds,input=quiet){for(let t=0;t<seconds;t+=.05)sim.tick(.05,input);}
@@ -59,7 +60,7 @@ test('usable cubicle is reachable and locked cubicles remain inaccessible',()=>{
  assert.ok(lineOfSight(37.5,-9.2,37.5,-10.5,openDoors));
 });
 test('each investigation can be reached without seeing through a wall or prop',()=>{
- const positions={directory:[-3.8,25], 'east-sign':[9.5,4.9],cleaning:[-23.5,5.1],full:[-1.5,-15],locker:[11,28.5],broken:[31.8,-7],occupied:[34.8,-7],available:[37.8,-7],seat:[37.5,-9.4]};
+ const positions={'east-room':[28.5,-6.6],directory:[-3.8,25], 'east-sign':[9.5,4.9],cleaning:[-23.5,5.1],full:[-1.5,-15],locker:[11,28.5],broken:[31.8,-7],occupied:[34.8,-7],available:[37.8,-7],seat:[37.5,-9.4]};
  const openDoors=doors.map(d=>({...d,open:!d.locked}));
  for(const target of targets){const [x,z]=positions[target.id];assert.ok(canStand(x,z,.24,openDoors),target.id+' reachable');assert.ok(lineOfSight(x,z,target.x,target.z,openDoors),target.id+' visible');assert.ok(Math.hypot(x-target.x,z-target.z)<target.r);}
 });
@@ -137,51 +138,79 @@ test('HARD remains beatable across 240 seeds with timed bracing and a 95m moveme
 });
 
 
-test('all six EASY cubicle layouts have matching labels, locked doors and a reachable winning seat',()=>{
- const layouts=new Set(),availableSlots=new Set();
+test('all 36 EASY room/status/cubicle combinations are reachable and can win',()=>{
+ const layouts=new Set(),locations=new Set();
  try{
-   for(let first=0;first<3;first++)for(let second=0;second<2;second++){
-     // Enumerate every outcome of the two Fisher–Yates draws without flaky statistics.
-     const draws=[(first+.1)/3,(second+.1)/2];
-     doors.forEach(d=>d.open=true);
-     activateStage('easy',()=>draws.shift());
-     layouts.add(doors.map(d=>d.cubicle).join(','));
-     const free=usableDoor(),seat=targets.find(t=>t.id==='seat');availableSlots.add(free.cubicle);
+   for(let roomIndex=0;roomIndex<3;roomIndex++)for(let closed=0;closed<2;closed++)for(let first=0;first<3;first++)for(let second=0;second<2;second++){
+     // Room, closed-room assignment and both shuffle draws cover every outcome.
+     const draws=[(roomIndex+.1)/3,closed?.75:.25,(first+.1)/3,(second+.1)/2];
+     doors.forEach(d=>d.open=true);activateStage('easy',()=>draws.shift());
+     const room=activeRestroom(),free=usableDoor(),seat=targets.find(t=>t.id==='seat');
+     locations.add(room.id);layouts.add(RESTROOMS.map(r=>r.state).join(',')+':'+doors.map(d=>d.cubicle).join(','));
+     assert.equal(room.id,RESTROOMS[roomIndex].id);assert.equal(RESTROOMS.filter(r=>r.state==='available').length,1);
+     assert.deepEqual(RESTROOMS.map(r=>r.state).sort(),['available','cleaning','occupied']);
      assert.equal(doors.filter(d=>!d.locked).length,1);assert.ok(doors.every(d=>!d.open),'retry closes every door');
+     for(const r of RESTROOMS){
+       const target=targets.find(t=>t.id===r.target);
+       assert.ok(target.label.includes(r.name));assert.ok(target.label.includes(r.state==='available'?'利用可能':r.state==='cleaning'?'清掃中':'全室使用中'));
+       if(r!==room){
+         const blocked=restroomObstacles.filter(o=>o.roomId===r.id);
+         assert.equal(blocked.length,3);for(const d of blocked)assert.equal(canStand(d.x,d.z),false,'closed rooms have no usable door');
+       }
+     }
+     assert.equal(restroomObstacles.some(o=>o.type==='cleaning-barrier'),RESTROOMS[1].state==='cleaning','west cleaning barrier follows room status');
      for(const d of doors){
        const t=targets.find(t=>t.id===d.id);
-       assert.equal(t.x,d.x);assert.ok(t.label.includes(String(d.cubicle).padStart(2,'0')));
-       assert.ok(lineOfSight(d.x,-7,t.x,t.z),'door status can be investigated');
-       assert.equal(canStand(d.x,d.z),false);
+       assert.equal(t.x,d.x);assert.ok(Math.abs(t.z-(d.z+.1))<.001);assert.ok(t.label.includes(String(d.cubicle).padStart(2,'0')));
+       assert.ok(lineOfSight(d.x,d.z+1.55,t.x,t.z),'door status can be investigated');assert.equal(canStand(d.x,d.z),false);
      }
-     assert.ok(Math.abs(seat.x-(free.x-.3))<.001);
-     const distance=distanceToToilet(SPAWN.x,SPAWN.z);assert.ok(distance>40&&distance<110);
-     assert.equal(insideUsableCubicle({x:seat.x,z:-9.5}),false,'closed door cannot qualify');
-     free.open=true;
-     assert.ok(canStand(free.x,free.z),'only the usable door opens');
+     assert.ok(Math.abs(seat.x-(free.x-.3))<.001);assert.equal(seat.z,room.back+1.5);
+     const distance=distanceToToilet(SPAWN.x,SPAWN.z);assert.ok(distance>40&&distance<110,`${room.id}: ${distance}m`);
+     assert.equal(insideUsableCubicle({x:seat.x,z:free.z-.85}),false,'closed door cannot qualify');
+     free.open=true;assert.ok(canStand(free.x,free.z),'usable door opens');
      for(const d of doors.filter(d=>d.locked)){
-       assert.equal(canStand(d.x,d.z),false);assert.equal(insideUsableCubicle({x:d.x,z:-9.5}),false);
+       assert.equal(canStand(d.x,d.z),false);assert.equal(insideUsableCubicle({x:d.x,z:d.z-.85}),false);
      }
-     assert.equal(insideUsableCubicle({x:free.x,z:-7}),false,'hallway is not a win');
+     assert.equal(insideUsableCubicle({x:free.x,z:free.z+1.55}),false,'hallway is not a win');
+     for(const r of RESTROOMS.filter(r=>r!==room))assert.equal(insideUsableCubicle({x:r.left+1.8,z:r.back+2.6}),false,'wrong room never wins');
      const player={...SPAWN},sim=new Simulation(seededRandom(12));
-     const points=[[4,27],[4,13],[5.7,10],[9.3,6],[21,6],[27,4],[28,-7],[32,-6.8],[free.x,-6.8],[free.x,-9.4]];
+     const routes={
+       east:[[9.3,6],[21,6],[27,4],[28,-7],[32,-6.8],[free.x,-6.8]],
+       west:[[-5.7,10],[-9.5,6],[-20,6],[-26,6],[free.x,5.4]],
+       north:[[6.5,0],[6.5,-7.5],[0,-9],[0,-15],[free.x,-15]],
+     };
+     const points=[[4,27],[4,13],[5.7,10],...routes[room.id],[free.x,free.z-.85]];
      for(const [x,z] of points){
        for(let i=0;i<5000&&Math.hypot(x-player.x,z-player.z)>.06;i++){
          const clench=sim.wave==='active';
          if(!clench){const dist=Math.hypot(x-player.x,z-player.z),step=Math.min(dist,MOVEMENT_SPEED.walk*.05);moveWithCollision(player,(x-player.x)/dist*step,(z-player.z)/dist*step);}
-         sim.tick(.05,{...quiet,moving:!clench,clench});assert.equal(sim.status,'playing');
+         sim.tick(.05,{...quiet,moving:!clench,clench});assert.equal(sim.status,'playing',room.id);
        }
-       assert.ok(Math.hypot(x-player.x,z-player.z)<.1,'route reaches randomized cubicle');
+       assert.ok(Math.hypot(x-player.x,z-player.z)<.1,`${room.id}: stuck at ${player.x},${player.z}, heading to ${x},${z}`);
      }
      assert.ok(insideUsableCubicle(player));assert.ok(lineOfSight(player.x,player.z,seat.x,seat.z));
-     assert.ok(Math.hypot(player.x-seat.x,player.z-seat.z)<seat.r);
-     sim.sit();advance(sim,2.3);assert.equal(sim.status,'won');
-     assert.ok(distanceToToilet(free.x,-7)<distanceToToilet(free.x+(free.cubicle===3?-3:3),-7),'failure distance follows actual usable cubicle');
+     assert.ok(Math.hypot(player.x-seat.x,player.z-seat.z)<seat.r);sim.sit();advance(sim,2.3);assert.equal(sim.status,'won');
+     assert.ok(distanceToToilet(free.x,free.z+1.55)<distanceToToilet(free.x+(free.cubicle===3?-3:3),free.z+1.55),'remaining distance follows actual room and cubicle');
    }
-   assert.equal(layouts.size,6);assert.equal(availableSlots.size,3);
+   assert.equal(layouts.size,36);assert.equal(locations.size,3);
    for(const id of ['normal','hard']){
-     activateStage(id,()=>{throw new Error('other stages must stay fixed');});
+     activateStage(id,()=>{throw new Error('other stages must stay fixed');});assert.equal(activeRestroom().id,'east');
      assert.deepEqual(doors.map(d=>d.cubicle),[1,2,3]);assert.ok(Math.abs(usableDoor().x-37.8)<.001);
    }
  }finally{activateStage('normal');crowd.length=0;stageObstacles.length=0;}
+});
+
+test('room changes reuse GPU templates, keep finite transforms and fit in the sign atlas',()=>{
+ const originalDocument=globalThis.document;let uploads=0,atlas=null;
+ globalThis.document={createElement:()=>({getContext:()=>({fillRect(){},fillText(){}})})};
+ try{
+   const world=buildWorld({upload:g=>({buffer:++uploads,count:g.data.length/13}),setAtlas:a=>atlas=a}),initialUploads=uploads;
+   assert.ok(atlas.count<=64);
+   for(let room=0;room<3;room++)for(let closed=0;closed<2;closed++)for(let slot=0;slot<6;slot++){
+     const draws=[(room+.1)/3,closed?.75:.25,((slot%3)+.1)/3,(Math.floor(slot/3)+.1)/2];
+     world.reset('easy',()=>draws.shift());world.update(.05,SPAWN,true);
+     assert.ok(world.meshes.every(m=>m&&m.buffer&&(!m.model||[...m.model].every(Number.isFinite))));
+     assert.equal(uploads,initialUploads,'retry does not allocate WebGL buffers');
+   }
+ }finally{globalThis.document=originalDocument;activateStage('normal');crowd.length=0;stageObstacles.length=0;}
 });
